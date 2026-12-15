@@ -1,13 +1,16 @@
 """Checks synthetic demand: shape, the two sliders, repeatability and chunking by days."""
 
 import datetime
+import time
 
 import numpy as np
 import pytest
 
 from backend.app.engine.cohort_population_builder import CohortPopulationBuilder
 from backend.app.engine.cohort_specification import CohortSpecification
+from backend.app.engine.demand_profile_source import DemandProfileSource
 from backend.app.engine.routine_library import RoutineLibrary
+from backend.app.engine.study_settings import StudySettings
 from backend.app.engine.synthetic_diverse_demand_source import SyntheticDiverseDemandSource
 from backend.app.engine.time_axis import TimeAxis
 
@@ -98,3 +101,74 @@ def test_the_routine_slider_makes_the_same_house_use_different_amounts_on_differ
 
 	assert steady.std(axis=0).max() == 0.0
 	assert varied.std(axis=0).min() > 0.0
+
+
+def test_the_same_seed_repeats_exactly_and_a_new_seed_changes_the_village():
+	axis = TimeAxis.for_days(START_DATE, 5)
+	population = make_population(50)
+	first = make_source(0.6, 0.6, seed=3).demand_for(population, axis)
+
+	assert (first == make_source(0.6, 0.6, seed=3).demand_for(population, axis)).all()
+	assert not (first == make_source(0.6, 0.6, seed=4).demand_for(population, axis)).all()
+
+
+def test_cutting_a_run_into_chunks_of_days_gives_the_same_demand():
+	axis = TimeAxis.for_days(START_DATE, 10)
+	population = make_population(40)
+	source = make_source(0.7, 0.7)
+	whole = source.demand_for(population, axis)
+
+	assert (source.demand_for_days(population, axis, 2, 5) == whole[2 * 24 : 5 * 24]).all()
+
+
+def test_a_house_keeps_its_demand_whatever_the_village_size():
+	# house number 3 must not change because more houses were added after it
+	axis = TimeAxis.for_days(START_DATE, 4)
+	small = make_source(0.7, 0.7).demand_for(make_population(10), axis)
+	large = make_source(0.7, 0.7).demand_for(make_population(200), axis)
+
+	assert (small == large[:, :10]).all()
+
+
+def test_the_source_can_be_built_from_the_study_settings():
+	settings = StudySettings(
+		community_name="Nomzamo",
+		house_count=20,
+		cohorts=[
+			{
+				"name": "All",
+				"share_percent": 100,
+				"pv_rated_peak_watts": 60,
+				"battery_capacity_watt_hours": 90,
+			}
+		],
+		start_date=START_DATE,
+		day_count=3,
+		seed=8,
+		routine_diversity=0.4,
+		load_size_diversity=0.9,
+	)
+	population = make_population(20)
+
+	from_settings = SyntheticDiverseDemandSource.from_settings(settings).demand_for(
+		population, settings.time_axis()
+	)
+	by_hand = make_source(0.4, 0.9, seed=8).demand_for(population, settings.time_axis())
+
+	assert (from_settings == by_hand).all()
+
+
+def test_a_village_of_two_thousand_houses_for_a_year_takes_a_few_seconds_at_most():
+	started = time.perf_counter()
+	demand = make_source(0.5, 0.5).demand_for(
+		make_population(2000), TimeAxis.for_days(START_DATE, 365)
+	)
+	elapsed_seconds = time.perf_counter() - started
+
+	assert demand.shape == (8760, 2000)
+	assert elapsed_seconds < 5.0
+
+
+def test_an_abstract_demand_source_cannot_be_used_directly():
+	with pytest.raises(TypeError):
+		DemandProfileSource()
