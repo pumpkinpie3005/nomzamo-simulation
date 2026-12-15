@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 
+from backend.app import defaults
 from backend.app.engine.tree_assembler import TreeAssembler
 from backend.tests.network_examples import CATALOGUE
 
@@ -76,3 +77,10 @@ def test_a_root_that_does_not_exist_is_refused():
 def test_a_route_factor_below_one_is_refused_because_a_cable_cannot_be_shorter_than_the_straight_line():
 	with pytest.raises(ValueError, match="route factor"):
 		TreeAssembler(CATALOGUE, 0.9)
+
+
+def test_a_house_right_beside_its_junction_still_gets_the_shortest_cable_not_a_zero_length():
+	positions = np.array([[0.0, 0.0], [0.0, 0.0], [100.0, 0.0]])
+	network = assemble([(0, 1), (1, 2)], positions=positions, house_count=3)
+
+	assert network.segments.lengths_metres().tolist() == [defaults.MIN_CABLE_LENGTH_METRES, 100.0]
