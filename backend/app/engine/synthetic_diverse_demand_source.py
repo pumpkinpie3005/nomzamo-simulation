@@ -26,6 +26,8 @@ class SyntheticDiverseDemandSource(DemandProfileSource):
 			raise ValueError("The load size diversity must be between 0 and 1.")
 
 		self._hourly_watt_hours = routine_library.hourly_watt_hours_matrix()
+		self._tv_extra_watt_hours = routine_library.tv_extra_watt_hours_matrix()
+		self._fridge_hourly_watt_hours = routine_library.fridge_hourly_watt_hours()
 		self._sampler = DailyRoutineSampler(routine_library, routine_diversity, seed)
 		self._load_size_spread = load_size_diversity * max_load_size_spread
 		self._seed = seed
@@ -48,11 +50,24 @@ class SyntheticDiverseDemandSource(DemandProfileSource):
 		hours = self._hours_in_days(time_axis, first_day, stop_day)
 		routine_of_each_day = self._routine_of_each_day(population.count, first_day, stop_day)
 		routine_in_each_hour = routine_of_each_day[time_axis.day_index[hours] - first_day]
-		energy_at_typical_size = self._hourly_watt_hours[
-			routine_in_each_hour, time_axis.hour_of_day[hours][:, None]
-		]
+		hour_of_day = time_axis.hour_of_day[hours][:, None]  # column, so it lines up with houses
+		energy_at_typical_size = (
+			self._hourly_watt_hours[routine_in_each_hour, hour_of_day]
+			+ self._tv_energy(population, routine_in_each_hour, hour_of_day)
+			+ self._fridge_energy(population, hour_of_day)
+		)
 
 		return energy_at_typical_size * self._load_size_factors(population.count)
+
+	def _tv_energy(self, population, routine_in_each_hour, hour_of_day):
+		# the TV extra of the routine followed, only for houses that own a TV
+
+		return self._tv_extra_watt_hours[routine_in_each_hour, hour_of_day] * population.owns_tv
+
+	def _fridge_energy(self, population, hour_of_day):
+		# the fridge load of that hour, only for houses that own a fridge
+
+		return self._fridge_hourly_watt_hours[hour_of_day] * population.owns_fridge
 
 	@staticmethod
 	def _hours_in_days(time_axis, first_day, stop_day):

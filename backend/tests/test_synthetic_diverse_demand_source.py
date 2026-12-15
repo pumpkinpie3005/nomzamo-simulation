@@ -20,8 +20,14 @@ START_DATE = datetime.date(2025, 3, 1)
 
 
 def make_population(house_count):
+	# nobody owns a fridge or TV here, so these tests look at the routines and sliders alone
 	cohort = CohortSpecification(
-		name="All", share_percent=100.0, pv_rated_peak_watts=60.0, battery_capacity_watt_hours=90.0
+		name="All",
+		share_percent=100.0,
+		pv_rated_peak_watts=60.0,
+		battery_capacity_watt_hours=90.0,
+		fridge_ownership_percent=0.0,
+		tv_ownership_percent=0.0,
 	)
 
 	return CohortPopulationBuilder().build([cohort], house_count=house_count, seed=1)
