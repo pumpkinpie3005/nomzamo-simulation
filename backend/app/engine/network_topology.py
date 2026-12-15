@@ -122,3 +122,14 @@ class NetworkTopology:
 	def segment_flows(self, net_injection):
 		# power moving over each segment towards the root: everything downstream of the segment
 		return self.subtree_sums(net_injection)[..., self._child_of_segment]
+
+	def cumulative_from_root(self, segment_values):
+		# for each node, the sum of the values of the segments between it and the root (the root gets 0);
+		# the last axis is the segments, and the work is one pass down the levels for every hour at once
+		table = np.asarray(segment_values, dtype=float)
+		by_segment = np.moveaxis(table, -1, 0)
+		totals = np.zeros((self.node_count, *by_segment.shape[1:]))
+		for level in self._levels.levels[1:]:
+			totals[level] = totals[self._parents[level]] + by_segment[self._segment_of_node[level]]
+
+		return np.moveaxis(totals, 0, -1)
