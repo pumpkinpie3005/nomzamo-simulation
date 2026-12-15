@@ -26,6 +26,8 @@ def _check_inputs(total, weights):
 	if total > 0 and weights.sum() <= 0:
 		raise ValueError("Give at least one weight above zero to share the items between.")
 
+	return
+
 
 def _largest_remainder(total, weights):
 	# give each cohort the whole part of its share, then hand the spare items to the

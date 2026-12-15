@@ -45,6 +45,8 @@ class BatteryFleet:
 		self._stored_watt_hours = self._capacity_watt_hours * starting_state_of_charge_fraction
 		self.step_hours = step_hours
 
+		return
+
 	@staticmethod
 	def _check_settings(capacities, efficiencies, charge_limits, power_limits, start, step_hours):
 		# plain messages, because engineers read these on the settings screen
@@ -68,6 +70,8 @@ class BatteryFleet:
 
 		if step_hours <= 0:
 			raise ValueError("Step length must be above 0 hours.")
+
+		return
 
 	@property
 	def count(self):

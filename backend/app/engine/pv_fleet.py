@@ -19,6 +19,8 @@ class PvFleet:
 		self._rated_peak_watts = ratings
 		self.system_derating_fraction = system_derating_fraction
 
+		return
+
 	@property
 	def count(self):
 		# number of houses in the fleet
