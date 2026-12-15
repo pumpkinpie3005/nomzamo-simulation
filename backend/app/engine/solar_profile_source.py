@@ -8,6 +8,13 @@ import numpy as np
 class SolarProfileSource(ABC):
 	"""Gives the output per watt of panel for each hour (assumption C5). One village location for now."""
 
+	@property
+	@abstractmethod
+	def label(self):
+		# says where the numbers came from, so reports never pass calculated sun off as measured
+
+		raise NotImplementedError
+
 	@abstractmethod
 	def hourly_factors(self, time_axis):
 		# (hours,) output per watt of panel at the village for every hour of the run

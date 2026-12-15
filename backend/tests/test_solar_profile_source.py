@@ -14,6 +14,8 @@ AXIS = TimeAxis.for_days(datetime.date(2025, 3, 1), 3)
 class RisingSource(SolarProfileSource):
 	# hour i has factor i / 100, so every hour is easy to recognise
 
+	label = "made-up test source"
+
 	def __init__(self, series=None):
 		self._series = series
 
