@@ -111,6 +111,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Placeholders:** The TV hours, the 50% fridge running share and the flat fridge shape are invented. The 20 W and 55 W ratings come from the paper's Table 3.
 - **Affects:** Demand, and so every sizing and trading result.
 
+### B15. Every house has its own habits, and still varies from day to day
+- **Rule:** Each house gets its own set of routine probabilities (its habits), drawn once from the seed around the village mix. On each day the house picks a routine using those probabilities. The routine slider blends between "every house is typical" (0) and "habits spread around the mix" (1). A placeholder number, the habit concentration (3.0), says how far houses stray from the mix: lower means very different houses, higher means all alike.
+- **Why:** In real life everyone has different routines, and one family tends to repeat theirs. Drawing each day from one shared mix would make every house look the same over a year. With habits, the village average still follows the mix, but one house may be an early sleeper most days.
+- **Repeatability:** A house's habits depend only on the seed and its position, so the first houses keep their habits when the village grows. Each day still depends only on the seed and the day number (B11).
+- **Affects:** Demand, which houses fail first, and how much trading can help.
+
 ## C. Solar, battery and starting conditions
 
 ### C1. Solar comes from the house location

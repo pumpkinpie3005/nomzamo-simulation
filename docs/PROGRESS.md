@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T09b are done. Next task: T09c (house habits), then T10. 243 tests pass, ruff is clean.
+- T00 to T09c are done. Next task: T10 (solar sources). 256 tests pass, ruff is clean.
 
 ## Done
+- T09c: Each house has its own habit probabilities (a Dirichlet draw around the mix, scaled by the slider and a placeholder habit concentration). Daily routine is drawn from them, still depending only on the seed and the day number, so chunked runs match whole runs. Habits are cached per village size. The old test that every house varies over 20 days now says most houses vary. 100,000 houses for 30 days takes well under 3 seconds.
 - T09b: Routines are now lights and phone only. TV owners add a per-routine TV extra and fridge owners add a flat hourly fridge load, then the load size slider scales the total. `RoutineLibrary` carries the extra numbers (all in `defaults.py`, PLACEHOLDER). The routine `late_tv` was renamed `late_evening` because it no longer contains the TV. A mutation check found a test gap (TV extra always using the typical routine), so a test was added for it.
 - T09a: Cohorts have fridge and TV ownership percentages. `HousePopulation` holds who owns what and the builder hands out owners in exact per-cohort counts, seeded, with fridge and TV chosen independently. Demand does not use it yet (T09b). Also T00: ruff rule PLR1711 turned off because it deleted the explicit returns the style needs.
 - T09: `RoutineLibrary`, `DailyRoutineSampler`, `DemandProfileSource` and `SyntheticDiverseDemandSource`. Two sliders (routine spread and load size spread), a routine picked per house per day, repeatable by seed, identical whether run whole or in chunks of days, and a house keeps its demand whatever the village size. A 2,000-house year takes about 0.15 seconds. Five deliberate bugs were each caught by the tests.
