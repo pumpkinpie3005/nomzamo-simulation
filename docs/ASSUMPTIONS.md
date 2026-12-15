@@ -186,4 +186,5 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Rule:** History is only as durable as the database behind it. On Render's free tier the disk is wiped on restart or redeploy, so history would be lost there.
 - **Why:** This is a limit of free hosting, not of the design. The repository class is swappable, so a persistent database can be chosen without changing the engine.
 - **Affects:** Deployment (T37). The choice of a persistent database is an open decision.
-- **How to change it:** Use a hosted database, or run the tool on a laptop or university server where the file persists.
+- **Decision:** Until a paid Render plan with a persistent disk is chosen, the tool runs on your laptop and the SQLite history file stays there. The file uses a `.db` name so Git ignores it (it can hold house locations, which are personal data under POPIA). Back it up by copying the file.
+- **How to change it:** Move to a paid host with a persistent disk, or a hosted database, by swapping the storage class.
