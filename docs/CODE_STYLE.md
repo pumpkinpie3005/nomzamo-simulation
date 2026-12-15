@@ -29,3 +29,4 @@ def charge(self, offered_energy_watt_hours):
 - No engineering number in code. Values come from settings or `defaults.py`.
 - Classes own their data and their behaviour. Plain data classes are only for settings in and summaries out.
 - Loops run over hours. Work across houses uses arrays, not loops.
+- Ruff's rule PLR1711 is turned off in `pyproject.toml` because it deletes the explicit `return` that habit 5 keeps. Check any other auto-fix against these habits before accepting it.
