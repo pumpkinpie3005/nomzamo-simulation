@@ -38,6 +38,11 @@ Is it cheaper to meet a service target by upgrading each house's own solar and b
 - Charts for a sample of houses.
 - An Excel workbook with an Inputs sheet (settings, seed, software version, date), summaries and hourly detail for a sample.
 
+## 6a. Run history
+- Every run is saved automatically under its project (community) with a name, date, settings, seed and software version.
+- A "Past runs" page lists them. You can open one, compare two, re-run it with changes, rename it or delete it.
+- Saved runs keep the headline results and a sample of hourly detail. Full hourly data is regenerated on request from the saved settings and seed.
+
 ## 7. Quality rules
 - Energy balance holds in every hour for every house.
 - No hard-coded engineering values. Defaults only in `defaults.py`.
