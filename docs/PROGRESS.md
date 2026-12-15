@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T08 are done. Next task: T09 (demand sources and the two diversity sliders). 168 tests pass, ruff is clean.
+- T00 to T09 are done. Next task: T10 (solar sources). 204 tests pass, ruff is clean.
 
 ## Done
+- T09: `RoutineLibrary`, `DailyRoutineSampler`, `DemandProfileSource` and `SyntheticDiverseDemandSource`. Two sliders (routine spread and load size spread), a routine picked per house per day, repeatable by seed, identical whether run whole or in chunks of days, and a house keeps its demand whatever the village size. A 2,000-house year takes about 0.15 seconds. Five deliberate bugs were each caught by the tests.
 - T08: `apportion` (largest remainder rounding), `HousePopulation` (all houses as arrays; fleets, cohort questions and stratified samples) and `CohortPopulationBuilder` (shares to houses, repeatable by seed). 100,000 houses build in well under a second. Five deliberate bugs were each caught by the tests.
 - T07: `StudySettings`, `CohortSpecification` and `TariffSettings` (frozen, validated, unknown settings refused), `plain_problems` turns errors into plain sentences, new slider and seed defaults. Settings survive a JSON save and load. `CostAssumptions` waits for T26 and `StudySummary` for T19.
 - T06: regression fixture `prototype_standalone_cases.json` (five scenarios, up to 8 houses for a week) made by running the verified prototype once. The new engine matches it hour by hour for every series. The last scenario makes the 50 W charge and 100 W discharge limits bind, so removing either limit makes the comparison fail.
@@ -41,6 +42,8 @@ See `ASSUMPTIONS.md` for the full list with reasons.
   - T14 converters: a 0.9 efficient converter at each end gives delivered / sent = 0.81.
   - T13 cables: loss is I squared times R, with loop resistance 2 x length x resistance per metre.
 - `BatteryFleet` takes one efficiency and one set of power limits for the whole fleet, and a capacity per house. If cohorts need different efficiencies or limits, make them per-house arrays when that task needs it.
+
+- All houses currently share the same routines. Different service levels per cohort (for example houses with a fridge, 800 Wh a day versus 86 Wh) need a per-cohort demand scale. Decide before T20.
 
 ## Open questions
 - Format of the community's demand data, once it is collected.
