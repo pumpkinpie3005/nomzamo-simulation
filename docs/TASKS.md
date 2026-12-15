@@ -58,5 +58,5 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T34 | Run and progress | Job status shown |
 | T35 | Answer page (plain sentence, warnings, charts, Excel) | Matches API results |
 | T36 | Multiple communities as projects | Projects separate |
-| T38 | Past runs page: list, open, compare two, re-run with changes, rename, delete | Saved run reopens with identical results |
 | T37 | Deployment (Render free tier, static site plus web service) | Smoke test passes |
+| T38 | Past runs page: list, open, compare two, re-run with changes, rename, delete | Saved run reopens with identical results |
