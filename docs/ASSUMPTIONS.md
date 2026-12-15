@@ -93,6 +93,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** PV output and curtailment.
 - **How to change it:** Set the derating fraction (between 0 and 1) per fleet.
 
+### C6. Battery energy is counted at the battery terminals
+- **Rule:** Energy offered for charging and energy delivered on discharge are measured at the battery terminals. Losses happen inside: charging stores offered x charge efficiency, and delivering X takes X / discharge efficiency out of storage. Charge and discharge power limits apply to the terminal energy.
+- **Why:** The rest of the system only sees what goes in and what comes out, so losses stay inside the battery and the energy balance is easy to check. It matches the earlier prototype, so old hand calculations still apply.
+- **Affects:** Battery state of charge, unmet demand and the energy-balance check.
+- **How to change it:** Efficiencies and limits are settings per fleet.
+
 ## D. Network and trading
 
 ### D1. Trees are exact, rings and meshes are approximate
