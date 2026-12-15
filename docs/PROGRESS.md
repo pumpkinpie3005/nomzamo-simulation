@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T15 are done. Next task: T16 (layout builders). 494 tests pass, ruff is clean.
+- T00 to T16 are done. Next task: T16a (electrical feasibility checks, added at your request). 538 tests pass, ruff is clean.
 
 ## Done
+- T16: Layout builders. `TreeAssembler` (links to rooted network, shared by all), `StarLayoutBuilder`, `ChainLayoutBuilder`, `TreeLayoutBuilder` (via `MinimumSpanningLinks`, Delaunay then MST, handles lines, duplicates and 100,000 houses), `RingLayoutBuilder` (opens the far link, keeps it as a paid-for spare), `ClusterLayoutBuilder` (trees inside clusters plus bridges) and `UserDrawnLayoutBuilder` (exact tree, or loops kept as spares, plain errors for gaps and bad house numbers). Added scipy, a route factor and a minimum cable length (all placeholders, D2a). Mutation checks found three test gaps (duplicate house positions, ring seam wrap-around, index equal to house count); all fixed. One survivor accepted: a one-house cluster check that is equivalent either way.
 - T15: `TreeLevels` (parent list into levels, with plain errors for no root, two roots, loops and missing parents) and `NetworkTopology` (path to root, segments on a path, visit order leaves first, subtree sums and segment flows for a whole table of hours in one pass, an approximation note for flattened rings). Star, chain and tree checked by hand. A 5,000-deep chain and a 100,000-house star are tested. Mutation checks found one gap (root not the first node); covered.
 - T14: `ConverterModel`: flat efficiency, power rating, standby energy, input needed for a delivery. Numbers can be one value or one per house (arrays broadcast over hours and houses). Hand check: two converters at 0.9 deliver 0.81. All numbers are placeholders (D8). Mutation checks caught every change.
 - T13: Cables. `CableType` (resistance, loop resistance, loss, drop, cost), `CableCatalogue` (ordered list, columns of numbers, cheapest-first order for the size selector) and `CableSegmentSet` (loss, drop, loading, limit flags and cost for N segments in one array operation, with a copy-on-change way to switch every segment to one cable). Hand calculation: 10 A over 100 m of 2.5 mm2 copper (no warm factor) drops 13.76 V and loses 137.6 W. All table numbers except the resistivities are placeholders (assumption D3a). Mutation checks caught every change.
