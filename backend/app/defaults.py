@@ -157,6 +157,7 @@ CONVERTER_RATED_WATTS = PICOGRID_MAX_POWER_WATTS  # PLACEHOLDER: most power in
 # fmt: off
 CABLE_ROUTE_FACTOR = 1.2  # PLACEHOLDER: cable runs are longer than the straight line between two houses
 DEFAULT_LAYOUT_CABLE_NAME = "copper 4 mm2"  # PLACEHOLDER: cable used when the engineer does not choose
+MIN_CABLE_LENGTH_METRES = 1.0  # PLACEHOLDER: shortest cable laid, for a house right beside a junction
 # fmt: on
 
 # --- service target ---

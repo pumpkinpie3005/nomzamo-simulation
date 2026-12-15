@@ -4,6 +4,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import breadth_first_order
 
+from backend.app import defaults
 from backend.app.engine.cable_segment_set import CableSegmentSet
 from backend.app.engine.network_topology import NetworkTopology
 
@@ -32,9 +33,8 @@ class TreeAssembler:
 		parents = self._parents(first_nodes, second_nodes, node_count, root)
 		children = np.flatnonzero(parents >= 0)
 		straight = np.linalg.norm(positions[children] - positions[parents[children]], axis=1)
-		segments = CableSegmentSet.uniform(
-			self._catalogue, straight * self._route_factor, cable_name
-		)
+		lengths = np.maximum(straight * self._route_factor, defaults.MIN_CABLE_LENGTH_METRES)
+		segments = CableSegmentSet.uniform(self._catalogue, lengths, cable_name)
 
 		return NetworkTopology(parents, house_count, segments, **topology_extras)
 
