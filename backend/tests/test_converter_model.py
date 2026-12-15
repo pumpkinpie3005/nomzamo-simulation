@@ -96,3 +96,30 @@ def test_the_default_converter_uses_the_numbers_in_the_defaults_file():
 
 	assert converter.delivered_watts(10.0) == pytest.approx(10.0 * defaults.CONVERTER_EFFICIENCY)
 	assert converter.standby_watt_hours(1.0) == pytest.approx(defaults.CONVERTER_STANDBY_WATTS)
+
+
+def test_power_sent_to_the_network_is_held_to_the_output_limit_and_power_drawn_to_the_input_rating():
+	# 500 W rated at 0.9 efficiency delivers at most 450 W, but may draw 500 W
+	converter = ConverterModel(0.9, 0.5, 500.0)
+
+	assert converter.exceeds_rating([449.0, 451.0, -499.0, -501.0]).tolist() == [
+		False,
+		True,
+		False,
+		True,
+	]
+
+
+def test_the_rating_check_follows_each_houses_own_converter():
+	converter = ConverterModel(1.0, 0.0, [100.0, 300.0])
+
+	assert converter.exceeds_rating([[200.0, 200.0], [-200.0, -200.0]]).tolist() == [
+		[True, False],
+		[True, False],
+	]
+
+
+def test_power_exactly_at_the_rating_is_allowed():
+	converter = ConverterModel(0.5, 0.0, 400.0)
+
+	assert converter.exceeds_rating([200.0, -400.0]).tolist() == [False, False]
