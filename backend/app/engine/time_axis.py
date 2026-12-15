@@ -20,6 +20,8 @@ class TimeAxis:
 		self.hour_count = hour_count
 		self.time_zone_name = time_zone_name
 
+		return
+
 	@classmethod
 	def for_days(cls, start_date, day_count, time_zone_name=defaults.TIME_ZONE_NAME):
 		# whole days are the usual case, so give them a friendlier way in

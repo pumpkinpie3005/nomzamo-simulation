@@ -18,6 +18,8 @@ class HourlyDispatchEngine:
 		self.verify_each_hour = verify_each_hour
 		self.balance_tolerance_watt_hours = balance_tolerance_watt_hours
 
+		return
+
 	def run(
 		self, pv_fleet, battery_fleet, demand_watt_hours, solar_factors, recorded_house_indices=None
 	):
@@ -52,6 +54,8 @@ class HourlyDispatchEngine:
 
 		if np.any(demand < 0):
 			raise ValueError("Demand cannot be negative.")
+
+		return
 
 	@staticmethod
 	def _dispatch_one_hour(pv_fleet, battery_fleet, demand_watt_hours, solar_factors):

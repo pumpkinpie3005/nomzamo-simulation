@@ -61,6 +61,8 @@ class StudySettings(BaseModel):
 				)
 			seen.add(cohort.name)
 
+		return
+
 	def _check_cohort_shares(self):
 		# shares are percentages of the village, so they must add up to the whole village
 		total_percent = sum(cohort.share_percent for cohort in self.cohorts)
@@ -68,6 +70,8 @@ class StudySettings(BaseModel):
 			raise ValueError(
 				f"Cohort shares add up to {total_percent:g}%, but they must add up to 100%."
 			)
+
+		return
 
 	def time_axis(self):
 		# the hours this study will simulate, in the community's local time

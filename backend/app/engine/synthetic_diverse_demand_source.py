@@ -30,6 +30,8 @@ class SyntheticDiverseDemandSource(DemandProfileSource):
 		self._load_size_spread = load_size_diversity * max_load_size_spread
 		self._seed = seed
 
+		return
+
 	@classmethod
 	def from_settings(cls, study_settings, routine_library=None):
 		# the sliders and seed live in the study settings; the routines come from the library

@@ -38,6 +38,8 @@ class CohortPopulationBuilder:
 		if not cohort_specifications:
 			raise ValueError("Give at least one cohort.")
 
+		return
+
 	@staticmethod
 	def _mixed_cohort_numbers(houses_per_cohort, seed):
 		# houses are shuffled so cohorts are spread through the village, not laid out in blocks

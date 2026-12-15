@@ -22,6 +22,8 @@ class RoutineLibrary:
 		self._mix_fractions = mix / mix.sum()
 		self.typical_routine_name = typical_routine_name
 
+		return
+
 	@classmethod
 	def from_defaults(cls):
 		# the shapes and mix in defaults.py are placeholders until survey data replaces them
@@ -49,6 +51,8 @@ class RoutineLibrary:
 			raise ValueError(
 				f"The typical routine '{typical_routine_name}' is not one of the routines."
 			)
+
+		return
 
 	@property
 	def names(self):

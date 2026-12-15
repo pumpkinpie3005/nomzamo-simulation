@@ -18,6 +18,8 @@ class DailyRoutineSampler:
 		self._routine_weights = routine_library.routine_weights(routine_diversity)
 		self._seed = seed
 
+		return
+
 	def sample_day(self, house_count, day_number):
 		# a fresh generator per day, so asking for day 5 gives the same answer
 		# whether or not days 0 to 4 were asked for first (long runs are cut into chunks of days)

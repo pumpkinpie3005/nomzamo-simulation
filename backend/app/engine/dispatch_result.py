@@ -37,6 +37,8 @@ class DispatchResult:
 		}
 		self._totals = {name: np.zeros(house_count) for name in FLOW_SERIES}
 
+		return
+
 	def record_hour(self, hour_index, values):
 		# values maps each series name to one number per house for this hour
 		for name, per_house in values.items():
@@ -44,6 +46,8 @@ class DispatchResult:
 
 			if name in self._totals:
 				self._totals[name] += per_house
+
+		return
 
 	def hourly(self, series_name):
 		# read-only (hours, recorded houses) array, so callers cannot change the record
@@ -87,3 +91,5 @@ class DispatchResult:
 					f"Energy balance broken on the {side} side in hour {hour_index}, house {worst_house}: "
 					f"off by {error[worst_house]:.6f} Wh."
 				)
+
+		return

@@ -20,6 +20,8 @@ class HousePopulation:
 		self._battery_capacity_watt_hours = np.array(battery_capacity_watt_hours, dtype=float)
 		self._check_consistency()
 
+		return
+
 	def _check_consistency(self):
 		# arrays of different lengths would pair a house with another house's equipment
 		lengths = {
@@ -36,6 +38,8 @@ class HousePopulation:
 			self._cohort_index.min() < 0 or self._cohort_index.max() >= len(self._cohort_names)
 		):
 			raise ValueError("A cohort number outside the list of cohort names was found.")
+
+		return
 
 	@property
 	def count(self):
