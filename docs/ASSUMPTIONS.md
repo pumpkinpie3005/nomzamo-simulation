@@ -100,6 +100,11 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** Nothing has been measured at Nomzamo yet. They are labelled PLACEHOLDER so nobody mistakes them for results.
 - **How to change it:** Replace them in `defaults.py` or upload measured demand.
 
+### B13. Each cohort says what share of its houses own a fridge and a TV
+- **Rule:** A cohort has a fridge percentage and a TV percentage (placeholders: 15% and 40%). Exactly that share of the cohort's houses, rounded to whole houses, own the appliance. A spare half house goes to the owners. Which houses own it is chosen at random from the seed, and fridge and TV are chosen independently.
+- **Why:** In real life some houses have a fridge or a TV and some do not, and a fridge changes a house's demand more than anything else (about 800 Wh a day against 86 Wh in the paper). Exact counts keep the village total predictable. Separate random streams mean changing the TV share never moves the fridge owners.
+- **Affects:** Demand (from T09b), and the cohort fields on the settings page.
+
 ## C. Solar, battery and starting conditions
 
 ### C1. Solar comes from the house location
