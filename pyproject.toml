@@ -23,5 +23,9 @@ pythonpath = ["."]
 line-length = 100
 target-version = "py311"
 
+[tool.ruff.lint]
+# PLR1711 would delete the explicit `return` at the end of functions, which our style keeps (docs/CODE_STYLE.md)
+ignore = ["PLR1711"]
+
 [tool.ruff.format]
 indent-style = "tab"  # matches the style in docs/CODE_STYLE.md
