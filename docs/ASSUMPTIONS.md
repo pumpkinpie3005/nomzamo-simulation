@@ -214,6 +214,13 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** Cable loss, voltage drop, whether a layout is allowed, and the cable cost in the total.
 - **How to change it:** Edit `CABLE_TABLE` and the warm factor in `defaults.py`.
 
+### D8. Each house's converter has a flat efficiency, a power rating and a standby draw
+- **Rule:** Power going into a converter is capped at its rating. What comes out is the accepted power times a fixed efficiency (placeholder 90%). A connected converter also draws a small standby power (placeholder 0.5 W), which the network will take from the house's own energy. A trade between two houses passes two converters (sender and receiver), so 90% each delivers 81%. Direction of flow is the network's job, so the converter only sees sizes.
+- **Why:** The brief asks for converter limits and losses. A flat efficiency is the simplest honest model, and the placeholders are invented until a converter is chosen. Counting both ends is physically what happens on a DC link between two 12 V houses.
+- **Limits:** Real converters are less efficient at light load and have a no-load loss, so a flat efficiency is kind to small trades. The rating limits input power (not output) to keep the model simple. Cable loss is separate (D3).
+- **Affects:** Energy delivered, how much a house can send or receive in one hour, and every trade's price (D4: losses are not charged to the buyer).
+- **How to change it:** Change the three numbers in `defaults.py`. Each house can have its own numbers. A load-dependent efficiency would be a new class with the same methods.
+
 ### D4. Buyers pay for delivered energy, sellers earn for sent energy
 - **Rule:** Losses in cables and converters are not charged to the buyer. A network fee is added, set in settings.
 - **Why:** The brief says buyers pay for delivered energy.
