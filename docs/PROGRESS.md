@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T09c are done. Next task: T10 (solar sources). 256 tests pass, ruff is clean.
+- T00 to T10 are done. Next task: T11 (uploaded demand, template, validation). 314 tests pass, ruff is clean.
 
 ## Done
+- T10: Solar sources. `SolarProfileSource` (interface), `ClearSkySolarSource` (calculated, labelled), `PvgisTypicalYear`, `PvgisCache`, `PvgisDownloader` (fetcher is passed in, so tests never go online) and `CachedPvgisSolarSource`, plus `choose_solar_source`. A source returns one series per village and hands the engine a no-copy (hours, houses) view. `TimeAxis.hours_in_days` was moved out of the demand source so both sources share it. Mutation checks caught every change except a tiny term in the sun-position formula (0.0009 rad), which is smaller than any hourly result can show. PVGIS format is checked against its documentation only; the first real download must be looked at by eye.
 - T09c: Each house has its own habit probabilities (a Dirichlet draw around the mix, scaled by the slider and a placeholder habit concentration). Daily routine is drawn from them, still depending only on the seed and the day number, so chunked runs match whole runs. Habits are cached per village size. The old test that every house varies over 20 days now says most houses vary. 100,000 houses for 30 days takes well under 3 seconds.
 - T09b: Routines are now lights and phone only. TV owners add a per-routine TV extra and fridge owners add a flat hourly fridge load, then the load size slider scales the total. `RoutineLibrary` carries the extra numbers (all in `defaults.py`, PLACEHOLDER). The routine `late_tv` was renamed `late_evening` because it no longer contains the TV. A mutation check found a test gap (TV extra always using the typical routine), so a test was added for it.
 - T09a: Cohorts have fridge and TV ownership percentages. `HousePopulation` holds who owns what and the builder hands out owners in exact per-cohort counts, seeded, with fridge and TV chosen independently. Demand does not use it yet (T09b). Also T00: ruff rule PLR1711 turned off because it deleted the explicit returns the style needs.

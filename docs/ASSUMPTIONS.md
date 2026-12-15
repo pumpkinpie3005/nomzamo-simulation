@@ -166,6 +166,21 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** All runs. The check costs a few array operations per hour and can be switched off for speed once trusted.
 - **How to change it:** Tolerance is `ENERGY_BALANCE_TOLERANCE_WATT_HOURS` in `defaults.py`.
 
+
+### C9. The calculated clear-sky curve is a rough stand-in
+- **Rule:** When no PVGIS data is saved, solar comes from a calculated clear-sky curve for the village position (the sun's height from the date, hour and position, then the Haurwitz clear-sky formula on a flat surface). Each hour uses the sun at the middle of the hour. The result is multiplied by one placeholder output fraction (0.7) to stand in for clouds, panel tilt and losses. Reports say "clear-sky (calculated, not measured)".
+- **Why:** Tests and first runs need sunshine without the internet, and a curve with the right day length and seasons is better than a made-up shape. One honest knob is simpler than guessing separate cloud, tilt and loss numbers.
+- **Limits:** Every day is as sunny as every other day of the same date, so there are no cloudy spells. That makes batteries look better than they will be. Use PVGIS data for real decisions.
+- **Affects:** PV output for every house when no PVGIS file is saved.
+- **How to change it:** Edit the output fraction and village position in `defaults.py`, or save PVGIS data.
+
+### C10. PVGIS data becomes a typical year, saved on disk
+- **Rule:** PVGIS hourly data is downloaded once for the village position (2005 to 2020, a 1 kW panel at the best fixed angle, with PVGIS's standard 14% system loss), checked, and saved under `data/cache/`. Every year is averaged into one typical year by calendar month, day and UTC hour. Output per watt of panel is PVGIS power divided by the panel size. A 29 February borrows 28 February if no downloaded year had one. A run asks for the hours it needs by date, so any year can be simulated.
+- **Why:** Tests and runs must never need the internet (project rule 9), and a typical year keeps one cloudy or sunny year from deciding the result. The file is checked before it is saved so an error page cannot replace good data. PVGIS already includes losses, so the extra derating stays at 1.0 (C5).
+- **Limits:** Averaging smooths out cloudy spells, so a typical year is kinder to batteries than a real bad week. PVGIS stamps values about ten minutes past the hour; each value is used for the hour that starts at that UTC hour. The tests use made-up files in PVGIS's format, because I could not download from PVGIS here. The format was checked against the PVGIS documentation, and the first real download should be looked at by eye.
+- **Affects:** PV output, and the chooser: saved PVGIS data is used when present, otherwise the clear-sky curve.
+- **How to change it:** Change the years, panel size, loss and tilt option in `defaults.py`, and download again.
+
 ## D. Network and trading
 
 ### D1. Trees are exact, rings and meshes are approximate
