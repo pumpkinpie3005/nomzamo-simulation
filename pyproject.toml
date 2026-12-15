@@ -1,0 +1,27 @@
+[project]
+name = "nomzamo-simulator"
+version = "0.1.0"
+description = "Peer-to-peer DC microgrid simulator for Nomzamo Agri-Village"
+requires-python = ">=3.11"
+dependencies = [
+	"numpy>=1.26",
+	"pandas>=2.1",
+	"pydantic>=2.5",
+]
+
+[dependency-groups]
+dev = [
+	"pytest>=8.0",
+	"ruff>=0.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.format]
+indent-style = "tab"  # matches the style in docs/CODE_STYLE.md
