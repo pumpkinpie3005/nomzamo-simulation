@@ -148,5 +148,10 @@ CABLE_TABLE = (  # PLACEHOLDER: every number in this table is invented until sup
 )
 # fmt: on
 
+# --- converters ---
+CONVERTER_EFFICIENCY = 0.90  # PLACEHOLDER: fraction of the power in that comes out of one converter
+CONVERTER_STANDBY_WATTS = 0.5  # PLACEHOLDER: what a connected converter draws while doing nothing
+CONVERTER_RATED_WATTS = PICOGRID_MAX_POWER_WATTS  # PLACEHOLDER: most power in
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
