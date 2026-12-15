@@ -56,11 +56,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** Demand profile and how much is available to sell.
 - **How to change it:** Through the routine-spread slider.
 
-### B5. Demand data is hourly only
-- **Rule:** The demand format is not known yet. The tool accepts several layouts, shows a plain-English preview, and checks them. Finer data is averaged to hours.
-- **Why:** The community has not been surveyed yet.
+### B5. Uploaded demand is energy per hour, in one of two layouts
+- **Rule:** The community's demand format is not known yet, so two layouts are accepted, as csv or xlsx: (1) one timestamp column and one column per house, or (2) three columns, house_id, timestamp and watt_hours (one row per house and hour). Rows may be every 5, 10, 15, 20, 30 or 60 minutes; energy within an hour is added up. Values are watt-hours, or kilowatt-hours if the engineer says so. Clock times are the village's local time. House j in the file is house j in the village, so the counts must match. The file must cover every hour of the run.
+- **Checks:** Missing or text cells, repeated times, gaps, incomplete hours, negative numbers and any house above 500 Wh in an hour (the paper's 500 W picogrid limit, which usually means the wrong unit) are reported in plain English with the row, house and time. Nothing is silently fixed or filled with zero.
+- **Why:** The community has not been surveyed yet, so no format can be assumed. Adding energy (not averaging) is right because each row is energy used in that interval. A hard error is safer than guessing, because a wrong demand file would give wrong answers that look right. An earlier draft said finer data would be "averaged"; that was wrong for energy.
 - **Affects:** Upload step.
-- **How to change it:** A blank template workbook is provided; new layouts are added as new reader classes.
+- **How to change it:** A blank template (csv or Excel, with a Read me sheet) is provided. A new layout is a new class that follows `DemandLayout`.
 
 ### B6. Shares are rounded to whole houses so the total is exact
 - **Rule:** Each cohort gets the whole-number part of its share of the village. Houses left over go to the cohorts with the biggest fractional parts (largest remainder method). A tie goes to the cohort listed first. Counts always add up to the village size.
