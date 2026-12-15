@@ -200,3 +200,20 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** Deployment (T37). The choice of a persistent database is an open decision.
 - **Decision:** Until a paid Render plan with a persistent disk is chosen, the tool runs on your laptop and the SQLite history file stays there. The file uses a `.db` name so Git ignores it (it can hold house locations, which are personal data under POPIA). Back it up by copying the file.
 - **How to change it:** Move to a paid host with a persistent disk, or a hosted database, by swapping the storage class.
+
+## H. Settings and input checking
+
+### H1. Settings are checked once, in plain English, and then frozen
+- **Rule:** Every setting is validated when it is created. A bad value is refused with a plain sentence that names the setting (for example "House count must be at least 1." or "Cohort shares add up to 90%, but they must add up to 100%."). Misspelt or unknown settings are reported instead of ignored. Once created, settings cannot be changed.
+- **Why:** The settings screen shows these messages to engineers, so they must make sense without knowing the code. A typo that is silently ignored would give a plausible but wrong answer. Frozen settings mean a run cannot change halfway, so a saved run (G1) really records what was used.
+- **Affects:** Every study and the web form.
+- **How to change it:** Limits live next to each setting. Rounding allowed on cohort shares is `COHORT_SHARE_TOLERANCE_PERCENT` in `defaults.py`.
+
+### H2. Cohort shares must add up to the whole village
+- **Rule:** The shares of all cohorts must total 100% (within 0.01% for rounding), and each cohort needs its own name. A cohort may have no battery or no panel.
+- **Why:** A total below or above 100% would leave houses unaccounted for or invented. Names identify cohorts in reports.
+- **Affects:** Population building (T08).
+
+### H3. Settings are built in stages
+- **Rule:** The tool settings (StudySettings, CohortSpecification, TariffSettings) exist now. Cost settings come with the cost model (T26) and the final summary of results with the metrics (T19).
+- **Why:** A setting is only useful once something uses it, and cost settings depend on choices not made yet.
