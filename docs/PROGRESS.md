@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T05 are done. Next task: T06 (regression fixtures from the earlier prototype). 80 tests pass, ruff is clean.
+- T00 to T06 are done. Next task: T07 (pydantic settings classes). 87 tests pass, ruff is clean.
 
 ## Done
+- T06: regression fixture `prototype_standalone_cases.json` (five scenarios, up to 8 houses for a week) made by running the verified prototype once. The new engine matches it hour by hour for every series. The last scenario makes the 50 W charge and 100 W discharge limits bind, so removing either limit makes the comparison fail.
 - T05: `HourlyDispatchEngine` and `DispatchResult`: solar, then battery, then unmet; spare to battery, then curtailment, for every house at once. Hourly energy balance is checked and the run stops at the first failure. Hour-by-hour detail is kept only for chosen houses; totals cover everyone. Checked by hand cases, a two-house independence test, a 60-house random run, and three deliberate bugs that the tests caught.
 - T04: `BatteryFleet`: charge state, efficiencies, power and charge limits for every house at once. Tested by hand calculation, by a 200-hour random invariant run and by an energy in and out balance.
 - T03: `PvFleet`: panel ratings for every house as one array; output is rating times solar factor, for one hour or a whole year at once. Inputs are validated with plain messages.
@@ -32,6 +33,12 @@ See `ASSUMPTIONS.md` for the full list with reasons.
 ## Notes for later tasks
 - Starting the first day at the first solar hour (ASSUMPTIONS C2) is applied when the study assembles its inputs (T20), by trimming the time axis. The engine itself runs whatever hours it is given.
 - The engine takes demand and solar as (hours, houses) arrays. For very large villages the study will feed it in chunks of days (T22).
+
+- Hand calculations kept from the prototype, to be used as test cases when their tasks arrive:
+  - T18 trade settlement: a lossless 30 Wh trade at R2/kWh credit and R0.5/kWh fee gives seller credit R0.06, fee R0.015, buyer debit R0.075.
+  - T14 converters: a 0.9 efficient converter at each end gives delivered / sent = 0.81.
+  - T13 cables: loss is I squared times R, with loop resistance 2 x length x resistance per metre.
+- `BatteryFleet` takes one efficiency and one set of power limits for the whole fleet, and a capacity per house. If cohorts need different efficiencies or limits, make them per-house arrays when that task needs it.
 
 ## Open questions
 - Format of the community's demand data, once it is collected.
