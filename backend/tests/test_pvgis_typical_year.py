@@ -53,11 +53,13 @@ def test_the_same_data_serves_any_year_of_the_run():
 
 def test_a_leap_day_borrows_feb_28_when_no_downloaded_year_had_one():
 	days = [(2, 27), (2, 28), (3, 1)]
-	typical = PvgisTypicalYear.from_json_text(pvgis_json({2019: 1.0, 2021: 2.0}, days))
+	days_differ = lambda month, day: day / 100.0  # makes Feb 27 and Feb 28 give different sun
+	typical = PvgisTypicalYear.from_json_text(pvgis_json({2019: 1.0, 2021: 2.0}, days, days_differ))
 	leap_day = TimeAxis.for_days(datetime.date(2028, 2, 29), 1)
 	feb_28 = TimeAxis.for_days(datetime.date(2027, 2, 28), 1)
 
 	assert (typical.factors_for(leap_day) == typical.factors_for(feb_28)).all()
+	assert typical.factors_for(leap_day)[12] == pytest.approx(0.8 * 0.28 * 1.5)
 
 
 def test_a_leap_day_in_the_data_is_used_as_it_is():
