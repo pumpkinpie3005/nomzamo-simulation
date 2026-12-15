@@ -7,6 +7,7 @@ LIMIT_PHRASES = {
 	"less_than": ("must be below", "lt"),
 	"less_than_equal": ("must be at most", "le"),
 }
+ACRONYMS = {"pv": "PV"}  # words that stay in capitals in labels
 TYPE_PHRASES = {
 	"missing": "is required",
 	"int_parsing": "must be a whole number",
@@ -56,12 +57,16 @@ def _describe(problem):
 
 def _label(location):
 	# ('items', 0, 'share_percent') becomes "Items, item 1, share percent"
-	parts = [
-		f"item {part + 1}" if isinstance(part, int) else part.replace("_", " ") for part in location
-	]
+	parts = [f"item {part + 1}" if isinstance(part, int) else _words(part) for part in location]
 	label = ", ".join(parts)
 
 	return label[0].upper() + label[1:]
+
+
+def _words(field_name):
+	# share_percent becomes "share percent", and pv stays "PV"
+
+	return " ".join(ACRONYMS.get(word, word) for word in field_name.split("_"))
 
 
 def _phrase(problem):
