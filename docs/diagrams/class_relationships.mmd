@@ -1,0 +1,47 @@
+classDiagram
+direction LR
+class CommunityStudy
+class HousePopulation
+class PvFleet
+class BatteryFleet
+class NetworkTopology
+class CableSegmentSet
+class DemandProfileSource { <<abstract>> }
+class SyntheticDiverseDemandSource
+class UploadedArchetypeDemandSource
+class SolarProfileSource { <<abstract>> }
+class PvgisSolarSource
+class ClearSkySolarSource
+class LayoutBuilder { <<abstract>> }
+class StarLayoutBuilder
+class ChainLayoutBuilder
+class RingLayoutBuilder
+class TreeLayoutBuilder
+class ClustersWithBridgeLayoutBuilder
+class TradingPolicy { <<abstract>> }
+class SellerGuaranteePolicy
+class SurplusOnlyPolicy
+class ResultRepository { <<abstract>> }
+class SqliteResultRepository
+HousePopulation *-- PvFleet
+HousePopulation *-- BatteryFleet
+NetworkTopology *-- CableSegmentSet
+DemandProfileSource <|-- SyntheticDiverseDemandSource
+DemandProfileSource <|-- UploadedArchetypeDemandSource
+SolarProfileSource <|-- PvgisSolarSource
+SolarProfileSource <|-- ClearSkySolarSource
+LayoutBuilder <|-- StarLayoutBuilder
+LayoutBuilder <|-- ChainLayoutBuilder
+LayoutBuilder <|-- RingLayoutBuilder
+LayoutBuilder <|-- TreeLayoutBuilder
+LayoutBuilder <|-- ClustersWithBridgeLayoutBuilder
+TradingPolicy <|-- SellerGuaranteePolicy
+TradingPolicy <|-- SurplusOnlyPolicy
+ResultRepository <|-- SqliteResultRepository
+CommunityStudy o-- HousePopulation
+CommunityStudy o-- NetworkTopology
+CommunityStudy o-- DemandProfileSource
+CommunityStudy o-- SolarProfileSource
+CommunityStudy o-- LayoutBuilder
+CommunityStudy o-- TradingPolicy
+CommunityStudy o-- ResultRepository
