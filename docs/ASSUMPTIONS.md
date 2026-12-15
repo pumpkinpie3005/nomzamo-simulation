@@ -118,6 +118,13 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Repeatability:** A house's habits depend only on the seed and its position, so the first houses keep their habits when the village grows. Each day still depends only on the seed and the day number (B11).
 - **Affects:** Demand, which houses fail first, and how much trading can help.
 
+### B16. A location file has one row per house, and is checked before it is used
+- **Rule:** A csv or Excel file with a latitude and a longitude for each house, plus an optional house id and an optional cohort name. Without an id, houses are numbered in row order. Houses are paired with the village's houses by row position, as with uploaded demand (B5). Distances use a flat map around the village centre, in metres. The importer reports: missing or text coordinates, coordinates off the globe (and asks if latitude and longitude are swapped), repeated house ids, two houses at exactly the same place, a wrong house count, unknown or blank cohort names, and a village wider than 20 km.
+- **Why:** Real positions replace the random mixing of cohorts (B7). The flat map is accurate to a fraction of a percent over a village and is cheap for 100,000 houses. The 20 km limit is a placeholder: a typo in one digit puts a house kilometres away and would quietly ruin every cable length. Nothing is guessed or fixed silently.
+- **Privacy:** Positions are personal data (E4). Error messages give row numbers, house ids and at most one out-of-range value, never a list of coordinates. Test files use made-up positions.
+- **Affects:** Which houses are neighbours, cable lengths, and the village's sunshine position.
+- **How to change it:** Edit the accepted headers and the span limit in `defaults.py`.
+
 ## C. Solar, battery and starting conditions
 
 ### C1. Solar comes from the house location
