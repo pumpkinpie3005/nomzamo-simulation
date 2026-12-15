@@ -173,3 +173,17 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Rule:** `CommunitySizingOptimiser` (T24) is built after the simulation works. It treats each cohort as a node and tests whether building extra solar and battery for trading is cheaper than upgrading each house alone. Its answer is always checked by the full simulation.
 - **Why:** It answers the research question directly, and cohorts keep it small for any village size. It is an approximation, so it must not be trusted without the check.
 - **How to change it:** It is a separate class and can be left out.
+
+## G. Run history
+
+### G1. Past runs are saved automatically
+- **Rule:** Each run is stored with its project, name, date, all settings, the seed and the software version, plus the headline results and a sample of hourly detail. Full hourly data is regenerated from the settings and seed when asked for.
+- **Why:** Engineers need to find, compare and repeat earlier runs. Storing every hour of every house for every run would grow without limit. The same settings, seed and version give the same answer, so regeneration loses nothing.
+- **Affects:** Storage and the Past runs page.
+- **How to change it:** Retention and the sample size are settings. A run can be deleted by hand.
+
+### G2. History needs storage that survives restarts
+- **Rule:** History is only as durable as the database behind it. On Render's free tier the disk is wiped on restart or redeploy, so history would be lost there.
+- **Why:** This is a limit of free hosting, not of the design. The repository class is swappable, so a persistent database can be chosen without changing the engine.
+- **Affects:** Deployment (T37). The choice of a persistent database is an open decision.
+- **How to change it:** Use a hosted database, or run the tool on a laptop or university server where the file persists.
