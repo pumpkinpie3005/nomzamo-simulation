@@ -116,5 +116,14 @@ MAX_PLAUSIBLE_HOURLY_WATT_HOURS = 500.0  # SOURCE: Aswat et al., 500 W maximum p
 MAX_PROBLEMS_SHOWN = 5  # CONVENTION: show the first few errors, a long list is hard to read
 # fmt: on
 
+# --- house locations ---
+# fmt: off
+EARTH_RADIUS_METRES = 6_371_000.0  # SOURCE: mean Earth radius
+MAX_VILLAGE_SPAN_METRES = 20_000.0  # PLACEHOLDER: houses further apart than this are probably a typing error
+LOCATION_LATITUDE_COLUMN_NAMES = ("latitude", "lat")  # CONVENTION: accepted headers
+LOCATION_LONGITUDE_COLUMN_NAMES = ("longitude", "lon", "lng", "long")  # CONVENTION: accepted headers
+LOCATION_COHORT_COLUMN_NAMES = ("cohort", "group", "type")  # CONVENTION: accepted headers
+# fmt: on
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
