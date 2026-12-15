@@ -142,6 +142,10 @@ def test_count_is_the_number_of_houses():
 	assert reference_battery(capacity_watt_hours=[10.0, 20.0]).count == 2
 
 
+def test_step_length_is_available_to_the_engine():
+	assert reference_battery(step_hours=0.5).step_hours == 0.5
+
+
 def test_wrong_number_of_offers_is_rejected():
 	battery = reference_battery(capacity_watt_hours=[100.0, 100.0])
 
