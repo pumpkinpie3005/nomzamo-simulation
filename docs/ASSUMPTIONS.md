@@ -62,3 +62,85 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** Upload step.
 - **How to change it:** A blank template workbook is provided; new layouts are added as new reader classes.
 
+## C. Solar, battery and starting conditions
+
+### C1. Solar comes from the house location
+- **Rule:** Hourly solar for each house comes from cached PVGIS data for its location. If that is missing, a calculated clear-sky curve is used and labelled as such.
+- **Why:** Location-based solar is in the brief, and tests must not need the internet.
+- **Affects:** PV output.
+- **How to change it:** Pick the solar source in settings.
+
+### C2. The first day starts at the first solar hour
+- **Rule:** The simulation starts at the first hour with sunshine, with the battery at its starting charge setting.
+- **Why:** Starting at midnight with an arbitrary battery level distorts the first day. This was your suggestion.
+- **Affects:** Day one of every run.
+- **How to change it:** The start-at-first-solar-hour option can be switched off.
+
+### C3. Battery rules
+- **Rule:** The battery has charge and discharge efficiency, charge and discharge power limits, and a minimum and maximum charge. It never goes outside them.
+- **Why:** These are the real limits of a lead-acid or lithium pack.
+- **Affects:** Unmet demand and curtailment.
+- **How to change it:** All values are editable. Defaults are marked PLACEHOLDER.
+
+### C4. Wasted solar is counted as curtailment
+- **Rule:** Solar that can neither serve demand nor be stored is reported as curtailed, never silently dropped.
+- **Why:** The energy balance must always add up so errors show.
+- **Affects:** Reports and the energy-balance check.
+
+## D. Network and trading
+
+### D1. Trees are exact, rings and meshes are approximate
+- **Rule:** Layouts shaped like trees are solved exactly. Rings and meshes use the lowest-resistance route and are labelled approximations.
+- **Why:** Exact tree maths is fast. Loops need a full network solution that is too slow for large communities in version 1.
+- **Affects:** Layout results.
+- **How to change it:** A full solver can be added later behind the same interface.
+
+### D2. You supply the layouts, the tool does not invent them
+- **Rule:** The tool evaluates layouts you give it (star, chain, ring, tree, clusters with a bridge, or drawn by you). It does not choose cable routes.
+- **Why:** You asked for this. Route design depends on terrain and ownership the tool cannot see.
+- **Affects:** Layout comparison.
+
+### D3. Cable losses are I squared times R
+- **Rule:** A cable loses power equal to current squared times its resistance. The loop resistance is two times length times resistance per metre (out and back).
+- **Why:** Standard DC physics. Verified by hand calculation tests.
+- **Affects:** Delivered energy and voltage drop.
+
+### D4. Buyers pay for delivered energy, sellers earn for sent energy
+- **Rule:** Losses in cables and converters are not charged to the buyer. A network fee is added, set in settings.
+- **Why:** The brief says buyers pay for delivered energy.
+- **Affects:** Settlement and who gains from trading.
+
+### D5. Tariffs are editable
+- **Rule:** Solar and non-solar prices are set in R/kWh. Defaults are PLACEHOLDER.
+- **Why:** No agreed tariff exists yet.
+
+### D6. A seller is never worse off in battery terms
+- **Rule:** A seller's battery may not fall below the level it would have held with no network. This is checked by running the same houses alone in step with the real run.
+- **Why:** Otherwise a house could sell its evening supply and lose power later. The shadow run makes the check cheap for any number of houses.
+- **Affects:** How much a house may sell. It lowers the saving from trading, which is reported.
+- **How to change it:** Switch the policy to a surplus-only or unrestricted one.
+
+### D7. No house worse off than standalone (on by default)
+- **Rule:** The answer shows whether every house pays no more than it would alone, and the cost of enforcing that.
+- **Why:** You approved it. A scheme that harms some households will not be accepted.
+- **How to change it:** A setting. The result always shows its cost.
+
+## E. Optimiser and results
+
+### E1. Objective is total annualised cost in rand
+- **Rule:** Equipment cost is spread over its lifetime using a discount rate, and cable cost is added. The tool minimises the total while meeting the service target.
+- **Why:** One number engineers can compare between "upgrade each house" and "link houses".
+- **How to change it:** Lifetimes and the discount rate are editable.
+
+### E2. Sizing uses one representative house per cohort
+- **Rule:** The linear programme sizes one typical house per cohort and applies the answer to the whole cohort.
+- **Why:** Keeps the problem small for any village size. Results are then checked with the full simulation.
+
+### E3. Every run is reproducible
+- **Rule:** The Excel workbook has an Inputs sheet with all settings, the seed, the software version and the date.
+- **Why:** So anyone can see what produced a result and run it again.
+
+### E4. Privacy
+- **Rule:** House locations are personal data (POPIA). They are never committed to Git and are kept out of public files.
+- **Why:** The repository is public for now.
+
