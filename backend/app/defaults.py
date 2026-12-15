@@ -94,5 +94,16 @@ VILLAGE_LONGITUDE_DEGREES = 29.98  # PLACEHOLDER: degrees, east is positive
 # PLACEHOLDER: average share of clear-sky output after clouds, panel tilt and losses
 CLEAR_SKY_OUTPUT_FRACTION = 0.7  # PLACEHOLDER: between 0 and 1
 
+# --- measured solar data (PVGIS) ---
+CACHE_DIRECTORY = "data/cache"  # CONVENTION: downloaded data is kept here and never committed
+# SOURCE: PVGIS non-interactive API
+PVGIS_BASE_URL = "https://re.jrc.ec.europa.eu/api/v5_3/seriescalc"  # SOURCE: PVGIS 5.3
+PVGIS_START_YEAR = 2005  # PLACEHOLDER: first year averaged into the typical year
+PVGIS_END_YEAR = 2020  # PLACEHOLDER: last year averaged into the typical year
+PVGIS_PEAK_POWER_KILOWATTS = 1.0  # CONVENTION: one kW panel, so watts out equal factor times 1000
+PVGIS_SYSTEM_LOSS_PERCENT = 14.0  # SOURCE: PVGIS default for wiring, heat and dirt losses
+PVGIS_USE_OPTIMAL_ANGLES = True  # PLACEHOLDER: panels tilted for the best yearly output
+PVGIS_TIMEOUT_SECONDS = 60  # CONVENTION: give up on a slow download after this long
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
