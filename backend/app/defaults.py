@@ -46,23 +46,42 @@ DEFAULT_TV_OWNERSHIP_PERCENT = 40.0  # PLACEHOLDER: share of a cohort's houses t
 # Energy a typical house uses in each hour of the day, 00:00 to 23:00 (Wh per hour).
 # Shapes follow the qualitative evening and early-morning load in Aswat et al. Fig. 15.
 # fmt: off
-ROUTINE_HOURLY_WATT_HOURS = {  # PLACEHOLDER: invented numbers of the right size, replace with survey data
+ROUTINE_HOURLY_WATT_HOURS = {  # PLACEHOLDER: lights and phone only, no TV or fridge (those are added below)
 	"typical": (
 		0.5, 0.5, 0.5, 0.5, 0.5, 10.0, 10.0, 0.5, 0.5, 0.5, 0.5, 0.5,
-		0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 12.0, 16.0, 16.0, 12.0, 6.0, 0.5,
+		0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 9.0, 9.0, 9.0, 6.0, 3.0, 0.5,
 	),
 	"early_bed": (
 		0.5, 0.5, 0.5, 0.5, 0.5, 10.0, 6.0, 0.5, 0.5, 0.5, 0.5, 0.5,
-		0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 12.0, 12.0, 6.0, 0.5, 0.5, 0.5,
+		0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 9.0, 9.0, 3.0, 0.5, 0.5, 0.5,
 	),
-	"late_tv": (
-		6.0, 0.5, 0.5, 0.5, 0.5, 10.0, 10.0, 0.5, 0.5, 0.5, 0.5, 0.5,
-		0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 12.0, 36.0, 36.0, 36.0, 26.0, 12.0,
+	"late_evening": (
+		3.0, 0.5, 0.5, 0.5, 0.5, 10.0, 10.0, 0.5, 0.5, 0.5, 0.5, 0.5,
+		0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 9.0, 9.0, 9.0, 9.0, 6.0, 6.0,
+	),
+}
+# what a 20 W TV adds on top of each routine, only in houses that own one (assumption B14)
+TV_EXTRA_HOURLY_WATT_HOURS = {  # PLACEHOLDER: hours watched are invented; 20 W is from Aswat et al. Table 3
+	"typical": (
+		0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+		0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 10.0, 20.0, 10.0, 0.0, 0.0,
+	),
+	"early_bed": (
+		0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+		0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 10.0, 10.0, 0.0, 0.0, 0.0, 0.0,
+	),
+	"late_evening": (
+		0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+		0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 20.0, 20.0, 20.0, 20.0, 10.0,
 	),
 }
 # fmt: on
+FRIDGE_RATED_WATTS = 55.0  # SOURCE: Aswat et al. Table 3
+FRIDGE_DUTY_FRACTION = 0.5  # PLACEHOLDER: share of each hour the compressor runs (assumption B14)
+FRIDGE_WH_PER_HOUR = FRIDGE_RATED_WATTS * FRIDGE_DUTY_FRACTION  # CONVENTION: Wh used per hour
+FRIDGE_HOURLY_WATT_HOURS = [FRIDGE_WH_PER_HOUR] * 24  # CONVENTION: same in every hour
 # how often each routine happens on a day when the routine slider is at one
-ROUTINE_MIX = {"typical": 0.5, "early_bed": 0.25, "late_tv": 0.25}  # PLACEHOLDER
+ROUTINE_MIX = {"typical": 0.5, "early_bed": 0.25, "late_evening": 0.25}  # PLACEHOLDER
 TYPICAL_ROUTINE_NAME = "typical"  # PLACEHOLDER: routine of every house when the slider is zero
 MAX_LOAD_SIZE_SPREAD = 0.6  # PLACEHOLDER: log-scale spread of load sizes at slider one
 
