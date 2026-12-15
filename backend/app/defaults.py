@@ -105,5 +105,16 @@ PVGIS_SYSTEM_LOSS_PERCENT = 14.0  # SOURCE: PVGIS default for wiring, heat and d
 PVGIS_USE_OPTIMAL_ANGLES = True  # PLACEHOLDER: panels tilted for the best yearly output
 PVGIS_TIMEOUT_SECONDS = 60  # CONVENTION: give up on a slow download after this long
 
+# --- uploaded demand files ---
+# fmt: off
+UPLOAD_DEFAULT_UNIT = "Wh"  # CONVENTION: energy per row unless the engineer says kWh
+UPLOAD_UNIT_TO_WATT_HOURS = {"Wh": 1.0, "kWh": 1000.0}  # CONVENTION: the engine always uses Wh
+UPLOAD_TIMESTAMP_COLUMN_NAMES = ("timestamp", "time", "datetime", "date_time")  # CONVENTION: headers
+UPLOAD_HOUSE_COLUMN_NAMES = ("house_id", "house", "household", "household_id")  # CONVENTION: headers
+UPLOAD_ENERGY_COLUMN_NAMES = ("watt_hours", "wh", "energy", "demand")  # CONVENTION: headers
+MAX_PLAUSIBLE_HOURLY_WATT_HOURS = 500.0  # SOURCE: Aswat et al., 500 W maximum per picogrid
+MAX_PROBLEMS_SHOWN = 5  # CONVENTION: show the first few errors, a long list is hard to read
+# fmt: on
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
