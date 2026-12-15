@@ -99,6 +99,18 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** Battery state of charge, unmet demand and the energy-balance check.
 - **How to change it:** Efficiencies and limits are settings per fleet.
 
+### C7. Dispatch order inside each hour
+- **Rule:** Each hour, for each house: (1) solar serves the load directly, (2) the battery serves what is left, (3) anything still missing is unmet demand. Spare solar then charges the battery, and whatever the battery cannot take is curtailed. A house never charges and discharges in the same hour.
+- **Why:** Using solar directly avoids battery losses, and a house with spare solar has no unmet demand to serve. The rule is simple, matches how a picogrid controller behaves, and makes the energy balance easy to check.
+- **Affects:** Unmet demand, curtailment, battery wear and later what a house can sell.
+- **How to change it:** The order lives in one method, so another policy can replace it.
+
+### C8. Every hour is checked for energy balance
+- **Rule:** In every hour, for every house, solar plus battery discharge must equal demand served plus charge plus curtailment, and demand must equal served plus unmet, within a small rounding tolerance. The run stops at the first hour that fails and names the hour and house.
+- **Why:** A balance error means energy appeared or vanished, so every later number would be wrong. Catching it at the source is cheaper than finding it in a report.
+- **Affects:** All runs. The check costs a few array operations per hour and can be switched off for speed once trusted.
+- **How to change it:** Tolerance is `ENERGY_BALANCE_TOLERANCE_WATT_HOURS` in `defaults.py`.
+
 ## D. Network and trading
 
 ### D1. Trees are exact, rings and meshes are approximate
