@@ -153,5 +153,11 @@ CONVERTER_EFFICIENCY = 0.90  # PLACEHOLDER: fraction of the power in that comes 
 CONVERTER_STANDBY_WATTS = 0.5  # PLACEHOLDER: what a connected converter draws while doing nothing
 CONVERTER_RATED_WATTS = PICOGRID_MAX_POWER_WATTS  # PLACEHOLDER: most power in
 
+# --- network layouts ---
+# fmt: off
+CABLE_ROUTE_FACTOR = 1.2  # PLACEHOLDER: cable runs are longer than the straight line between two houses
+DEFAULT_LAYOUT_CABLE_NAME = "copper 4 mm2"  # PLACEHOLDER: cable used when the engineer does not choose
+# fmt: on
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
