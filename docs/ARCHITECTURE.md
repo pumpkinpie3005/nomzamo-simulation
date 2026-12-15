@@ -101,7 +101,7 @@ For a village with no grid, is it cheaper to meet a service target by upgrading 
 | Class | Job | Key functions |
 |---|---|---|
 | `MetricsCalculator` | Unmet demand, losses, cost, seller harm, per-house and per-cohort | `summarise(...)` |
-| `ResultRepository` (abstract) | Saves and loads studies | `save(summary)`, `load(study_id)` |
+| `ResultRepository` (abstract) | Saves, loads and lists studies per project (the run history) | `save(summary)`, `load(study_id)`, `list_runs(project)`, `delete(study_id)` |
 | `SqliteResultRepository` | SQLite version; Postgres version can replace it later | same |
 | `ExcelReportWriter` | Writes the workbook for a study | `write(summary, file_path)` |
 | `ProjectRepository` | Many communities as separate projects | `create(name)`, `list()` |
