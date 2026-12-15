@@ -9,6 +9,9 @@ TIME_STEP_HOURS = 1.0  # CONVENTION: one simulation step is one hour
 TIME_ZONE_NAME = "Africa/Johannesburg"  # CONVENTION: SAST, no daylight saving
 START_AT_FIRST_SOLAR_HOUR = True  # CONVENTION: avoids an arbitrary midnight start (assumption C2)
 
+# --- numerical checks ---
+ENERGY_BALANCE_TOLERANCE_WATT_HOURS = 1e-6  # CONVENTION: rounding allowed in balance checks
+
 # --- picogrid sizes from the Aswat, Cronje and van Wyk paper ---
 PICOGRID_MAX_POWER_WATTS = 500.0  # SOURCE: Aswat 2026 12 V picogrid max; PLACEHOLDER
 TIER_2_BATTERY_CAPACITY_WATT_HOURS = 90.0  # SOURCE: Aswat 2026 Tier 2; PLACEHOLDER
