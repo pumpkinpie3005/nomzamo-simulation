@@ -12,13 +12,21 @@ class NetworkTopology:
 	s-th non-root node in node order. Flow is positive when power moves towards the root.
 	"""
 
-	def __init__(self, parent_of_node, house_count, segments, approximation_note=None):
+	def __init__(
+		self,
+		parent_of_node,
+		house_count,
+		segments,
+		approximation_note=None,
+		redundant_segments=None,
+	):
 		# a ring or mesh is handed in already flattened to a tree, with a note saying so (D1)
 		self._levels = TreeLevels(parent_of_node)
 		self._parents = np.array(parent_of_node, dtype=int)
 		self.house_count = int(house_count)
 		self.segments = segments
 		self.approximation_note = approximation_note
+		self._redundant_segments = redundant_segments  # laid and paid for, but carries no flow
 		self._check_sizes()
 		self._child_of_segment = np.flatnonzero(self._parents >= 0)
 		self._segment_of_node = np.full(self._parents.size, -1, dtype=int)
@@ -61,6 +69,16 @@ class NetworkTopology:
 		# false for a ring or mesh that was flattened to a tree
 
 		return self.approximation_note is None
+
+	def capital_cost_rand(self):
+		# the tree's cables plus any spare cables of a flattened ring, which are bought all the same
+		spare_cost = (
+			0.0
+			if self._redundant_segments is None
+			else self._redundant_segments.capital_cost_rand()
+		)
+
+		return self.segments.capital_cost_rand() + spare_cost
 
 	def depths(self):
 		# steps from the root, one per node; a copy

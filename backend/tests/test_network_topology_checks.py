@@ -75,3 +75,15 @@ def test_segment_flows_work_when_the_root_is_not_the_first_node():
 	star = topology(STAR, house_count=3)
 
 	assert star.segment_flows(np.array([1.0, 2.0, 3.0, 0.0])).tolist() == [1.0, 2.0, 3.0]
+
+
+def test_the_capital_cost_counts_every_cable_including_spare_ones_that_carry_no_flow():
+	spare = CableSegmentSet.uniform(CATALOGUE, [30.0], "c")
+	segments = CableSegmentSet.uniform(CATALOGUE, [10.0, 10.0, 10.0], "c")
+	plain = NetworkTopology(np.array(STAR), 3, segments)
+	with_spare = NetworkTopology(np.array(STAR), 3, segments, redundant_segments=spare)
+
+	# the test cable costs R18 per metre: 30 m is R540, and the spare 30 m adds R540
+	assert plain.capital_cost_rand() == pytest.approx(540.0)
+	assert with_spare.capital_cost_rand() == pytest.approx(1080.0)
+	assert with_spare.segment_count == 3  # spare cables never count as flow paths
