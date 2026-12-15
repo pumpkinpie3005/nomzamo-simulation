@@ -44,7 +44,7 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T24 | `CommunitySizingOptimiser` (cohort-level network LP), if you approve | Checked against full simulation |
 | T25 | `CableSizeSelector` | Cheapest cable inside limits |
 | T26 | `LayoutComparer` and `CostAssumptions` | Layouts ranked by annualised cost |
-| T27 | Database and `ResultRepository` (SQLite, swappable) | Save and load round trip |
+| T27 | Database and `ResultRepository` (SQLite, swappable): save, load, list, delete runs per project | Save, list and load round trip; deleting one run leaves others |
 | T28 | FastAPI routes and background jobs | API tests pass; engine has no web imports |
 | T29 | `ExcelReportWriter` with Inputs sheet | Workbook reproduces a run |
 
@@ -58,4 +58,5 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T34 | Run and progress | Job status shown |
 | T35 | Answer page (plain sentence, warnings, charts, Excel) | Matches API results |
 | T36 | Multiple communities as projects | Projects separate |
+| T38 | Past runs page: list, open, compare two, re-run with changes, rename, delete | Saved run reopens with identical results |
 | T37 | Deployment (Render free tier, static site plus web service) | Smoke test passes |
