@@ -32,11 +32,22 @@ class TreeAssembler:
 		self._check(first_nodes, node_count, root)
 		parents = self._parents(first_nodes, second_nodes, node_count, root)
 		children = np.flatnonzero(parents >= 0)
-		straight = np.linalg.norm(positions[children] - positions[parents[children]], axis=1)
-		lengths = np.maximum(straight * self._route_factor, defaults.MIN_CABLE_LENGTH_METRES)
+		lengths = self._cable_lengths(children, parents[children], positions)
 		segments = CableSegmentSet.uniform(self._catalogue, lengths, cable_name)
 
 		return NetworkTopology(parents, house_count, segments, **topology_extras)
+
+	def spare_cables(self, first_nodes, second_nodes, positions, cable_name):
+		# cables laid but carrying no flow (a ring's open link), priced like any other cable
+		lengths = self._cable_lengths(first_nodes, second_nodes, positions)
+
+		return CableSegmentSet.uniform(self._catalogue, lengths, cable_name)
+
+	def _cable_lengths(self, first_nodes, second_nodes, positions):
+		# straight line between the ends, stretched by the route factor, never below the minimum
+		straight = np.linalg.norm(positions[first_nodes] - positions[second_nodes], axis=1)
+
+		return np.maximum(straight * self._route_factor, defaults.MIN_CABLE_LENGTH_METRES)
 
 	@staticmethod
 	def _check(first_nodes, node_count, root):
