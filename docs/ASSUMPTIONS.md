@@ -62,6 +62,23 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** Upload step.
 - **How to change it:** A blank template workbook is provided; new layouts are added as new reader classes.
 
+### B6. Shares are rounded to whole houses so the total is exact
+- **Rule:** Each cohort gets the whole-number part of its share of the village. Houses left over go to the cohorts with the biggest fractional parts (largest remainder method). A tie goes to the cohort listed first. Counts always add up to the village size.
+- **Why:** 33.33% of 101 houses is not a whole number, and plain rounding can lose or invent houses. This rule is fair, always exact and gives the same answer every time.
+- **Affects:** How many houses each cohort gets. A cohort whose share rounds to zero houses is reported so the screen can warn.
+- **How to change it:** The rule is one small function (`apportion`).
+
+### B7. Houses of different cohorts are mixed through the village
+- **Rule:** The builder shuffles which house belongs to which cohort using the seed, so the same seed gives the same village. This only applies when no file says which house is in which cohort.
+- **Why:** With no location data yet, blocks of identical houses would make neighbours unrealistically alike and would bias network results. Uploaded locations (T12) will override this with the real positions.
+- **Affects:** Layouts and trading between neighbours.
+- **How to change it:** Change the seed, or upload a file with a row per house.
+
+### B8. Samples for detailed results are spread across cohorts
+- **Rule:** The houses recorded hour by hour are chosen in proportion to cohort size, and every cohort that has houses gets at least one. The choice is random but repeats with the same seed.
+- **Why:** A plain random sample could miss a small cohort entirely, hiding exactly the houses an upgrade targets.
+- **Affects:** Charts and the Excel hourly sheets (F1). Totals always cover every house.
+
 ## C. Solar, battery and starting conditions
 
 ### C1. Solar comes from the house location
