@@ -28,6 +28,7 @@
 See `ASSUMPTIONS.md` for the full list with reasons.
 
 ## Open questions
+- Which persistent database to use for run history when deployed (Render free tier loses its disk on restart, see ASSUMPTIONS G2).
 - Format of the community's demand data, once it is collected.
 
 ## Blocked
