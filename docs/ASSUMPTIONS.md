@@ -207,6 +207,13 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** Standard DC physics. Verified by hand calculation tests.
 - **Affects:** Delivered energy and voltage drop.
 
+### D3a. The cable list is a placeholder table, and cables run warm
+- **Rule:** The default catalogue has copper (1.5 to 25 mm2) and aluminium (16 to 50 mm2) cables. Resistance comes from the material's resistivity at 20 C (standard values) divided by the cross-section, then raised by a warm factor of 1.1. Each cable has a safe current and a price per metre. A segment is over its limit when the current is above the safe current. Every segment has one cable.
+- **Why:** The resistivities are standard. The warm factor stands for cables in the sun, because copper resistance rises about 0.4% per degree. The safe currents and prices are invented placeholders, because no supplier prices or installation method have been chosen. The numbers are marked PLACEHOLDER in `defaults.py`, and the whole table can be replaced.
+- **Limits:** Safe current depends on how and where the cable is laid (buried, in conduit, in air). One table cannot cover all of that, so the default is a rough middle value. The loop resistance counts both conductors (D3).
+- **Affects:** Cable loss, voltage drop, whether a layout is allowed, and the cable cost in the total.
+- **How to change it:** Edit `CABLE_TABLE` and the warm factor in `defaults.py`.
+
 ### D4. Buyers pay for delivered energy, sellers earn for sent energy
 - **Rule:** Losses in cables and converters are not charged to the buyer. A network fee is added, set in settings.
 - **Why:** The brief says buyers pay for delivered energy.
