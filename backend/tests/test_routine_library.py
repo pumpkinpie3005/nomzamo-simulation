@@ -59,7 +59,7 @@ def test_the_default_routines_differ_in_how_much_energy_they_use():
 	library = RoutineLibrary.from_defaults()
 	totals = dict(zip(library.names, library.hourly_watt_hours_matrix().sum(axis=1)))
 
-	assert totals["early_bed"] < totals["typical"] < totals["late_tv"]
+	assert totals["early_bed"] < totals["typical"] < totals["late_evening"]
 
 
 def test_a_slider_outside_zero_to_one_is_rejected():
