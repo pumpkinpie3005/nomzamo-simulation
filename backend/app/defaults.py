@@ -1,0 +1,32 @@
+"""All default parameters in one place (rule 7). Units are in the names.
+
+PLACEHOLDER means the number is not real data and engineers must confirm it.
+SOURCE names where the number comes from. CONVENTION is a modelling choice, not a measurement.
+"""
+
+# --- time (assumptions A1 and A4) ---
+TIME_STEP_HOURS = 1.0  # CONVENTION: one simulation step is one hour
+TIME_ZONE_NAME = "Africa/Johannesburg"  # CONVENTION: SAST, no daylight saving
+START_AT_FIRST_SOLAR_HOUR = True  # CONVENTION: avoids an arbitrary midnight start (assumption C2)
+
+# --- picogrid sizes from the Aswat, Cronje and van Wyk paper ---
+PICOGRID_MAX_POWER_WATTS = 500.0  # SOURCE: Aswat 2026 12 V picogrid max; PLACEHOLDER
+TIER_2_BATTERY_CAPACITY_WATT_HOURS = 90.0  # SOURCE: Aswat 2026 Tier 2; PLACEHOLDER
+TIER_2_GENERATION_WATT_HOURS_PER_DAY = 237.0  # SOURCE: Aswat 2026 Tier 2; PLACEHOLDER
+
+# --- battery behaviour (assumption C3) ---
+BATTERY_CHARGE_EFFICIENCY = 0.95  # PLACEHOLDER: fraction of charging energy that is stored
+BATTERY_DISCHARGE_EFFICIENCY = 0.95  # PLACEHOLDER: fraction of stored energy delivered to the load
+BATTERY_MIN_STATE_OF_CHARGE_FRACTION = 0.2  # PLACEHOLDER: lowest allowed charge share
+BATTERY_MAX_STATE_OF_CHARGE_FRACTION = 1.0  # PLACEHOLDER: highest allowed charge share
+BATTERY_MAX_CHARGE_POWER_WATTS = 50.0  # PLACEHOLDER: charge power limit
+BATTERY_MAX_DISCHARGE_POWER_WATTS = 100.0  # PLACEHOLDER: discharge power limit
+BATTERY_STARTING_STATE_OF_CHARGE_FRACTION = 0.5  # PLACEHOLDER: charge at the start of a run
+
+# --- tariffs and fees (assumptions D4 and D5) ---
+SOLAR_TARIFF_RAND_PER_KILOWATT_HOUR = 2.0  # PLACEHOLDER: solar energy price
+NON_SOLAR_TARIFF_RAND_PER_KILOWATT_HOUR = 3.0  # PLACEHOLDER: price of battery-sourced energy
+NETWORK_FEE_RAND_PER_KILOWATT_HOUR = 0.5  # PLACEHOLDER: fee on delivered energy
+
+# --- service target ---
+ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
