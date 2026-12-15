@@ -61,6 +61,14 @@ class ConverterModel:
 
 		return self._rated_watts * self._efficiency
 
+	def exceeds_rating(self, network_power_watts):
+		# power put into the network (positive) must leave the converter within its output limit,
+		# and power drawn from it (negative) must enter within its input rating
+		power = np.asarray(network_power_watts, dtype=float)
+		limit = np.where(power >= 0, self.max_delivered_watts(), self._rated_watts)
+
+		return np.abs(power) > limit
+
 	def standby_watt_hours(self, connected_hours):
 		# energy a connected converter uses just by being switched on
 		return self._standby_watts * self._not_negative(connected_hours)
