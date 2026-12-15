@@ -79,6 +79,27 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** A plain random sample could miss a small cohort entirely, hiding exactly the houses an upgrade targets.
 - **Affects:** Charts and the Excel hourly sheets (F1). Totals always cover every house.
 
+### B9. Each routine has its own energy, so the routine slider changes timing and amount
+- **Rule:** A late TV night uses more energy than a typical day, and an early night uses less. The routine slider (0 to 1) blends between "every house follows the typical routine every day" (0) and "routines follow the mix, drawn independently per house per day" (1).
+- **Why:** Watching TV costs real energy (the paper lists a TV at 20 W), so changing the routine must change the amount as well as the timing.
+- **Affects:** Synthetic demand only. Uploaded data replaces it (B2).
+- **How to change it:** The routines and their mix are placeholders in `defaults.py` and can be edited or replaced by survey data.
+
+### B10. The load size slider scales each house's total energy, and keeps the average
+- **Rule:** Each house gets a size factor that multiplies all its demand. Factors follow a log-normal spread with an average of exactly 1, and the slider (0 to 1) sets the spread up to `MAX_LOAD_SIZE_SPREAD` (placeholder 0.6). A house keeps the same factor every day, and its factor does not change if more houses are added to the village.
+- **Why:** The slider should change how different houses are, not how much energy the village uses in total. A log-normal spread cannot go negative and has a few big houses, as real villages do.
+- **Affects:** Synthetic demand only.
+
+### B11. Each day is drawn independently from the seed and the day number
+- **Rule:** The routine each house follows on a given day depends only on the seed and the day number, never on which other days were simulated.
+- **Why:** Very large villages are simulated a few days at a time. Cutting a year into chunks must give exactly the same demand as running it in one go, so a saved run can be repeated.
+- **Affects:** Repeatability and large-village memory use.
+
+### B12. Routine numbers are placeholders, not data
+- **Rule:** The hourly shapes and the mix in `defaults.py` are invented numbers of a believable size (about 90 Wh on a typical day, in line with the paper's smallest 86 Wh system), shaped like the paper's evening and early-morning peaks.
+- **Why:** Nothing has been measured at Nomzamo yet. They are labelled PLACEHOLDER so nobody mistakes them for results.
+- **How to change it:** Replace them in `defaults.py` or upload measured demand.
+
 ## C. Solar, battery and starting conditions
 
 ### C1. Solar comes from the house location
