@@ -33,6 +33,7 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T14 | `ConverterModel` | Efficiency and standby tests |
 | T15 | `NetworkTopology` | Path to root and visit order tests |
 | T16 | Layout builders (star, chain, tree, ring, clusters with bridge, user-drawn) | Each builds a valid network |
+| T16a | Electrical feasibility: `RadialFlowSolver` and `NetworkFeasibilityChecker` | Kirchhoff and energy-conservation tests pass; limits reported in plain English |
 | T17 | `StandaloneShadowFleet` and trading policies | Seller never below shadow charge |
 | T18 | `NetworkTradeMatcher`, `SettlementCalculator`, `WalletLedger` | Prototype hand-calc trades reproduce (30 Wh case) |
 | T19 | `MetricsCalculator` | Seller harm and no-house-worse-off reported |
