@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T03 are done. Next task: T04 (BatteryFleet). 34 tests pass, ruff is clean.
+- T00 to T04 are done. Next task: T05 (HourlyDispatchEngine). 58 tests pass, ruff is clean.
 
 ## Done
+- T04: `BatteryFleet`: charge state, efficiencies, power and charge limits for every house at once. Tested by hand calculation, by a 200-hour random invariant run and by an energy in and out balance.
 - T03: `PvFleet`: panel ratings for every house as one array; output is rating times solar factor, for one hour or a whole year at once. Inputs are validated with plain messages.
 - T02: unit conversions (Wh, kWh, R per kWh) and `TimeAxis` (hourly, South African time, no daylight saving, day index and hour of day).
 - T01: uv project, pytest, ruff set to tab indentation, `defaults.py` with every value labelled PLACEHOLDER, SOURCE or CONVENTION, and tests that enforce the labels and keep web libraries out of the engine.
