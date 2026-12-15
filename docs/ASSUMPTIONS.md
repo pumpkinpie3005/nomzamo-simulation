@@ -144,3 +144,20 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Rule:** House locations are personal data (POPIA). They are never committed to Git and are kept out of public files.
 - **Why:** The repository is public for now.
 
+## F. Reporting, layouts and extra optimiser (decided after review)
+
+### F1. Summary on screen, detail in Excel
+- **Rule:** The web page shows summaries and charts for a sample of houses. The Excel download has the detail: Inputs, summary, per-house and per-cohort sheets, and hourly rows for a chosen sample of houses (default 100). Full hourly data for every house is a separate zipped CSV download.
+- **Why:** Excel stops at 1,048,576 rows per sheet, which is about 119 houses for a year of hours. A browser also cannot draw 100,000 houses. The zipped CSV keeps all detail without that limit.
+- **Affects:** Results page and the report writer.
+- **How to change it:** The sample size is a setting.
+
+### F2. "Clusters with a bridge" is an approximation of the paper
+- **Rule:** The layout in Fig. 21(a) of the paper is built as small groups of houses joined through one bridging node. Group size and bridge position are settings.
+- **Why:** The paper does not give enough detail to copy it exactly. This is labelled as an approximation in the tool.
+- **How to change it:** Replace the layout settings or draw your own.
+
+### F3. The cohort-level network optimiser is included, after the core engine
+- **Rule:** `CommunitySizingOptimiser` (T24) is built after the simulation works. It treats each cohort as a node and tests whether building extra solar and battery for trading is cheaper than upgrading each house alone. Its answer is always checked by the full simulation.
+- **Why:** It answers the research question directly, and cohorts keep it small for any village size. It is an approximation, so it must not be trusted without the check.
+- **How to change it:** It is a separate class and can be left out.
