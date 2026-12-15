@@ -175,3 +175,21 @@ Every field has a short help text and a sensible default. Engineering detail is 
 - Social factors from the paper: trust, ownership, who pays for shared assets
 
 
+## 10. Decisions confirmed and open questions
+
+Confirmed:
+1. Two diversity sliders: one for how spread out routines are, one for how different load sizes are.
+2. Trees are treated as exact. Rings and meshes are labelled approximations in version 1.
+3. Hosting: try Render's free tier (React as a static site, FastAPI as a web service). Large runs may need a laptop or university server.
+4. Uploaded community demand data overrides the sliders. Sliders are for approximation when no data has been collected.
+5. Optimiser minimises total annualised cost at a service target and only evaluates layouts the user supplies.
+6. The "no house worse off than standalone" rule is on by default.
+
+Also decided after review:
+7. Results: summary on screen, Excel for detail (see ASSUMPTIONS F1).
+8. Clusters with a bridge is an approximation of the paper's Fig. 21(a) (F2).
+9. The cohort-level `CommunitySizingOptimiser` is built after the core engine (F3).
+10. Code style follows `CODE_STYLE.md`.
+
+Still open:
+- Format of the community's demand data, once it is collected.
