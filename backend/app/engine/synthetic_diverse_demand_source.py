@@ -47,7 +47,7 @@ class SyntheticDiverseDemandSource(DemandProfileSource):
 
 	def demand_for_days(self, population, time_axis, first_day, stop_day):
 		# every hour of the chosen days: routine of that house on that day, times the house's size
-		hours = self._hours_in_days(time_axis, first_day, stop_day)
+		hours = time_axis.hours_in_days(first_day, stop_day)
 		routine_of_each_day = self._routine_of_each_day(population.count, first_day, stop_day)
 		routine_in_each_hour = routine_of_each_day[time_axis.day_index[hours] - first_day]
 		hour_of_day = time_axis.hour_of_day[hours][:, None]  # column, so it lines up with houses
@@ -68,14 +68,6 @@ class SyntheticDiverseDemandSource(DemandProfileSource):
 		# the fridge load of that hour, only for houses that own a fridge
 
 		return self._fridge_hourly_watt_hours[hour_of_day] * population.owns_fridge
-
-	@staticmethod
-	def _hours_in_days(time_axis, first_day, stop_day):
-		# positions on the time axis that fall inside the requested days
-		if not 0 <= first_day < stop_day <= time_axis.day_count:
-			raise ValueError("Ask for days inside the run, with the first day before the last.")
-
-		return np.flatnonzero((time_axis.day_index >= first_day) & (time_axis.day_index < stop_day))
 
 	def _routine_of_each_day(self, house_count, first_day, stop_day):
 		# (days, houses) routine numbers; the loop runs over days, never over houses
