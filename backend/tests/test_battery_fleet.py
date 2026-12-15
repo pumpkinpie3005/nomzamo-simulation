@@ -120,3 +120,73 @@ def test_a_house_with_no_battery_stores_and_gives_nothing():
 	assert battery.state_of_charge_fraction()[0] == 0.0
 
 
+def test_stored_energy_never_leaves_the_allowed_range():
+	# 200 random hours across 50 houses with random offers and requests
+	random_numbers = np.random.default_rng(seed=1)
+	capacities = random_numbers.uniform(20.0, 300.0, size=50)
+	battery = reference_battery(capacity_watt_hours=capacities)
+
+	for _ in range(200):
+		battery.charge(random_numbers.uniform(0.0, 200.0, size=50))
+		battery.discharge(random_numbers.uniform(0.0, 200.0, size=50))
+		stored = battery.stored_watt_hours
+		assert np.all(stored >= 0.2 * capacities - 1e-9)
+		assert np.all(stored <= 1.0 * capacities + 1e-9)
+
+
+def test_energy_in_and_out_balance_with_the_change_in_storage():
+	# stored change = accepted x charge efficiency - delivered / discharge efficiency
+	random_numbers = np.random.default_rng(seed=2)
+	battery = reference_battery(capacity_watt_hours=np.full(20, 150.0))
+	start_watt_hours = battery.stored_watt_hours.sum()
+	accepted_total = delivered_total = 0.0
+
+	for _ in range(100):
+		accepted_total += battery.charge(random_numbers.uniform(0.0, 100.0, size=20)).sum()
+		delivered_total += battery.discharge(random_numbers.uniform(0.0, 100.0, size=20)).sum()
+
+	change = battery.stored_watt_hours.sum() - start_watt_hours
+	assert change == pytest.approx(accepted_total * 0.9 - delivered_total / 0.9)
+
+
+def test_stored_energy_cannot_be_edited_from_outside():
+	battery = reference_battery()
+	battery.stored_watt_hours[0] = 999.0
+
+	assert battery.stored_watt_hours[0] == pytest.approx(50.0)
+
+
+def test_count_is_the_number_of_houses():
+	assert reference_battery(capacity_watt_hours=[10.0, 20.0]).count == 2
+
+
+def test_wrong_number_of_offers_is_rejected():
+	battery = reference_battery(capacity_watt_hours=[100.0, 100.0])
+
+	with pytest.raises(ValueError, match="one value per house"):
+		battery.charge(np.array([10.0]))
+
+
+def test_negative_energy_is_rejected():
+	battery = reference_battery()
+
+	with pytest.raises(ValueError, match="cannot be negative"):
+		battery.discharge(np.array([-1.0]))
+
+
+@pytest.mark.parametrize(
+	"changes, message",
+	[
+		({"capacity_watt_hours": [-1.0]}, "Capacity cannot be negative"),
+		({"charge_efficiency": 0.0}, "Efficiencies must be above 0"),
+		({"discharge_efficiency": 1.2}, "Efficiencies must be above 0"),
+		({"min_state_of_charge_fraction": 1.0}, "minimum charge must be below"),
+		({"max_state_of_charge_fraction": 1.5}, "between 0 and 1"),
+		({"max_charge_power_watts": -5.0}, "Power limits cannot be negative"),
+		({"starting_state_of_charge_fraction": 0.1}, "Starting charge must lie"),
+		({"step_hours": 0.0}, "Step length must be above 0"),
+	],
+)
+def test_bad_settings_are_rejected_with_a_plain_message(changes, message):
+	with pytest.raises(ValueError, match=message):
+		reference_battery(**changes)
