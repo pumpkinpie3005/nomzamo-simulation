@@ -125,5 +125,28 @@ LOCATION_LONGITUDE_COLUMN_NAMES = ("longitude", "lon", "lng", "long")  # CONVENT
 LOCATION_COHORT_COLUMN_NAMES = ("cohort", "group", "type")  # CONVENTION: accepted headers
 # fmt: on
 
+# --- cables ---
+# fmt: off
+CABLE_RESISTIVITY_OHM_SQUARE_MM_PER_METRE = {  # SOURCE: standard values at 20 C (IEC 60228)
+	"copper": 0.017241,
+	"aluminium": 0.028264,
+}
+CABLE_RESISTANCE_WARM_FACTOR = 1.1  # PLACEHOLDER: cables run warmer than 20 C, which raises resistance
+# each row: material, cross-section in mm2, safe current in A, cost in R per metre
+CABLE_TABLE = (  # PLACEHOLDER: every number in this table is invented until supplier data exists
+	("copper", 1.5, 16.0, 12.0),
+	("copper", 2.5, 22.0, 18.0),
+	("copper", 4.0, 30.0, 28.0),
+	("copper", 6.0, 38.0, 40.0),
+	("copper", 10.0, 52.0, 65.0),
+	("copper", 16.0, 70.0, 100.0),
+	("copper", 25.0, 90.0, 160.0),
+	("aluminium", 16.0, 55.0, 35.0),
+	("aluminium", 25.0, 72.0, 50.0),
+	("aluminium", 35.0, 88.0, 68.0),
+	("aluminium", 50.0, 105.0, 90.0),
+)
+# fmt: on
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
