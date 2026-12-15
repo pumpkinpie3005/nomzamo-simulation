@@ -87,6 +87,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** The energy balance must always add up so errors show.
 - **Affects:** Reports and the energy-balance check.
 
+### C5. Solar output is rating times a solar factor
+- **Rule:** A house's PV output in an hour is its panel rating (watts at standard sunshine) times a solar factor (output per watt of panel, from the solar data). An optional extra derating fraction scales it down further, and defaults to 1.0.
+- **Why:** The solar data already includes losses such as heat and wiring, so a default derating would count them twice. The option is there if engineers measure extra losses.
+- **Affects:** PV output and curtailment.
+- **How to change it:** Set the derating fraction (between 0 and 1) per fleet.
+
 ## D. Network and trading
 
 ### D1. Trees are exact, rings and meshes are approximate
