@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T04 are done. Next task: T05 (HourlyDispatchEngine). 58 tests pass, ruff is clean.
+- T00 to T05 are done. Next task: T06 (regression fixtures from the earlier prototype). 80 tests pass, ruff is clean.
 
 ## Done
+- T05: `HourlyDispatchEngine` and `DispatchResult`: solar, then battery, then unmet; spare to battery, then curtailment, for every house at once. Hourly energy balance is checked and the run stops at the first failure. Hour-by-hour detail is kept only for chosen houses; totals cover everyone. Checked by hand cases, a two-house independence test, a 60-house random run, and three deliberate bugs that the tests caught.
 - T04: `BatteryFleet`: charge state, efficiencies, power and charge limits for every house at once. Tested by hand calculation, by a 200-hour random invariant run and by an energy in and out balance.
 - T03: `PvFleet`: panel ratings for every house as one array; output is rating times solar factor, for one hour or a whole year at once. Inputs are validated with plain messages.
 - T02: unit conversions (Wh, kWh, R per kWh) and `TimeAxis` (hourly, South African time, no daylight saving, day index and hour of day).
@@ -18,16 +19,19 @@
 - Fig. 21(a) layout is an approximation because the paper gives no detail (see ASSUMPTIONS F2).
 - Python style follows your `screen.cpp` habits, translated to Python (see CODE_STYLE.md).
 - The cohort-level `CommunitySizingOptimiser` (T24) is included, after the core engine (see ASSUMPTIONS F3).
+- Run history is saved in SQLite on your laptop until a paid Render plan with a persistent disk is chosen (ASSUMPTIONS G2).
 
 ## Working method
 - One branch per task, always created from an up-to-date `main`.
 - One pull request per task, merged with a rebase merge so history stays in a straight line.
 - Tests and lint must pass before merging. The next task starts only after the merge.
 
-- Run history is saved in SQLite on your laptop until a paid Render plan with a persistent disk is chosen (ASSUMPTIONS G2).
-
 ## Assumptions
 See `ASSUMPTIONS.md` for the full list with reasons.
+
+## Notes for later tasks
+- Starting the first day at the first solar hour (ASSUMPTIONS C2) is applied when the study assembles its inputs (T20), by trimming the time axis. The engine itself runs whatever hours it is given.
+- The engine takes demand and solar as (hours, houses) arrays. For very large villages the study will feed it in chunks of days (T22).
 
 ## Open questions
 - Format of the community's demand data, once it is collected.
