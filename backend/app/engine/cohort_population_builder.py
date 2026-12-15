@@ -9,6 +9,11 @@ from backend.app.engine.house_population import HousePopulation
 class CohortPopulationBuilder:
 	"""Builds a HousePopulation from cohort shares. The same seed always gives the same village."""
 
+	FRIDGE_STREAM_KEY = (
+		10  # each appliance gets its own random stream so changing one never moves the other
+	)
+	TV_STREAM_KEY = 11
+
 	def build(self, cohort_specifications, house_count, seed):
 		# no data is needed per house: only the cohort shares and a seed (assumption B1)
 		self._check_inputs(cohort_specifications, house_count)
@@ -26,6 +31,18 @@ class CohortPopulationBuilder:
 			),
 			battery_capacity_watt_hours=self._value_for_each_house(
 				cohort_specifications, cohort_index, "battery_capacity_watt_hours"
+			),
+			owns_fridge=self._owners_of(
+				cohort_specifications,
+				cohort_index,
+				"fridge_ownership_percent",
+				[seed, self.FRIDGE_STREAM_KEY],
+			),
+			owns_tv=self._owners_of(
+				cohort_specifications,
+				cohort_index,
+				"tv_ownership_percent",
+				[seed, self.TV_STREAM_KEY],
 			),
 		)
 
@@ -55,3 +72,21 @@ class CohortPopulationBuilder:
 		)
 
 		return per_cohort[cohort_index]
+
+	def _owners_of(self, cohort_specifications, cohort_index, percent_name, stream_key):
+		# one random stream per appliance; each cohort picks its owners from its own houses
+		random_numbers = np.random.default_rng(stream_key)
+		owns = np.zeros(cohort_index.size, dtype=bool)
+		for number, cohort in enumerate(cohort_specifications):  # loops over cohorts, not houses
+			houses = np.flatnonzero(cohort_index == number)
+			owner_count = self._owner_count(houses.size, getattr(cohort, percent_name))
+			owns[random_numbers.choice(houses, size=owner_count, replace=False)] = True
+
+		return owns
+
+	@staticmethod
+	def _owner_count(house_count, owner_percent):
+		# whole houses only; a spare half house goes to the owners because apportion breaks ties upwards
+		owners_and_others = apportion(house_count, [owner_percent, 100.0 - owner_percent])
+
+		return int(owners_and_others[0])
