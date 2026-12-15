@@ -55,4 +55,4 @@ class UploadedDemandTable:
 				[f"The file has no demand for {missing[0]:%Y-%m-%d %H:%M} (the run needs it)."]
 			)
 
-		return matched.to_numpy()
+		return matched.to_numpy(copy=True)
