@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 (project foundation) is merged once this file is on `main`. Next task: T01 (project scaffold).
+- T00 and T01 are done. Next task: T02 (units and time axis). 6 tests pass, ruff is clean.
 
 ## Done
+- T01: uv project, pytest, ruff set to tab indentation, `defaults.py` with every value labelled PLACEHOLDER, SOURCE or CONVENTION, and tests that enforce the labels and keep web libraries out of the engine.
 - Repository created. README, CLAUDE.md and .gitignore added.
 - Class diagram and run sequence diagram in `docs/diagrams/`.
 - Architecture, assumptions, specification, task list and code style drafted and reviewed.
