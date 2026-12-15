@@ -208,6 +208,15 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** You asked for this. Route design depends on terrain and ownership the tool cannot see.
 - **Affects:** Layout comparison.
 
+### D2a. How each layout is built
+- **Rule:** Every layout starts from the house positions on the flat map and decides only which cables to lay. Star: one hub junction at the village centre, one cable from each house. Chain: houses in order along the main direction of the village. Tree: the shortest set of cables that joins every house (a minimum spanning tree). Ring: houses in angle order round the centre, then the link furthest round the ring from the root is left open. Clusters: your own labels (a street, a cohort) each get a small tree, and the cluster middles are joined by a tree of bridges. Drawn by you: the cables you list, and if they make a loop, the longest ones are left open. The root is the house nearest the village centre (the hub for a star).
+- **Why:** One shared step turns links into a rooted network, so each layout is only a few lines and the work grows almost in step with the number of houses. Opening the far link of a ring keeps both arms short, which gives the lowest losses.
+- **Cable length:** Straight-line distance times a route factor (placeholder 1.2, because cables do not run straight), and never less than 1 m, so a house beside a junction still has a priced cable.
+- **Loops:** A cable left open in a ring or a drawn loop carries no flow in this model but is still bought, so it is in the capital cost. The network says it is an approximation (D1).
+- **One cable type:** In this version every cable in a layout is the same type (the size selector changes it later). A different bridge cable is not supported yet.
+- **Limits:** Distances ignore roads, property lines, rivers and the terrain. The flat map is only good over a few kilometres.
+- **Affects:** Cable length, cost, losses and every layout comparison.
+
 ### D3. Cable losses are I squared times R
 - **Rule:** A cable loses power equal to current squared times its resistance. The loop resistance is two times length times resistance per metre (out and back).
 - **Why:** Standard DC physics. Verified by hand calculation tests.
