@@ -41,9 +41,13 @@ class UploadedDemandTable:
 
 		return self._hourly.to_numpy().copy()
 
-	def values_for(self, time_axis):
-		# the file's clock times are the village's local times, so they are matched to the axis directly
+	def values_for(self, time_axis, hour_positions=None):
+		# the file's clock times are the village's local times, so they are matched to the axis directly;
+		# hour_positions picks some hours of the axis (a chunk of days) so big runs match a bit at a time
 		local_hours = time_axis.timestamps.tz_localize(None)
+		if hour_positions is not None:
+			local_hours = local_hours[hour_positions]
+
 		matched = self._hourly.reindex(local_hours)
 		missing = matched.index[matched.isna().any(axis=1)]
 		if len(missing):
