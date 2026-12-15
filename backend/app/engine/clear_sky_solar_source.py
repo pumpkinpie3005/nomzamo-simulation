@@ -44,6 +44,12 @@ class ClearSkySolarSource(SolarProfileSource):
 			defaults.CLEAR_SKY_OUTPUT_FRACTION,
 		)
 
+	@classmethod
+	def from_defaults_at(cls, latitude_degrees, longitude_degrees):
+		# a given location with the default output fraction
+
+		return cls(latitude_degrees, longitude_degrees, defaults.CLEAR_SKY_OUTPUT_FRACTION)
+
 	def hourly_factors(self, time_axis):
 		# watts per watt of panel for each hour, from the sun's height at the middle of the hour
 		middle_of_hour = time_axis.timestamps.tz_convert("UTC").tz_localize(None) + HALF_HOUR
