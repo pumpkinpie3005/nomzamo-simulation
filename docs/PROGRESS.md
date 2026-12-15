@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T06 are done. Next task: T07 (pydantic settings classes). 87 tests pass, ruff is clean.
+- T00 to T07 are done. Next task: T08 (CohortPopulationBuilder). 131 tests pass, ruff is clean.
 
 ## Done
+- T07: `StudySettings`, `CohortSpecification` and `TariffSettings` (frozen, validated, unknown settings refused), `plain_problems` turns errors into plain sentences, new slider and seed defaults. Settings survive a JSON save and load. `CostAssumptions` waits for T26 and `StudySummary` for T19.
 - T06: regression fixture `prototype_standalone_cases.json` (five scenarios, up to 8 houses for a week) made by running the verified prototype once. The new engine matches it hour by hour for every series. The last scenario makes the 50 W charge and 100 W discharge limits bind, so removing either limit makes the comparison fail.
 - T05: `HourlyDispatchEngine` and `DispatchResult`: solar, then battery, then unmet; spare to battery, then curtailment, for every house at once. Hourly energy balance is checked and the run stops at the first failure. Hour-by-hour detail is kept only for chosen houses; totals cover everyone. Checked by hand cases, a two-house independence test, a 60-house random run, and three deliberate bugs that the tests caught.
 - T04: `BatteryFleet`: charge state, efficiencies, power and charge limits for every house at once. Tested by hand calculation, by a 200-hour random invariant run and by an energy in and out balance.
