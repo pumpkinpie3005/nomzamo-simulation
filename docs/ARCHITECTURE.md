@@ -77,3 +77,101 @@ For a village with no grid, is it cheaper to meet a service target by upgrading 
 | `ConverterModel` | Converter efficiency and standby draw | `delivered_power(input_power)` |
 
 
+### 4.5 Simulate
+| Class | Job | Key functions |
+|---|---|---|
+| `HourlyDispatchEngine` | Each hour: solar to load, then battery, then unmet; for all houses at once | `step(hour)` |
+| `StandaloneShadowFleet` | Runs the same houses with no network in step with the real run | `step(hour)`, `state_of_charge()` |
+| `TradingPolicy` (abstract) | Decides how much each house may sell this hour | `sellable_energy(hour_state)` |
+| `SellerGuaranteePolicy` | A seller's battery never drops below what it would hold alone | same |
+| `SurplusOnlyPolicy` | Sell only spare solar, never battery | same |
+| `NetworkTradeMatcher` | Matches sellers and buyers along the network, respecting cable limits and losses | `match(sellable, wanted, network)` |
+| `SettlementCalculator` | Money: buyer pays delivered energy, seller earns, network fee | `settle(trades)` |
+| `WalletLedger` | Prepaid credit per house | `debit(house, amount)`, `credit(house, amount)` |
+
+### 4.6 Decide
+| Class | Job | Key functions |
+|---|---|---|
+| `CohortSizingOptimiser` | Chooses the cheapest PV and battery size per cohort (a linear programme) | `optimise(cohort, targets)` |
+| `CableSizeSelector` | Chooses the cheapest cable that stays inside limits | `select(network, currents)` |
+| `LayoutComparer` | Ranks the layouts you supplied by annualised cost | `rank(study_results)` |
+| `ControllerBenchmark` | Small-cluster ideal solution, used to measure how far the rules are from ideal | `gap(small_cluster)` |
+
+### 4.7 Report and storage
+| Class | Job | Key functions |
+|---|---|---|
+| `MetricsCalculator` | Unmet demand, losses, cost, seller harm, per-house and per-cohort | `summarise(...)` |
+| `ResultRepository` (abstract) | Saves and loads studies | `save(summary)`, `load(study_id)` |
+| `SqliteResultRepository` | SQLite version; Postgres version can replace it later | same |
+| `ExcelReportWriter` | Writes the workbook for a study | `write(summary, file_path)` |
+| `ProjectRepository` | Many communities as separate projects | `create(name)`, `list()` |
+
+### 4.8 API and web
+| Class or module | Job |
+|---|---|
+| `StudyRoutes` | Start, check progress and fetch results |
+| `ProjectRoutes` | Create and list communities |
+| `BackgroundJobRunner` | Runs long studies away from the web request |
+| React app | Forms, charts, results; calls the API only |
+
+## 5. Inheritance versus composition
+
+Inheritance (interchangeable variants behind one interface): `DemandProfileSource`, `SolarProfileSource`, `LayoutBuilder`, `TradingPolicy`, `ResultRepository`.
+
+Composition (the whole is made of parts): `HousePopulation` has a `PvFleet`, a `BatteryFleet` and demand; `NetworkTopology` has a `CableSegmentSet`; `CommunityStudy` has its collaborators handed in.
+
+## 6. Where an optimiser is used
+
+| Where | Optimiser | What it decides | Why this choice |
+|---|---|---|---|
+| PV and battery size per cohort | Linear programme using `linopy` with the HiGHS solver | Solar watts and battery watt-hours per cohort that minimise annualised cost while meeting the service target | The energy balance and limits are all straight-line equations, so the answer is exact and fast. HiGHS is free and reliable. One representative house per cohort keeps it small |
+| Cable size and material per segment | A simple stepwise search over the catalogue (not an LP) | Cheapest cable that stays inside current, voltage-drop and loss limits | Cable options are a short list and the limits depend on current, so a search checked against the limits is clear and easy to explain |
+| Layout choice | No optimiser; simulation of each layout you supply | Which supplied layout gives the lowest annualised cost | You asked that layouts are given, not generated |
+| Controller check on 10 to 20 houses | Linear programme (HiGHS) | The ideal hourly dispatch | Measures how far the simple rules are from the ideal; not used for large communities |
+
+What is minimised: total annualised cost in rand (equipment spread over its life plus cable cost), subject to unmet demand within the service target, energy balance, battery and cable limits, and, by default, no house worse off than it would be alone.
+
+## 7. Time complexity (N houses, H hours)
+
+| Step | Aim | Note |
+|---|---|---|
+| Build population | O(N) | Done once |
+| Dispatch | O(N x H) | Loop over hours, array operation across houses |
+| Seller guarantee | O(1) per house per hour | Compares with the shadow fleet |
+| Trade matching on a cable tree | O(N) per hour | Sum up the tree, then allocate down; checks each segment once |
+| Settlement | O(trades) | |
+| Memory | O(N) state plus a sample of hourly detail | Full N x H arrays are never held |
+| Sizing optimiser | O(cohorts x H) | Cohorts, not houses |
+
+Estimates, not measurements, until the first benchmark is run. Rings and meshes need a simplified flow rule and will be labelled as an approximation.
+
+## 8. Front end (plain language)
+
+Six steps:
+1. Community: name, upload one file with a row per house, or generate.
+2. Households: cohorts as sliders ("20% of houses have a 1-panel, 122 Wh system"), plus "How different are your neighbours?" (very similar, mixed, very different).
+3. Network: pick a picture (star, chain, ring, tree, clusters with a bridge) or draw your own.
+4. Prices: tariffs, cable and equipment costs, each with a unit and a placeholder note.
+5. Run: progress bar, runs in the cloud.
+6. Answer: one plain sentence ("Linking houses costs R X more or less per year than upgrading each house alone"), warnings in plain words (for example "3% of houses would lose power sometimes"), then charts and an Excel download.
+
+Every field has a short help text and a sensible default. Engineering detail is under an Advanced section.
+
+## 9. What a corporate team would also consider
+
+- Reproducibility: seed, settings and software version stored with every result
+- Model validation: compare with measured data; sensitivity and uncertainty runs (many random days)
+- Testing: unit, property, regression and performance tests in an automatic pipeline
+- Observability: logs, metrics and error tracking
+- Security: login, roles, secrets, one community invisible to another user
+- Privacy: house locations are personal data under POPIA (South Africa)
+- Cloud cost and capacity: queue, workers, limits per user
+- Backup and recovery
+- Versioning: saved projects keep working when the model changes
+- Documentation: decision records and a user guide
+- Licences of the libraries used (RAMP, PVGIS terms)
+- Battery ageing and replacement, demand growth, inflation
+- Cable faults and resilience; protection and safety standards for DC
+- Social factors from the paper: trust, ownership, who pays for shared assets
+
+
