@@ -19,6 +19,9 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T07 | Pydantic settings classes | Bad input is rejected with plain messages |
 | T08 | `CohortPopulationBuilder` | Same seed gives same houses; shares add to 100% |
 | T09 | Demand sources and `DailyRoutineSampler` with two sliders | Slider extremes give measurably different spread |
+| T09a | Appliance ownership per cohort (fridge, TV) with exact percentages | 25% fridge in a cohort of 240 gives exactly 60 houses |
+| T09b | Appliance-aware demand: TV load only for TV owners, fridge load only for fridge owners | A house without a TV has no TV load on a TV night |
+| T09c | House-specific routine habits plus day-to-day variation | Houses differ in long-run habits; village average follows the mix |
 | T10 | Solar sources (clear-sky and cached PVGIS) | Tests run offline |
 | T11 | Uploaded demand, blank template, validation | Several formats read; errors are plain English |
 | T12 | `CommunityLocationImporter` | File with a row per house is read and checked |
