@@ -1,0 +1,25 @@
+{
+ "theme": "base",
+ "themeVariables": {
+  "fontSize": "24px",
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "primaryTextColor": "#111111",
+  "lineColor": "#222222",
+  "signalColor": "#111111",
+  "signalTextColor": "#111111"
+ },
+ "themeCSS": ".messageText, .loopText, .loopText > tspan, .labelText, .actor, text.actor > tspan { font-weight: 700 !important; font-size: 24px !important; } .messageLine0, .messageLine1 { stroke-width: 3px !important; } .actor-line{stroke:#444444 !important;stroke-width:2px !important;} .actor{fill:#fdebc8 !important;stroke:#222 !important;}",
+ "sequence": {
+  "actorFontSize": 24,
+  "actorFontWeight": 700,
+  "messageFontSize": 24,
+  "messageFontWeight": 700,
+  "boxMargin": 16,
+  "messageMargin": 70,
+  "actorMargin": 70,
+  "width": 210,
+  "height": 80,
+  "wrap": false,
+  "mirrorActors": true
+ }
+}

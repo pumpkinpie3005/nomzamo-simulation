@@ -1,0 +1,24 @@
+sequenceDiagram
+autonumber
+participant User as User
+participant Api as API
+participant Study as Community study
+participant Build as Builders
+participant Engine as Dispatch engine
+participant Trade as Trade matcher
+participant Money as Settlement
+participant Store as Result store
+User->>Api: Press Run
+Api->>Study: Start background job
+Study->>Build: Build houses and network
+Build-->>Study: Community ready
+loop every hour
+  Study->>Engine: Each house uses own solar and battery
+  Engine-->>Study: Who has spare, who is short
+  Study->>Trade: Who may sell, cable limits
+  Trade-->>Study: Trades with losses
+  Study->>Money: Price the trades
+end
+Study->>Store: Save summaries and sample houses
+Store-->>Api: Study id
+Api-->>User: Plain answer and Excel file
