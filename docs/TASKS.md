@@ -1,0 +1,61 @@
+# Task list (draft for approval)
+
+Work one task at a time, in order. Each task: tests first, `uv run pytest -q` passes, commit as `T<id>: summary`, update `PROGRESS.md` and `ASSUMPTIONS.md`. One branch per group of tasks. Each commit stays under 150 lines.
+
+## Phase 1: Single-house engine
+| ID | Task | Done when |
+|---|---|---|
+| T00 | Project docs, rules, diagrams, assumptions | You approve the spec and this list |
+| T01 | Scaffold: uv, ruff, pytest, `defaults.py` with PLACEHOLDER labels | `uv run pytest -q` runs |
+| T02 | Units and `TimeAxis` (hourly, SAST) | Conversion and date tests pass |
+| T03 | `PvFleet` | Output matches hand calculation |
+| T04 | `BatteryFleet` | A fleet of one equals a single battery; limits and efficiency tests |
+| T05 | `HourlyDispatchEngine` | Energy balance holds every hour in the invariant tests |
+| T06 | Regression fixtures from the earlier two-house prototype | Same answers as the prototype hand-calc cases |
+
+## Phase 2: Build a community
+| ID | Task | Done when |
+|---|---|---|
+| T07 | Pydantic settings classes | Bad input is rejected with plain messages |
+| T08 | `CohortPopulationBuilder` | Same seed gives same houses; shares add to 100% |
+| T09 | Demand sources and `DailyRoutineSampler` with two sliders | Slider extremes give measurably different spread |
+| T10 | Solar sources (clear-sky and cached PVGIS) | Tests run offline |
+| T11 | Uploaded demand, blank template, validation | Several formats read; errors are plain English |
+| T12 | `CommunityLocationImporter` | File with a row per house is read and checked |
+
+## Phase 3: Network and trading
+| ID | Task | Done when |
+|---|---|---|
+| T13 | `CableCatalogue` and `CableSegmentSet` | I squared R and voltage drop match hand calculation |
+| T14 | `ConverterModel` | Efficiency and standby tests |
+| T15 | `NetworkTopology` | Path to root and visit order tests |
+| T16 | Layout builders (star, chain, tree, ring, clusters with bridge, user-drawn) | Each builds a valid network |
+| T17 | `StandaloneShadowFleet` and trading policies | Seller never below shadow charge |
+| T18 | `NetworkTradeMatcher`, `SettlementCalculator`, `WalletLedger` | Prototype hand-calc trades reproduce (30 Wh case) |
+| T19 | `MetricsCalculator` | Seller harm and no-house-worse-off reported |
+| T20 | `CommunityStudy` end to end | Two-house case matches the prototype |
+| T21 | `ControllerBenchmark` (LP on 10 to 20 houses) | Gap to ideal reported |
+| T22 | Performance benchmarks at 400, 2,000 and 10,000 houses | Timings recorded in `PROGRESS.md` |
+
+## Phase 4: Decisions, storage, API
+| ID | Task | Done when |
+|---|---|---|
+| T23 | `CohortSizingOptimiser` (linopy and HiGHS) | Meets service target at lowest cost on test cases |
+| T24 | `CommunitySizingOptimiser` (cohort-level network LP), if you approve | Checked against full simulation |
+| T25 | `CableSizeSelector` | Cheapest cable inside limits |
+| T26 | `LayoutComparer` and `CostAssumptions` | Layouts ranked by annualised cost |
+| T27 | Database and `ResultRepository` (SQLite, swappable) | Save and load round trip |
+| T28 | FastAPI routes and background jobs | API tests pass; engine has no web imports |
+| T29 | `ExcelReportWriter` with Inputs sheet | Workbook reproduces a run |
+
+## Phase 5: Frontend and deployment
+| ID | Task | Done when |
+|---|---|---|
+| T30 | Frontend scaffold and API client | Builds and lints |
+| T31 | Community and households steps (cohort sliders, two diversity sliders) | Component tests pass |
+| T32 | Network step (pictures and drawing) | Layout sent to the API |
+| T33 | Prices step with units and placeholder notes | Values validated |
+| T34 | Run and progress | Job status shown |
+| T35 | Answer page (plain sentence, warnings, charts, Excel) | Matches API results |
+| T36 | Multiple communities as projects | Projects separate |
+| T37 | Deployment (Render free tier, static site plus web service) | Smoke test passes |
