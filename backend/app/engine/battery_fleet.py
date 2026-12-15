@@ -43,6 +43,7 @@ class BatteryFleet:
 		self._max_charge_watt_hours = max_charge_power_watts * step_hours
 		self._max_discharge_watt_hours = max_discharge_power_watts * step_hours
 		self._stored_watt_hours = self._capacity_watt_hours * starting_state_of_charge_fraction
+		self.step_hours = step_hours
 
 	@staticmethod
 	def _check_settings(capacities, efficiencies, charge_limits, power_limits, start, step_hours):
