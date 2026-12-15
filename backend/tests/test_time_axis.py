@@ -1,0 +1,63 @@
+"""Checks the hourly time axis (assumptions A1 and A4)."""
+
+import datetime
+
+import pytest
+
+from backend.app.engine.time_axis import TimeAxis
+
+START_DATE = datetime.date(2025, 1, 1)
+
+
+def test_one_day_has_twenty_four_hours_numbered_from_zero():
+	time_axis = TimeAxis.for_days(START_DATE, day_count=1)
+
+	assert time_axis.hour_count == 24
+	assert time_axis.hour_of_day.tolist() == list(range(24))
+
+
+def test_second_day_has_day_index_one():
+	time_axis = TimeAxis.for_days(START_DATE, day_count=2)
+
+	assert time_axis.day_index[:24].tolist() == [0] * 24
+	assert time_axis.day_index[24:].tolist() == [1] * 24
+
+
+def test_a_non_leap_year_has_8760_hours():
+	time_axis = TimeAxis.for_days(START_DATE, day_count=365)
+
+	assert time_axis.hour_count == 8760
+	assert time_axis.day_count == 365
+
+
+def test_date_of_hour_moves_to_the_next_day_after_midnight():
+	time_axis = TimeAxis.for_days(START_DATE, day_count=3)
+
+	assert time_axis.date_of(23) == START_DATE
+	assert time_axis.date_of(24) == datetime.date(2025, 1, 2)
+
+
+def test_timestamps_use_south_african_time():
+	time_axis = TimeAxis.for_days(START_DATE, day_count=1)
+
+	assert str(time_axis.timestamps.tz) == "Africa/Johannesburg"
+	assert time_axis.timestamps[0].utcoffset() == datetime.timedelta(hours=2)
+
+
+def test_there_is_no_daylight_saving_jump_in_a_year():
+	# South Africa has no daylight saving, so every step is exactly one hour
+	time_axis = TimeAxis.for_days(START_DATE, day_count=365)
+	steps = time_axis.timestamps[1:] - time_axis.timestamps[:-1]
+
+	assert set(steps) == {datetime.timedelta(hours=1)}
+
+
+def test_partial_last_day_is_counted_as_a_day():
+	time_axis = TimeAxis(START_DATE, hour_count=30)
+
+	assert time_axis.day_count == 2
+
+
+def test_zero_hours_is_rejected_with_a_plain_message():
+	with pytest.raises(ValueError, match="at least one hour"):
+		TimeAxis(START_DATE, hour_count=0)
