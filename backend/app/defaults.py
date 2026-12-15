@@ -160,5 +160,15 @@ DEFAULT_LAYOUT_CABLE_NAME = "copper 4 mm2"  # PLACEHOLDER: cable used when the e
 MIN_CABLE_LENGTH_METRES = 1.0  # PLACEHOLDER: shortest cable laid, for a house right beside a junction
 # fmt: on
 
+# --- electrical limits and the flow solver ---
+# fmt: off
+BUS_VOLTAGE_VOLTS = 12.0  # SOURCE: Peco 12 V picogrid; PLACEHOLDER for a shared network
+MAX_VOLTAGE_DEVIATION_FRACTION = 0.05  # PLACEHOLDER: allowed sag below the bus voltage; check SANS 10142-1
+MAX_EXTRA_LOW_VOLTAGE_VOLTS = 50.0  # PLACEHOLDER: top of extra-low voltage (SANS 10142-1); check before use
+FLOW_TOLERANCE_VOLTS = 1e-9  # CONVENTION: the solver stops when no voltage moves by more than this
+FLOW_MAX_ITERATIONS = 100  # CONVENTION: sweeps tried before an hour is called not converged
+FLOW_COLLAPSE_VOLTAGE_FRACTION = 0.1  # CONVENTION: a node below this share of the bus voltage has collapsed
+# fmt: on
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
