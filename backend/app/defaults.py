@@ -83,6 +83,8 @@ FRIDGE_HOURLY_WATT_HOURS = [FRIDGE_WH_PER_HOUR] * 24  # CONVENTION: same in ever
 # how often each routine happens on a day when the routine slider is at one
 ROUTINE_MIX = {"typical": 0.5, "early_bed": 0.25, "late_evening": 0.25}  # PLACEHOLDER
 TYPICAL_ROUTINE_NAME = "typical"  # PLACEHOLDER: routine of every house when the slider is zero
+# PLACEHOLDER: low = houses keep very different habits, high = every house follows the mix
+HABIT_CONCENTRATION = 3.0  # PLACEHOLDER (assumption B15)
 MAX_LOAD_SIZE_SPREAD = 0.6  # PLACEHOLDER: log-scale spread of load sizes at slider one
 
 # --- service target ---

@@ -106,7 +106,8 @@ def test_the_routine_slider_makes_the_same_house_use_different_amounts_on_differ
 	varied = daily_energy(make_source(1.0, 0.0).demand_for(population, axis))
 
 	assert steady.std(axis=0).max() == 0.0
-	assert varied.std(axis=0).min() > 0.0
+	# a house with a strong habit may repeat itself for 20 days, but most houses must vary
+	assert (varied.std(axis=0) > 0.0).mean() > 0.8
 
 
 def test_the_same_seed_repeats_exactly_and_a_new_seed_changes_the_village():
