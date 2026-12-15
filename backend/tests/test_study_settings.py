@@ -125,6 +125,10 @@ def test_a_diversity_slider_above_one_is_rejected():
 	assert problems_for(load_size_diversity=-0.1) == ["Load size diversity must be at least 0."]
 
 
+def test_a_negative_seed_is_rejected():
+	assert problems_for(seed=-1) == ["Seed must be at least 0."]
+
+
 def test_the_allowed_unmet_share_must_be_a_fraction():
 	assert problems_for(allowed_unmet_demand_fraction=5) == [
 		"Allowed unmet demand fraction must be at most 1."
