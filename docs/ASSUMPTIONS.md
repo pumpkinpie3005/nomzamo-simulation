@@ -96,7 +96,7 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** Repeatability and large-village memory use.
 
 ### B12. Routine numbers are placeholders, not data
-- **Rule:** The hourly shapes and the mix in `defaults.py` are invented numbers of a believable size (about 90 Wh on a typical day, in line with the paper's smallest 86 Wh system), shaped like the paper's evening and early-morning peaks.
+- **Rule:** The hourly shapes and the mix in `defaults.py` are invented numbers of a believable size (about 60 Wh a day for lights and phone, in line with the paper's smallest 86 Wh system once the TV is added), shaped like the paper's evening and early-morning peaks.
 - **Why:** Nothing has been measured at Nomzamo yet. They are labelled PLACEHOLDER so nobody mistakes them for results.
 - **How to change it:** Replace them in `defaults.py` or upload measured demand.
 
@@ -104,6 +104,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Rule:** A cohort has a fridge percentage and a TV percentage (placeholders: 15% and 40%). Exactly that share of the cohort's houses, rounded to whole houses, own the appliance. A spare half house goes to the owners. Which houses own it is chosen at random from the seed, and fridge and TV are chosen independently.
 - **Why:** In real life some houses have a fridge or a TV and some do not, and a fridge changes a house's demand more than anything else (about 800 Wh a day against 86 Wh in the paper). Exact counts keep the village total predictable. Separate random streams mean changing the TV share never moves the fridge owners.
 - **Affects:** Demand (from T09b), and the cohort fields on the settings page.
+
+### B14. Routines cover lights and phone; the TV and fridge are added on top for owners
+- **Rule:** Each routine (typical, early bed, late evening) is only the lights and phone. A house that owns a TV also gets that routine's TV extra (a 20 W TV, with invented hours watched). A house that owns a fridge gets a flat 27.5 Wh every hour (55 W running half the time). The load size slider scales the whole total, appliances included.
+- **Why:** Ownership changes demand far more than the routine does: a fridge house uses roughly ten times the energy of a lights-and-phone house, as in the paper's 800 Wh and 86 Wh systems. Keeping appliances separate means the same routine draw gives the same day whether or not the house owns anything, so changing ownership only adds load.
+- **Placeholders:** The TV hours, the 50% fridge running share and the flat fridge shape are invented. The 20 W and 55 W ratings come from the paper's Table 3.
+- **Affects:** Demand, and so every sizing and trading result.
 
 ## C. Solar, battery and starting conditions
 
