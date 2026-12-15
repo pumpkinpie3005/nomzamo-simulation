@@ -80,6 +80,11 @@ class NetworkTopology:
 
 		return self.segments.capital_cost_rand() + spare_cost
 
+	def child_node_of_segment(self):
+		# for each segment, the node at its far end from the root; a copy
+
+		return self._child_of_segment.copy()
+
 	def depths(self):
 		# steps from the root, one per node; a copy
 
