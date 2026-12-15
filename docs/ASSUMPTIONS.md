@@ -197,6 +197,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** Layout results.
 - **How to change it:** A full solver can be added later behind the same interface.
 
+### D1a. How a network is stored: nodes, one parent each, one cable each
+- **Rule:** A network is a list of nodes. The first nodes are the houses; any later nodes are junctions (a hub or a pole). Exactly one node is the root. Every other node hangs from one parent over one cable segment. Flow over a segment is everything downstream of it, and positive flow means power moving towards the root. A ring or mesh is flattened to its lowest-resistance tree by the layout builder and carries a note saying it is an approximation.
+- **Why:** A tree makes exact flow cheap: one pass up the tree from the leaves adds up each segment's flow for every hour at once, and the work grows with the number of houses. The note keeps an approximation from passing as an exact answer (D1). A junction without a house lets a star have a hub.
+- **Limits:** In a flattened ring, the cables left out carry nothing, so the result is a worst case for cable loss on those houses and is kinder to the cables that are kept. Very deep chains need one pass per level.
+- **Affects:** Cable current, loss and voltage drop for every layout.
+
 ### D2. You supply the layouts, the tool does not invent them
 - **Rule:** The tool evaluates layouts you give it (star, chain, ring, tree, clusters with a bridge, or drawn by you). It does not choose cable routes.
 - **Why:** You asked for this. Route design depends on terrain and ownership the tool cannot see.
