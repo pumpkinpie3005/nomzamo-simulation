@@ -61,3 +61,17 @@ def test_partial_last_day_is_counted_as_a_day():
 def test_zero_hours_is_rejected_with_a_plain_message():
 	with pytest.raises(ValueError, match="at least one hour"):
 		TimeAxis(START_DATE, hour_count=0)
+
+
+def test_hours_in_days_gives_the_hour_positions_of_the_requested_days():
+	axis = TimeAxis.for_days(datetime.date(2025, 3, 1), 4)
+
+	assert axis.hours_in_days(1, 3).tolist() == list(range(24, 72))
+
+
+def test_hours_in_days_refuses_days_outside_the_run_or_in_the_wrong_order():
+	axis = TimeAxis.for_days(datetime.date(2025, 3, 1), 4)
+
+	for first_day, stop_day in [(-1, 2), (2, 2), (3, 2), (0, 5)]:
+		with pytest.raises(ValueError, match="days inside the run"):
+			axis.hours_in_days(first_day, stop_day)

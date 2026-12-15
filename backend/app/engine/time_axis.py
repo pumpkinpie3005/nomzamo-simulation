@@ -54,6 +54,13 @@ class TimeAxis:
 
 		return int(self.day_index[-1]) + 1
 
+	def hours_in_days(self, first_day, stop_day):
+		# positions of the hours that fall inside days first_day up to but not including stop_day
+		if not 0 <= first_day < stop_day <= self.day_count:
+			raise ValueError("Ask for days inside the run, with the first day before the last.")
+
+		return np.flatnonzero((self.day_index >= first_day) & (self.day_index < stop_day))
+
 	def date_of(self, hour_index):
 		# calendar date of one hour, used for daily routines and reports
 
