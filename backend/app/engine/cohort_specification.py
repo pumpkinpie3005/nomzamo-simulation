@@ -2,6 +2,8 @@
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from backend.app import defaults
+
 
 class CohortSpecification(BaseModel):
 	"""Says "20% of houses have this PV and battery". The population builder turns it into houses."""
@@ -13,3 +15,7 @@ class CohortSpecification(BaseModel):
 	share_percent: float = Field(gt=0, le=100)
 	pv_rated_peak_watts: float = Field(ge=0)
 	battery_capacity_watt_hours: float = Field(ge=0)
+	fridge_ownership_percent: float = Field(
+		default=defaults.DEFAULT_FRIDGE_OWNERSHIP_PERCENT, ge=0, le=100
+	)
+	tv_ownership_percent: float = Field(default=defaults.DEFAULT_TV_OWNERSHIP_PERCENT, ge=0, le=100)

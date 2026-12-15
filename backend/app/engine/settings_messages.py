@@ -7,7 +7,7 @@ LIMIT_PHRASES = {
 	"less_than": ("must be below", "lt"),
 	"less_than_equal": ("must be at most", "le"),
 }
-ACRONYMS = {"pv": "PV"}  # words that stay in capitals in labels
+ACRONYMS = {"pv": "PV", "tv": "TV"}  # words that stay in capitals in labels
 TYPE_PHRASES = {
 	"missing": "is required",
 	"int_parsing": "must be a whole number",

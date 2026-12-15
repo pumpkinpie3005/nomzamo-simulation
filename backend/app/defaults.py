@@ -38,6 +38,10 @@ DEFAULT_ROUTINE_DIVERSITY = 0.5  # PLACEHOLDER: 0 = identical routines, 1 = very
 DEFAULT_LOAD_SIZE_DIVERSITY = 0.5  # PLACEHOLDER: 0 = identical loads, 1 = very different (slider)
 COHORT_SHARE_TOLERANCE_PERCENT = 0.01  # CONVENTION: rounding allowed when shares must add up to 100
 
+# --- appliance ownership (assumption B13) ---
+DEFAULT_FRIDGE_OWNERSHIP_PERCENT = 15.0  # PLACEHOLDER: share of a cohort's houses that own a fridge
+DEFAULT_TV_OWNERSHIP_PERCENT = 40.0  # PLACEHOLDER: share of a cohort's houses that own a TV
+
 # --- daily routines for synthetic demand (assumption B4) ---
 # Energy a typical house uses in each hour of the day, 00:00 to 23:00 (Wh per hour).
 # Shapes follow the qualitative evening and early-morning load in Aswat et al. Fig. 15.
