@@ -90,3 +90,95 @@ def test_state_of_charge_is_recorded_at_the_end_of_each_hour():
 	assert result.hourly("state_of_charge_fraction")[0, 0] == pytest.approx(0.95)
 
 
+def test_two_independent_houses_match_each_house_run_alone():
+	# the two-house baseline: no network, so neither house can affect the other
+	solar = np.array([[0.0, 0.0], [1.0, 0.3], [0.5, 0.0], [0.0, 1.0]])
+	demand = np.array([[10.0, 5.0], [20.0, 40.0], [30.0, 10.0], [25.0, 15.0]])
+	ratings = [100.0, 60.0]
+	together = HourlyDispatchEngine().run(
+		PvFleet(rated_peak_watts=ratings),
+		reference_battery(capacity_watt_hours=[100.0, 80.0]),
+		demand,
+		solar,
+	)
+
+	for house, rating, capacity in [(0, 100.0, 100.0), (1, 60.0, 80.0)]:
+		alone = HourlyDispatchEngine().run(
+			PvFleet(rated_peak_watts=[rating]),
+			reference_battery(capacity_watt_hours=[capacity]),
+			demand[:, [house]],
+			solar[:, [house]],
+		)
+		for series in ("unmet_demand_watt_hours", "curtailment_watt_hours", "stored_watt_hours"):
+			assert together.hourly(series)[:, house].tolist() == pytest.approx(
+				alone.hourly(series)[:, 0].tolist()
+			)
+
+
+def test_energy_balances_every_hour_for_every_house_on_random_inputs():
+	# 60 houses for 30 days: supply side and demand side must both close
+	random_numbers = np.random.default_rng(seed=3)
+	hours, houses = 24 * 30, 60
+	solar = random_numbers.uniform(0.0, 1.0, size=(hours, houses)) * (
+		random_numbers.uniform(size=(hours, houses)) > 0.5
+	)
+	demand = random_numbers.uniform(0.0, 80.0, size=(hours, houses))
+	pv_fleet = PvFleet(rated_peak_watts=random_numbers.uniform(0.0, 300.0, size=houses))
+	battery_fleet = reference_battery(
+		capacity_watt_hours=random_numbers.uniform(0.0, 300.0, size=houses)
+	)
+
+	result = HourlyDispatchEngine().run(pv_fleet, battery_fleet, demand, solar)
+
+	supply_error = result.hourly("pv_generation_watt_hours") + result.hourly("discharge_watt_hours")
+	supply_error -= result.hourly("demand_served_watt_hours") + result.hourly("charge_watt_hours")
+	supply_error -= result.hourly("curtailment_watt_hours")
+	demand_error = result.hourly("demand_watt_hours") - result.hourly("demand_served_watt_hours")
+	demand_error -= result.hourly("unmet_demand_watt_hours")
+	assert np.abs(supply_error).max() < 1e-9
+	assert np.abs(demand_error).max() < 1e-9
+	assert result.hourly("unmet_demand_watt_hours").min() >= 0.0
+	assert result.hourly("curtailment_watt_hours").min() >= 0.0
+
+
+def test_only_the_chosen_houses_are_recorded_hour_by_hour_but_totals_cover_everyone():
+	solar = np.array([[1.0, 0.0, 0.5], [0.0, 0.0, 0.0]])
+	demand = np.array([[10.0, 10.0, 10.0], [10.0, 10.0, 10.0]])
+	engine = HourlyDispatchEngine()
+	everyone = engine.run(
+		PvFleet([100.0] * 3), reference_battery(capacity_watt_hours=[100.0] * 3), demand, solar
+	)
+	sampled = engine.run(
+		PvFleet([100.0] * 3),
+		reference_battery(capacity_watt_hours=[100.0] * 3),
+		demand,
+		solar,
+		recorded_house_indices=[1],
+	)
+
+	assert sampled.hourly("unmet_demand_watt_hours").shape == (2, 1)
+	assert sampled.hourly("stored_watt_hours")[:, 0].tolist() == pytest.approx(
+		everyone.hourly("stored_watt_hours")[:, 1].tolist()
+	)
+	assert sampled.total_watt_hours("demand_served_watt_hours").tolist() == pytest.approx(
+		everyone.total_watt_hours("demand_served_watt_hours").tolist()
+	)
+
+
+def test_demand_and_solar_must_have_the_same_shape():
+	with pytest.raises(ValueError, match="same shape"):
+		HourlyDispatchEngine().run(
+			PvFleet([100.0]), reference_battery(), np.zeros((3, 1)), np.zeros((2, 1))
+		)
+
+
+def test_fleets_must_have_the_same_number_of_houses_as_the_inputs():
+	with pytest.raises(ValueError, match="one column per house"):
+		HourlyDispatchEngine().run(
+			PvFleet([100.0, 100.0]), reference_battery(), np.zeros((3, 1)), np.zeros((3, 1))
+		)
+
+
+def test_negative_demand_is_rejected():
+	with pytest.raises(ValueError, match="cannot be negative"):
+		run_one_house([0.5], [-1.0])
