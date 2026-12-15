@@ -31,5 +31,12 @@ SOLAR_TARIFF_RAND_PER_KILOWATT_HOUR = 2.0  # PLACEHOLDER: solar energy price
 NON_SOLAR_TARIFF_RAND_PER_KILOWATT_HOUR = 3.0  # PLACEHOLDER: price of battery-sourced energy
 NETWORK_FEE_RAND_PER_KILOWATT_HOUR = 0.5  # PLACEHOLDER: fee on delivered energy
 
+# --- study settings ---
+DEFAULT_SIMULATION_DAYS = 365  # CONVENTION: one full year
+DEFAULT_RANDOM_SEED = 1  # CONVENTION: fixed so a run repeats exactly unless the seed is changed
+DEFAULT_ROUTINE_DIVERSITY = 0.5  # PLACEHOLDER: 0 = identical routines, 1 = very different (slider)
+DEFAULT_LOAD_SIZE_DIVERSITY = 0.5  # PLACEHOLDER: 0 = identical loads, 1 = very different (slider)
+COHORT_SHARE_TOLERANCE_PERCENT = 0.01  # CONVENTION: rounding allowed when shares must add up to 100
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
