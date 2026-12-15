@@ -38,5 +38,29 @@ DEFAULT_ROUTINE_DIVERSITY = 0.5  # PLACEHOLDER: 0 = identical routines, 1 = very
 DEFAULT_LOAD_SIZE_DIVERSITY = 0.5  # PLACEHOLDER: 0 = identical loads, 1 = very different (slider)
 COHORT_SHARE_TOLERANCE_PERCENT = 0.01  # CONVENTION: rounding allowed when shares must add up to 100
 
+# --- daily routines for synthetic demand (assumption B4) ---
+# Energy a typical house uses in each hour of the day, 00:00 to 23:00 (Wh per hour).
+# Shapes follow the qualitative evening and early-morning load in Aswat et al. Fig. 15.
+# fmt: off
+ROUTINE_HOURLY_WATT_HOURS = {  # PLACEHOLDER: invented numbers of the right size, replace with survey data
+	"typical": (
+		0.5, 0.5, 0.5, 0.5, 0.5, 10.0, 10.0, 0.5, 0.5, 0.5, 0.5, 0.5,
+		0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 12.0, 16.0, 16.0, 12.0, 6.0, 0.5,
+	),
+	"early_bed": (
+		0.5, 0.5, 0.5, 0.5, 0.5, 10.0, 6.0, 0.5, 0.5, 0.5, 0.5, 0.5,
+		0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 12.0, 12.0, 6.0, 0.5, 0.5, 0.5,
+	),
+	"late_tv": (
+		6.0, 0.5, 0.5, 0.5, 0.5, 10.0, 10.0, 0.5, 0.5, 0.5, 0.5, 0.5,
+		0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 12.0, 36.0, 36.0, 36.0, 26.0, 12.0,
+	),
+}
+# fmt: on
+# how often each routine happens on a day when the routine slider is at one
+ROUTINE_MIX = {"typical": 0.5, "early_bed": 0.25, "late_tv": 0.25}  # PLACEHOLDER
+TYPICAL_ROUTINE_NAME = "typical"  # PLACEHOLDER: routine of every house when the slider is zero
+MAX_LOAD_SIZE_SPREAD = 0.6  # PLACEHOLDER: log-scale spread of load sizes at slider one
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
