@@ -24,11 +24,12 @@
 - One pull request per task, merged with a rebase merge so history stays in a straight line.
 - Tests and lint must pass before merging. The next task starts only after the merge.
 
+- Run history is saved in SQLite on your laptop until a paid Render plan with a persistent disk is chosen (ASSUMPTIONS G2).
+
 ## Assumptions
 See `ASSUMPTIONS.md` for the full list with reasons.
 
 ## Open questions
-- Which persistent database to use for run history when deployed (Render free tier loses its disk on restart, see ASSUMPTIONS G2).
 - Format of the community's demand data, once it is collected.
 
 ## Blocked
