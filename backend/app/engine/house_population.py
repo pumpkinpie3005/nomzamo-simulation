@@ -11,16 +11,31 @@ class HousePopulation:
 	"""Owns who lives where: each house's cohort, panel rating and battery capacity."""
 
 	def __init__(
-		self, cohort_names, cohort_index, pv_rated_peak_watts, battery_capacity_watt_hours
+		self,
+		cohort_names,
+		cohort_index,
+		pv_rated_peak_watts,
+		battery_capacity_watt_hours,
+		owns_fridge=None,
+		owns_tv=None,
 	):
 		# copy everything so nothing outside can change the population behind its back
 		self._cohort_names = tuple(cohort_names)
 		self._cohort_index = np.array(cohort_index, dtype=int)
 		self._pv_rated_peak_watts = np.array(pv_rated_peak_watts, dtype=float)
 		self._battery_capacity_watt_hours = np.array(battery_capacity_watt_hours, dtype=float)
+		self._owns_fridge = self._ownership_or_nobody(owns_fridge)
+		self._owns_tv = self._ownership_or_nobody(owns_tv)
 		self._check_consistency()
 
 		return
+
+	def _ownership_or_nobody(self, owns_appliance):
+		# when ownership is not given, no house owns the appliance
+		if owns_appliance is None:
+			return np.zeros(self._cohort_index.size, dtype=bool)
+
+		return np.array(owns_appliance, dtype=bool)
 
 	def _check_consistency(self):
 		# arrays of different lengths would pair a house with another house's equipment
@@ -28,6 +43,8 @@ class HousePopulation:
 			self._cohort_index.size,
 			self._pv_rated_peak_watts.size,
 			self._battery_capacity_watt_hours.size,
+			self._owns_fridge.size,
+			self._owns_tv.size,
 		}
 		if len(lengths) != 1:
 			raise ValueError(
@@ -52,6 +69,28 @@ class HousePopulation:
 		# names in the order the cohort numbers refer to
 
 		return self._cohort_names
+
+	@property
+	def owns_fridge(self):
+		# a copy: True for each house that owns a fridge
+
+		return self._owns_fridge.copy()
+
+	@property
+	def owns_tv(self):
+		# a copy: True for each house that owns a TV
+
+		return self._owns_tv.copy()
+
+	def count_with_fridge(self):
+		# how many houses have a fridge
+
+		return int(self._owns_fridge.sum())
+
+	def count_with_tv(self):
+		# how many houses have a TV
+
+		return int(self._owns_tv.sum())
 
 	@property
 	def cohort_index(self):
