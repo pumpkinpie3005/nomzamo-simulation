@@ -23,7 +23,7 @@ class StudySettings(BaseModel):
 	day_count: int = Field(default=defaults.DEFAULT_SIMULATION_DAYS, ge=1)
 	time_zone_name: str = defaults.TIME_ZONE_NAME
 	tariffs: TariffSettings = Field(default_factory=TariffSettings)
-	seed: int = defaults.DEFAULT_RANDOM_SEED
+	seed: int = Field(default=defaults.DEFAULT_RANDOM_SEED, ge=0)
 	allowed_unmet_demand_fraction: float = Field(
 		default=defaults.ALLOWED_UNMET_DEMAND_FRACTION, ge=0, le=1
 	)
