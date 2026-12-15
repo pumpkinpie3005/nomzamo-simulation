@@ -87,5 +87,12 @@ TYPICAL_ROUTINE_NAME = "typical"  # PLACEHOLDER: routine of every house when the
 HABIT_CONCENTRATION = 3.0  # PLACEHOLDER (assumption B15)
 MAX_LOAD_SIZE_SPREAD = 0.6  # PLACEHOLDER: log-scale spread of load sizes at slider one
 
+# --- location and clear-sky solar ---
+# PLACEHOLDER: near Ermelo; replace both with the surveyed village position
+VILLAGE_LATITUDE_DEGREES = -26.53  # PLACEHOLDER: degrees, south is negative
+VILLAGE_LONGITUDE_DEGREES = 29.98  # PLACEHOLDER: degrees, east is positive
+# PLACEHOLDER: average share of clear-sky output after clouds, panel tilt and losses
+CLEAR_SKY_OUTPUT_FRACTION = 0.7  # PLACEHOLDER: between 0 and 1
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
