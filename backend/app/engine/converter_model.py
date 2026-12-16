@@ -40,6 +40,18 @@ class ConverterModel:
 
 		return
 
+	@property
+	def efficiency(self):
+		# a copy; one number or one per house
+
+		return self._efficiency.copy()
+
+	@property
+	def rated_watts(self):
+		# a copy; the most power each converter accepts at its input
+
+		return self._rated_watts.copy()
+
 	def delivered_watts(self, input_watts):
 		# power beyond the rating is not passed on; what is passed on loses the efficiency share
 		accepted = np.minimum(self._not_negative(input_watts), self._rated_watts)
