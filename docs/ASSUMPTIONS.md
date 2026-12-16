@@ -257,6 +257,17 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** Otherwise a house could sell its evening supply and lose power later. The shadow run makes the check cheap for any number of houses.
 - **Affects:** How much a house may sell. It lowers the saving from trading, which is reported.
 - **How it works:** Each hour the shadow run (the same house with no network) is stepped first. The house then serves its own load. Spare solar is first used to catch the real battery up to the shadow battery; only what is left is for sale. If the real battery is above the shadow level, the extra stored energy (after discharge losses, within the discharge power limit) is for sale too. The battery never goes below its minimum charge. This is tested on 40 random houses over 48 hours: no battery ever ends an hour below its shadow.
+- **Plain-English picture:** Every house has a twin with the same panels, battery and demand that never joins the network. The twin's battery level is what the real house would have had alone. The real house may only sell in ways that keep its battery at or above its twin's.
+- **Worked example (battery charge in Wh):**
+
+| Hour | Twin's battery | Real battery before selling | What the real house may sell |
+|---|---|---|---|
+| 10 am | 60 | 60 | Spare solar only; the battery must still end the hour at 60 or more |
+| 11 am | 75 | 70 | Spare solar first tops the battery up by 5 Wh; only solar beyond that is for sale |
+| 12 pm | 80 | 95 | The 15 Wh above the twin's level, plus any spare solar |
+
+- **Edge cases:** The battery is never sold below its minimum charge, even if the twin is lower. Power the battery has already given to the house this hour counts against its discharge power limit. With no spare sun and a battery behind its twin, nothing is sold.
+- **Realism:** This is a protective design rule, not a model of how households behave. Real households choose to sell by price and habit, and a real controller would have to estimate the twin's level. See the open question below.
 - **Other policies:** Surplus only sells spare solar and never touches the battery. Unrestricted sells spare solar and drains the battery to its minimum. Unrestricted shows what trading could do with no protection, and the same test proves it does leave houses worse off.
 - **Limits:** The guarantee protects stored energy, not money. A house can still pay more than it would alone, which is checked separately by D7.
 - **How to change it:** Switch the policy to a surplus-only or unrestricted one.
