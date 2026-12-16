@@ -256,6 +256,9 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Rule:** A seller's battery may not fall below the level it would have held with no network. This is checked by running the same houses alone in step with the real run.
 - **Why:** Otherwise a house could sell its evening supply and lose power later. The shadow run makes the check cheap for any number of houses.
 - **Affects:** How much a house may sell. It lowers the saving from trading, which is reported.
+- **How it works:** Each hour the shadow run (the same house with no network) is stepped first. The house then serves its own load. Spare solar is first used to catch the real battery up to the shadow battery; only what is left is for sale. If the real battery is above the shadow level, the extra stored energy (after discharge losses, within the discharge power limit) is for sale too. The battery never goes below its minimum charge. This is tested on 40 random houses over 48 hours: no battery ever ends an hour below its shadow.
+- **Other policies:** Surplus only sells spare solar and never touches the battery. Unrestricted sells spare solar and drains the battery to its minimum. Unrestricted shows what trading could do with no protection, and the same test proves it does leave houses worse off.
+- **Limits:** The guarantee protects stored energy, not money. A house can still pay more than it would alone, which is checked separately by D7.
 - **How to change it:** Switch the policy to a surplus-only or unrestricted one.
 
 ### D7. No house worse off than standalone (on by default)
