@@ -1,5 +1,7 @@
 """The batteries of every house, held as arrays so the engine never loops over houses."""
 
+import copy
+
 import numpy as np
 
 from backend.app import defaults
@@ -117,6 +119,32 @@ class BatteryFleet:
 		self._stored_watt_hours -= delivered_watt_hours / self._discharge_efficiency
 
 		return delivered_watt_hours
+
+	def deliverable_above(self, reserve_watt_hours, already_discharged_watt_hours):
+		# energy at the terminals that could still be given away this hour while the stored energy stays at
+		# or above the reserve (and never below the minimum charge), within what the power limit has left
+		reserve = self._checked_energy(reserve_watt_hours)
+		already = self._checked_energy(already_discharged_watt_hours)
+		floor = np.maximum(reserve, self._min_stored_watt_hours)
+		above_floor = np.maximum(self._stored_watt_hours - floor, 0.0)
+		power_left = np.maximum(self._max_discharge_watt_hours - already, 0.0)
+
+		return np.minimum(above_floor * self._discharge_efficiency, power_left)
+
+	def charge_needed_to_reach(self, target_stored_watt_hours):
+		# energy to offer at the terminals to lift the stored energy to the target (or as near as the
+		# power limit and the top charge allow)
+		target = np.minimum(
+			self._checked_energy(target_stored_watt_hours), self._max_stored_watt_hours
+		)
+		gap = np.maximum(target - self._stored_watt_hours, 0.0)
+
+		return np.minimum(gap / self._charge_efficiency, self._max_charge_watt_hours)
+
+	def copy(self):
+		# an independent fleet with the same settings and the same stored energy, for the shadow run
+
+		return copy.deepcopy(self)
 
 	def _checked_energy(self, energy_watt_hours):
 		# one non-negative number per house, otherwise the arrays would silently misalign
