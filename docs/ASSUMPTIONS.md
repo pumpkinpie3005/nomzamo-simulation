@@ -248,6 +248,19 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** The brief says buyers pay for delivered energy.
 - **Affects:** Settlement and who gains from trading.
 
+### D4a. How one hour of money works
+- **Rule:** A seller earns for the energy it sent, at the solar price for solar energy and the non-solar price for battery energy. A buyer pays for the energy it received, at the average price of everything sent that hour, plus the network fee on that energy. The network keeps the fee and pays for the energy lost on the way, and the result shows that balance (negative if the fee does not cover the losses). Wallets are prepaid, so a house cannot spend more than it holds.
+- **Why:** This follows D4: buyers are not charged for losses. Buyers are not matched to one seller, so they pay the pool's average price. Hand check: a lossless 30 Wh solar trade at R2/kWh with a R0.5/kWh fee gives a seller credit of R0.06, a fee of R0.015 and a buyer debit of R0.075.
+- **Limits:** One price for the whole hour, with no distance-based pricing.
+- **Affects:** Every money figure in the results.
+
+### D10. How sellers and buyers are matched each hour
+- **Rule:** Sellers and buyers are matched as a pool, not one to one. If sellers can cover the buyers and the cable losses, every buyer is served in full and every seller sells the same share of its offer. If not, every seller sells everything and every buyer gets the same share of what it wanted. A seller's offer is held to its converter's rating, and a buyer's receipt to the converter's rating times its efficiency. Cable loss is estimated as current squared times resistance, with currents worked out at the bus voltage. If a cable would carry more than its safe current, or a node's voltage would swing more than the allowed band, the whole trade is cut back until it fits. A house never sells and buys in the same hour.
+- **Why:** It needs one pass over the cables per step, so it scales to thousands of houses, and it is easy to explain. Hand and random-network tests show that energy sent equals energy received plus every loss, and a full flow solve agrees.
+- **Limits:** Nearer sellers are not preferred over farther ones. The cable check ignores the small voltage sag, so the full solver (D9) is still the final check. Cutting a trade uses one factor for the whole network, not just the overloaded branch, so it can cut more than strictly needed.
+- **How to change it:** Another matching rule can replace the matcher class without changing the rest.
+- **Affects:** How much energy is traded and the losses.
+
 ### D5. Tariffs are editable
 - **Rule:** Solar and non-solar prices are set in R/kWh. Defaults are PLACEHOLDER.
 - **Why:** No agreed tariff exists yet.
@@ -275,6 +288,7 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 ### D7. No house worse off than standalone (on by default)
 - **Rule:** The answer shows whether every house pays no more than it would alone, and the cost of enforcing that.
 - **Why:** You approved it. A scheme that harms some households will not be accepted.
+- **How it is measured:** Two separate checks, with no rand price on unserved energy. (1) Money: what a house pays for bought energy and fees, minus what it earns. A house standing alone pays nothing, so any net bill above zero is a loss unless service improves. (2) Service: unmet demand compared with the standalone twin. A house is no worse off only if neither check gets worse. A single rand-based number can be added later if a defensible price for unserved energy is agreed.
 - **How to change it:** A setting. The result always shows its cost.
 
 ## E. Optimiser and results
