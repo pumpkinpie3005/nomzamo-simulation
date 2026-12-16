@@ -1,7 +1,7 @@
 # Progress
 
 ## Status
-- T00 to T17 are done. Next task: T18 (`NetworkTradeMatcher`, `SettlementCalculator`, `WalletLedger`). 619 tests pass, ruff is clean.
+- T00 to T17 are done. Next task: T18 (`NetworkTradeMatcher`, `SettlementCalculator`, `WalletLedger`). 618 tests pass, ruff is clean.
 
 ## Done
 - T17: `StandaloneShadowFleet` (each house run alone in step with the real run, same dispatch rules), battery helpers (`deliverable_above`, `charge_needed_to_reach`, `copy`), and trading policies behind one `TradingPolicy` interface: `SurplusOnlyPolicy`, `SellerGuaranteePolicy`, `UnrestrictedPolicy`. Checked by hand on the reference battery and by a random 40-house, 48-hour play-through: with the guarantee no battery ends an hour below its shadow, and the same test fails for the unrestricted policy. Mutation checks found one gap (discharge power already used, in the guarantee); covered. Decision: solar is sold before battery energy. Open point for T20: the real run must split an hour into serve own load, trade, then charge with unsold solar; the current one-step dispatch will get a two-stage form then.
