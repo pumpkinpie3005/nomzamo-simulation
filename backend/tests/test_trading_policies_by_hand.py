@@ -53,3 +53,8 @@ def test_the_guarantee_sells_nothing_when_the_battery_is_behind_and_there_is_no_
 def test_power_the_battery_already_gave_to_the_house_reduces_what_it_can_sell():
 	# 95 of the 100 W discharge limit is used, so only 5 Wh more can be given
 	assert sellable(UnrestrictedPolicy(), 0.0, 0.0, own_discharge=95.0) == pytest.approx([5.0])
+
+
+def test_the_guarantee_also_respects_the_discharge_power_already_used():
+	# 27 Wh is above the floor but 95 of the 100 W limit is gone, so only 5 Wh can be given
+	assert sellable(SellerGuaranteePolicy(), 0.0, 5.0, own_discharge=95.0) == pytest.approx([5.0])
