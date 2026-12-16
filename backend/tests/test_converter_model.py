@@ -123,3 +123,13 @@ def test_power_exactly_at_the_rating_is_allowed():
 	converter = ConverterModel(0.5, 0.0, 400.0)
 
 	assert converter.exceeds_rating([200.0, -400.0]).tolist() == [False, False]
+
+
+def test_the_efficiency_and_rating_can_be_read_back_as_copies():
+	converter = ConverterModel(0.9, 0.5, [100.0, 300.0])
+
+	converter.rated_watts[:] = 1.0
+	converter.efficiency[...] = 1.0
+
+	assert converter.rated_watts.tolist() == [100.0, 300.0]
+	assert converter.efficiency.tolist() == 0.9
