@@ -30,7 +30,7 @@ class HourlyDispatchEngine:
 
 		result = DispatchResult(demand.shape[0], demand.shape[1], recorded_house_indices)
 		for hour_index in range(demand.shape[0]):
-			values = self._dispatch_one_hour(
+			values = self.dispatch_one_hour(
 				pv_fleet, battery_fleet, demand[hour_index], solar[hour_index]
 			)
 			if self.verify_each_hour:
@@ -58,8 +58,8 @@ class HourlyDispatchEngine:
 		return
 
 	@staticmethod
-	def _dispatch_one_hour(pv_fleet, battery_fleet, demand_watt_hours, solar_factors):
-		# the order of these steps is assumption C7: solar, then battery, then unmet; spare to battery, then waste
+	def dispatch_one_hour(pv_fleet, battery_fleet, demand_watt_hours, solar_factors):
+		# one hour for every house; the order of these steps is assumption C7: solar, then battery, then unmet; spare to battery, then waste
 		pv_watt_hours = pv_fleet.output_for(solar_factors) * battery_fleet.step_hours
 
 		direct_use = np.minimum(pv_watt_hours, demand_watt_hours)
