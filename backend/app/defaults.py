@@ -170,5 +170,8 @@ FLOW_MAX_ITERATIONS = 100  # CONVENTION: sweeps tried before an hour is called n
 FLOW_COLLAPSE_VOLTAGE_FRACTION = 0.1  # CONVENTION: a node below this share of the bus voltage has collapsed
 # fmt: on
 
+# --- wallets ---
+WALLET_STARTING_BALANCE_RAND = 50.0  # PLACEHOLDER: prepaid credit each house starts with
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
