@@ -170,6 +170,14 @@ FLOW_MAX_ITERATIONS = 100  # CONVENTION: sweeps tried before an hour is called n
 FLOW_COLLAPSE_VOLTAGE_FRACTION = 0.1  # CONVENTION: a node below this share of the bus voltage has collapsed
 # fmt: on
 
+# --- trade matching ---
+# fmt: off
+MATCH_TOLERANCE = 1e-12  # CONVENTION: the matcher stops when its shares move less than this
+MATCH_MAX_ITERATIONS = 50  # CONVENTION: loss-balancing passes tried in one hour
+MATCH_CABLE_ROUNDS = 40  # CONVENTION: times the trade is cut back to fit the cable limits
+MATCH_LOADING_TOLERANCE = 1e-9  # CONVENTION: cable loading above 1 by more than this counts as overloaded
+# fmt: on
+
 # --- wallets ---
 WALLET_STARTING_BALANCE_RAND = 50.0  # PLACEHOLDER: prepaid credit each house starts with
 
