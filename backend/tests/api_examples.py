@@ -33,13 +33,14 @@ class FakeService:
 		return self._repository.save(record).run_id
 
 
-def make_client(tmp_path, service_builder=None, fail=False):
+def make_client(tmp_path, service_builder=None, fail=False, report_builder=None):
 	# service_builder takes the repository and returns the service; the default is the fast fake.
 	# Returns the client, the repository behind it and the runner, so tests can look behind the API
 	repository = SqliteResultRepository(tmp_path / "history.db")
 	runner = JobRunner()
 	service = service_builder(repository) if service_builder else FakeService(repository, fail)
-	app = create_app(repository, runner, service)
+	reports = report_builder(repository) if report_builder else None
+	app = create_app(repository, runner, service, report_service=reports)
 
 	return TestClient(app), repository, runner
 
