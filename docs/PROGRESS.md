@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T28 are done (T28 awaiting merge); T29 (Excel report) is next. 1042 tests pass, ruff is clean.
+- T00 to T28 are done; T29 (Excel report) is awaiting merge. Next: the web page tasks (T30 onwards). All tests pass, ruff is clean.
 
 ## Done
+- T29: `DispatchResult.village_hourly` (every house added up), `HourlyTable` (kWh columns with net), `FlatRows` and `ReportSheets` (Inputs and Summary rows, no house places), `ExcelReportWriter` (write-only workbook, bold Arial headers, frozen header row), `ReportService` (repeats a saved run) and the report routes. Net equals generation minus demand in every row, and the village sheet equals the sum of the house sheets (tests). See D20.
 - T28: `JobRunner` (one worker thread) with `Job` and `JobNotFoundError`, `StudyRequest` and `HouseRecord`, `StudyInputFactory`, `StudyPipelineFactory`, `StudyService` (runs the pipeline and saves the run), and the FastAPI app (health, studies, jobs, run history) with CORS and plain 404 and 422 answers. A real four-house study runs over HTTP in a test. `create_default_app` is the server entry point, as in CLAUDE.md. See D19.
 - T27e: `LayoutRequest` and `LayoutFactory` (star, chain, ring, tree, cluster, drawn), `StudySummary` with `SummarySections`, `SummaryWording` and `StudySummaryBuilder`, `StudyOutcome` and `StudyPipeline` (thin coordinator). An end-to-end test runs a four-house village through every step. Saving to the run history is done by the service layer in T28, so the engine does not depend on the database. See D18.
 - T27d: `SizedStudyCheck` (applies the linked sizes with `HousePopulation.with_equipment`, runs the full study on the chosen layout) and `SizedCheckResult` (unmet share per house and cohort against the target, harm report, energy sold, cable loss, balance error). Hand case: two houses with the same 10 W panel and no battery are each short 42.5 of 192 Wh and trade nothing. See D17.

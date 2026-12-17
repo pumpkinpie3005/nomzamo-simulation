@@ -355,6 +355,15 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Limits:** Jobs live in memory, so a server restart loses unfinished jobs (finished runs are saved). Progress is three coarse messages. There is no sign-in, so anyone who can reach the server can read the history; add sign-in before a public deployment. One server process only.
 - **Affects:** G3, F1 (the Excel report is made from a saved run) and the web page tasks.
 
+### D20. The Excel report repeats the saved run (T29)
+- **Rule:** The report is built from a saved run by repeating the study from its saved settings and seed, then writing the workbook. Building runs as a background job (`POST /runs/{id}/report`); when the job is done the file is downloaded with `GET /runs/{id}/report.xlsx`. Sheets: Inputs (software version, date, house count, settings, layouts and costs), Summary (headline, warnings, every number), Village hourly (every house added up), and one hourly sheet per sampled house ("House 5 hourly"; house numbers start at 1, in the order of the houses list).
+- **Hourly columns (F1):** Date and hour, hour of day, demand, PV generation, net (generation minus demand: positive is an excess, negative is a deficit), energy stored in the battery at the end of the hour, charged, discharged, unmet demand and curtailed PV. All in kWh. The net is worked out from the two columns beside it, so it matches in every row.
+- **Why repeat the run:** The saved record holds the summary only, not every hour of every house, which would make the history database huge. The study is repeatable from its settings and seed, so the hours come back the same.
+- **Software version:** The Inputs sheet shows the version that saved the run. If the software has changed since, the repeated hours can differ from the first run; check the version before trusting an old run's hourly sheets.
+- **Privacy:** The houses' places (latitude, longitude) are not written to the Inputs sheet, only the house count (POPIA).
+- **Limits:** Values are written as numbers, not live formulas, because the hours come from a simulation that Excel cannot repeat. Only the sampled houses (default 100) get their own sheet; the village sheet still covers every house. The zipped CSV of every house is not built yet. Report files are kept in `data/reports/` (ignored by Git) and are not deleted when a run is deleted.
+- **Affects:** F1, G3.
+
 ## E. Optimiser and results
 
 ### E1. Objective is total annualised cost in rand
