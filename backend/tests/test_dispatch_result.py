@@ -104,3 +104,24 @@ def test_sold_and_bought_energy_have_totals_like_the_other_flows():
 	result.record_hour(0, values)
 
 	assert result.total_watt_hours("energy_sold_watt_hours").tolist() == [3.0]
+
+
+def test_village_hourly_adds_every_house_even_ones_that_are_not_recorded():
+	result = DispatchResult(hour_count=2, house_count=3, recorded_house_indices=[0])
+	first = balanced_hour(3)
+	first["stored_watt_hours"][:] = [1.0, 2.0, 4.0]
+	result.record_hour(0, first)
+	result.record_hour(1, balanced_hour(3))
+
+	assert result.village_hourly("pv_generation_watt_hours").tolist() == [30.0, 30.0]
+	assert result.village_hourly("stored_watt_hours").tolist() == [7.0, 0.0]
+
+
+def test_village_hourly_is_read_only_and_refuses_a_fraction():
+	result = DispatchResult(hour_count=1, house_count=2)
+	result.record_hour(0, balanced_hour(2))
+
+	with pytest.raises(ValueError):
+		result.village_hourly("pv_generation_watt_hours")[0] = 1.0
+	with pytest.raises(ValueError, match="cannot be added up"):
+		result.village_hourly("state_of_charge_fraction")
