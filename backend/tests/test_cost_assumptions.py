@@ -48,3 +48,15 @@ def test_bad_values_are_refused(changes):
 def test_the_assumptions_cannot_be_changed_once_made():
 	with pytest.raises(ValidationError):
 		CostAssumptions().discount_rate = 0.5
+
+
+def test_cable_cost_is_spread_over_the_cable_lifetime():
+	# R1000 of cable over 25 years at 10%: factor 0.1 x 1.1^25 / (1.1^25 - 1) = 0.110168
+	costs = CostAssumptions(cable_lifetime_years=25, discount_rate=0.10)
+
+	assert costs.cable_rand_per_year(1000.0) == pytest.approx(110.168, abs=1e-3)
+
+
+def test_cable_life_must_be_above_zero():
+	with pytest.raises(ValidationError):
+		CostAssumptions(cable_lifetime_years=0)

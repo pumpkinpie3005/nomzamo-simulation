@@ -195,6 +195,7 @@ PV_COST_RAND_PER_WATT = 12.0  # PLACEHOLDER: installed cost of solar panels
 PV_LIFETIME_YEARS = 20  # PLACEHOLDER: years a panel lasts
 BATTERY_COST_RAND_PER_WATT_HOUR = 4.0  # PLACEHOLDER: installed cost of battery storage
 BATTERY_LIFETIME_YEARS = 10  # PLACEHOLDER: years a battery lasts
+CABLE_LIFETIME_YEARS = 25  # PLACEHOLDER: years a cable lasts
 DISCOUNT_RATE = 0.10  # PLACEHOLDER: yearly rate used to spread equipment cost over its life
 
 # --- service target ---
