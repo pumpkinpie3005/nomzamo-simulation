@@ -138,6 +138,7 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** Starting at midnight with an arbitrary battery level distorts the first day. This was your suggestion.
 - **Affects:** Day one of every run.
 - **How to change it:** The start-at-first-solar-hour option can be switched off.
+- **How it is applied (T39):** The run covers the same dates, but its first hours are cut off: it starts at the first hour with any sunshine on the first day (for example 05:00 at Ermelo in January), and the end of the run does not move. The Excel hourly sheets start at the same hour, so their rows match the study. If the first day has no sunshine at all, the run starts at midnight. The page does not yet have a switch for this; it is on by default.
 
 ### C3. Battery rules
 - **Rule:** The battery has charge and discharge efficiency, charge and discharge power limits, and a minimum and maximum charge. It never goes outside them.
