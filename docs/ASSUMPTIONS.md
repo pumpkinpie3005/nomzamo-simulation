@@ -346,6 +346,15 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Limits:** The comparer only evaluates layouts you supply (D2); it does not invent or improve a layout. All layouts are checked with the same hours of house power, so those hours should include the worst sunny and the worst evening hour. Equipment and cable costs are placeholders. The result is a screening answer: the best layout should then be run through the full hour-by-hour study (T20).
 - **Affects:** E1, the answer page and the Excel report (later tasks).
 
+### D19. The web API starts studies as background jobs and keeps run history (T28)
+- **Rule:** The web page talks to the engine only through the API. `POST /studies` checks the request, returns at once with a job id (HTTP 202) and runs the study in one background worker thread inside the server. The page asks `GET /jobs/{id}` until the job is done or failed; a finished job gives the id of the saved run. Saved runs are listed, opened, renamed and deleted with `GET /projects/{project}/runs`, `GET /runs/{id}`, `PATCH /runs/{id}` and `DELETE /runs/{id}`. `GET /health` says the server is up and which software version it runs.
+- **Why:** A study can take minutes, so the page must not wait on one web request. One worker keeps the laptop usable and the results in a clear order. The engine stays free of web code (a test checks its imports), so it can be run from a script or a notebook.
+- **Answers to mistakes:** A request that does not make sense (for example the settings say 4 houses but 3 are given) is refused with 422 and a plain sentence, and no job is made. An unknown job or run is 404 with a plain sentence. A study that fails shows the reason in its job.
+- **Web addresses:** Only the addresses in `ALLOWED_ORIGINS` (the local page, port 5173, for now) may call the API from a browser. Change it when the page is deployed.
+- **History file:** The run history is one SQLite file (`HISTORY_DATABASE_PATH`, or the environment variable `NOMZAMO_HISTORY_DB` on a server with a persistent disk). It is ignored by Git, so no community data is committed (POPIA).
+- **Limits:** Jobs live in memory, so a server restart loses unfinished jobs (finished runs are saved). Progress is three coarse messages. There is no sign-in, so anyone who can reach the server can read the history; add sign-in before a public deployment. One server process only.
+- **Affects:** G3, F1 (the Excel report is made from a saved run) and the web page tasks.
+
 ## E. Optimiser and results
 
 ### E1. Objective is total annualised cost in rand
