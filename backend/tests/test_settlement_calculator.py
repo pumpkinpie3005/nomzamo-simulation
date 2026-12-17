@@ -7,6 +7,7 @@ from backend.app.engine.settlement_calculator import SettlementCalculator
 from backend.app.engine.tariff_settings import TariffSettings
 from backend.app.engine.tier_trade import TierTrade
 from backend.app.engine.wallet_ledger import WalletLedger
+from backend.tests.local_trade_examples import user_example_matcher
 
 TARIFFS = TariffSettings(
 	solar_rand_per_kilowatt_hour=2.0,
@@ -94,3 +95,14 @@ def test_the_amounts_handed_out_are_copies():
 	assert result.seller_credits_rand.tolist() == pytest.approx([0.06, 0.0, 0.0])
 	assert result.buyer_debits_rand.tolist() == pytest.approx([0.0, 0.075, 0.0])
 	assert result.fee_rand.tolist() == pytest.approx([0.0, 0.015, 0.0])
+
+
+def test_after_a_real_matched_hour_the_network_keeps_only_the_fee_and_wallets_balance():
+	# a matched hour with real cable loss: the money paid in equals the money paid out plus the fee
+	matcher = user_example_matcher()
+	trade = matcher.match([30, 30, 200, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 50, 0])
+	result = SettlementCalculator(TARIFFS).settle(trade)
+
+	assert trade.cable_loss_watt_hours > 0.0
+	assert result.network_balance_rand() == pytest.approx(result.fee_rand.sum())
+	assert result.fee_rand.sum() == pytest.approx(trade.received_watt_hours.sum() * 0.0005)
