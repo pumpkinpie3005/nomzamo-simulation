@@ -31,7 +31,7 @@ class DaySun(SolarProfileSource):
 		return time_axis.hour_of_day / 24.0
 
 
-def settings(day_count=15, shares=(60.0, 40.0)):
+def settings(day_count=15, shares=(60.0, 40.0), house_count=10, protect_sellers=True):
 	cohorts = tuple(
 		CohortSpecification(
 			name=name,
@@ -44,15 +44,18 @@ def settings(day_count=15, shares=(60.0, 40.0)):
 
 	return StudySettings(
 		community_name="Test",
-		house_count=10,
+		house_count=house_count,
 		cohorts=cohorts,
 		start_date=datetime.date(2026, 1, 1),
 		day_count=day_count,
+		no_house_worse_off=protect_sellers,
 	)
 
 
-def inputs(day_count=15, shares=(60.0, 40.0)):
-	study = settings(day_count, shares)
+def inputs(
+	day_count=15, shares=(60.0, 40.0), house_count=10, demand_source=None, protect_sellers=True
+):
+	study = settings(day_count, shares, house_count, protect_sellers)
 	population = CohortPopulationBuilder().build(study.cohorts, study.house_count, study.seed)
 
-	return StudyInputs(study, population, None, RampDemand(), DaySun())
+	return StudyInputs(study, population, None, demand_source or RampDemand(), DaySun())
