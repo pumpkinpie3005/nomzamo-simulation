@@ -3,6 +3,8 @@
 import pytest
 from pydantic import ValidationError
 
+from backend.app.db.run_record import RunRecord
+from backend.app.services.study_request import StudyRequest
 from backend.tests.service_examples import HOUSES, request_data, study_request
 
 
@@ -60,3 +62,17 @@ def test_the_request_survives_a_round_trip_through_json():
 
 	assert type(request).model_validate_json(request.model_dump_json()) == request
 	assert request_data()["project"] == "Nomzamo"
+
+
+def test_a_request_can_be_put_back_together_from_a_saved_run():
+	original = study_request()
+	settings = original.model_dump(mode="json", exclude={"project", "run_name"})
+	record = RunRecord(
+		project=original.project,
+		name=original.run_name,
+		settings=settings,
+		summary={"headline": "x"},
+		software_version="0.1.0",
+	)
+
+	assert StudyRequest.from_record(record) == original

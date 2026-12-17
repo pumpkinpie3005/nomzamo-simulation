@@ -35,6 +35,13 @@ class StudyRequest(BaseModel):
 
 		return self
 
+	@classmethod
+	def from_record(cls, record):
+		# a saved run keeps its settings apart from the project and run name, so they are put back together
+		return cls.model_validate(
+			{**record.settings, "project": record.project, "run_name": record.name}
+		)
+
 	def house_locations(self):
 		# the places in file order, with cohort names only when the page sent them
 		cohorts = [house.cohort for house in self.houses] if self.houses[0].cohort else None
