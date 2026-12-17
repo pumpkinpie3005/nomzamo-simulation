@@ -1,0 +1,80 @@
+{
+	"headline": "Linking does not pay: the best layout (star, copper 4 mm2 cable) costs R611 a year against R390 for upgrading each house on its own.",
+	"warnings": [
+		"The cohort 'a' leaves 5.6% of its demand unmet; the allowed share is 5.0%.",
+		"The cohort 'b' leaves 12.2% of its demand unmet; the allowed share is 5.0%.",
+		"2 of 4 houses miss the allowed share of unmet demand."
+	],
+	"community": {
+		"name": "Nomzamo",
+		"house_count": 4,
+		"day_count": 2,
+		"seed": 1,
+		"solar_source": "clear-sky (calculated, not measured)",
+		"allowed_unmet_fraction": 0.05
+	},
+	"cost": {
+		"standalone_rand_per_year": 390.08121060447775,
+		"best_layout": "star",
+		"best_total_rand_per_year": 611.0014054872855,
+		"saving_rand_per_year": -220.92019488280778,
+		"saving_share": -0.5663441070141917,
+		"linking_pays": false
+	},
+	"layouts": [
+		{
+			"name": "star",
+			"buildable": true,
+			"cable": "copper 4 mm2",
+			"equipment_rand_per_year": 390.08121060447775,
+			"cable_rand_per_year": 220.92019488280778,
+			"total_rand_per_year": 611.0014054872855,
+			"failure_reasons": []
+		},
+		{
+			"name": "chain",
+			"buildable": true,
+			"cable": "aluminium 35 mm2",
+			"equipment_rand_per_year": 390.08121060447775,
+			"cable_rand_per_year": 626.0014573816991,
+			"total_rand_per_year": 1016.0826679861768,
+			"failure_reasons": []
+		}
+	],
+	"sizing": [
+		{
+			"cohort": "a",
+			"house_count": 2,
+			"standalone_panel_watts": 18.178000987322736,
+			"standalone_battery_watt_hours": 129.51258495198758,
+			"linked_panel_watts": 18.178000987322736,
+			"linked_battery_watt_hours": 129.51258495198755
+		},
+		{
+			"cohort": "b",
+			"house_count": 2,
+			"standalone_panel_watts": 14.046217687951593,
+			"standalone_battery_watt_hours": 100.32505469369603,
+			"linked_panel_watts": 14.046217687951593,
+			"linked_battery_watt_hours": 100.32505469369605
+		}
+	],
+	"check": {
+		"houses_meeting_target": 2,
+		"house_count": 4,
+		"unmet_fraction_by_cohort": {
+			"a": 0.05635757873827045,
+			"b": 0.1217350194841864
+		},
+		"cohorts_meeting_target": {
+			"a": false,
+			"b": false
+		},
+		"houses_worse_off": 0,
+		"unmet_kwh": 0.06106891814733925,
+		"standalone_unmet_kwh": 0.06106891814733925,
+		"energy_sold_kwh": 0.0,
+		"cable_loss_kwh": 0.0,
+		"balance_error_wh": 0.0
+	}
+}
