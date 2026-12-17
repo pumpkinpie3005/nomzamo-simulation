@@ -115,6 +115,25 @@ class HousePopulation:
 
 		return tuple(name for name in self._cohort_names if self.count_in_cohort(name) == 0)
 
+	def with_equipment(self, cohort_names, panel_watts, battery_watt_hours):
+		# a new population in which every house of each named cohort has that panel and that battery;
+		# houses of cohorts not named keep what they had, and this population is not changed
+		panels = self._pv_rated_peak_watts.copy()
+		batteries = self._battery_capacity_watt_hours.copy()
+		for name, panel, battery in zip(cohort_names, panel_watts, battery_watt_hours, strict=True):
+			members = self.houses_in_cohort(name)
+			panels[members] = panel
+			batteries[members] = battery
+
+		return HousePopulation(
+			self._cohort_names,
+			self._cohort_index,
+			panels,
+			batteries,
+			self._owns_fridge,
+			self._owns_tv,
+		)
+
 	def pv_fleet(self):
 		# a new fleet each call, so runs never share state
 
