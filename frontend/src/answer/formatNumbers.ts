@@ -6,6 +6,11 @@ export function rand(value: number | null): string {
 	return value === null ? "not available" : `R${value.toFixed(DISPLAY_DECIMALS)}`;
 }
 
+export function amount(value: number): string {
+	// a plain number such as watts, with the same decimals as everything else on the page
+	return value.toFixed(DISPLAY_DECIMALS);
+}
+
 export function kwh(value: number): string {
 	return `${value.toFixed(DISPLAY_DECIMALS)} kWh`;
 }
