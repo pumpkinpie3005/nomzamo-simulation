@@ -177,6 +177,7 @@ MATCH_MAX_ITERATIONS = 50  # CONVENTION: loss-balancing passes tried in one hour
 MATCH_CABLE_ROUNDS = 40  # CONVENTION: times the trade is cut back to fit the cable limits
 MATCH_LOADING_TOLERANCE = 1e-9  # CONVENTION: cable loading above 1 by more than this counts as overloaded
 MAX_PATH_LOSS_FRACTION = 0.99  # CONVENTION: the most of a watt-hour that cable loss may take before the trade is dropped
+TYPICAL_TRADE_WATT_HOURS = 10.0  # PLACEHOLDER: size of a typical trade between two houses in an hour
 TRADE_CAPACITY_MARGIN = 0.02  # PLACEHOLDER: share of each cable's limit kept free for loss and voltage sag
 # fmt: on
 
