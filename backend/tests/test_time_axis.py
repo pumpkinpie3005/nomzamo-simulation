@@ -75,3 +75,40 @@ def test_hours_in_days_refuses_days_outside_the_run_or_in_the_wrong_order():
 	for first_day, stop_day in [(-1, 2), (2, 2), (3, 2), (0, 5)]:
 		with pytest.raises(ValueError, match="days inside the run"):
 			axis.hours_in_days(first_day, stop_day)
+
+
+def test_cutting_the_first_hours_moves_the_start_and_keeps_the_end():
+	full = TimeAxis.for_days(START_DATE, day_count=2)
+	cut = full.without_first_hours(6)
+
+	assert cut.hour_count == 42
+	assert cut.hour_of_day[0] == 6
+	assert cut.timestamps[-1] == full.timestamps[-1]
+	assert cut.day_count == 2
+	assert cut.day_index[:18].tolist() == [0] * 18
+	assert cut.day_index[18] == 1
+
+
+def test_cutting_twice_adds_up_and_cutting_nothing_changes_nothing():
+	full = TimeAxis.for_days(START_DATE, day_count=2)
+
+	assert full.without_first_hours(2).without_first_hours(4).hour_of_day[0] == 6
+	assert full.without_first_hours(0).timestamps.equals(full.timestamps)
+
+
+def test_a_cut_must_leave_an_hour_and_cannot_be_negative():
+	full = TimeAxis.for_days(START_DATE, day_count=1)
+
+	with pytest.raises(ValueError, match="at least one hour"):
+		full.without_first_hours(24)
+	with pytest.raises(ValueError, match="cannot be negative"):
+		full.without_first_hours(-1)
+	with pytest.raises(ValueError, match="before its first day"):
+		TimeAxis(START_DATE, 24, first_hour_offset=-1)
+
+
+def test_hours_in_days_still_work_on_a_cut_axis():
+	cut = TimeAxis.for_days(START_DATE, day_count=2).without_first_hours(6)
+
+	assert cut.hours_in_days(0, 1).tolist() == list(range(18))
+	assert cut.hours_in_days(1, 2).tolist() == list(range(18, 42))

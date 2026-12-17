@@ -11,14 +11,20 @@ from backend.app import defaults
 class TimeAxis:
 	"""Knows the hours of a run, their dates and the hour of the day. Nothing else."""
 
-	def __init__(self, start_date, hour_count, time_zone_name=defaults.TIME_ZONE_NAME):
+	def __init__(
+		self, start_date, hour_count, time_zone_name=defaults.TIME_ZONE_NAME, first_hour_offset=0
+	):
 		# a run must cover at least one hour or every later calculation is empty
 		if hour_count < 1:
 			raise ValueError("A time axis needs at least one hour.")
 
+		if first_hour_offset < 0:
+			raise ValueError("A run cannot start before its first day.")
+
 		self.start_date = start_date
 		self.hour_count = hour_count
 		self.time_zone_name = time_zone_name
+		self.first_hour_offset = first_hour_offset  # hours after midnight of the start date
 
 		return
 
@@ -28,10 +34,23 @@ class TimeAxis:
 
 		return cls(start_date, hour_count=day_count * 24, time_zone_name=time_zone_name)
 
+	def without_first_hours(self, hour_count):
+		# the same run with its first hours cut off; the end of the run stays where it was
+		if hour_count < 0:
+			raise ValueError("The number of hours to cut cannot be negative.")
+
+		return TimeAxis(
+			self.start_date,
+			self.hour_count - hour_count,
+			self.time_zone_name,
+			self.first_hour_offset + hour_count,
+		)
+
 	@cached_property
 	def timestamps(self):
 		# one local timestamp per hour, built once because every run asks for it
-		first_hour = pd.Timestamp(self.start_date, tz=self.time_zone_name)
+		midnight = pd.Timestamp(self.start_date, tz=self.time_zone_name)
+		first_hour = midnight + pd.Timedelta(hours=self.first_hour_offset)
 
 		return pd.date_range(first_hour, periods=self.hour_count, freq="h")
 
