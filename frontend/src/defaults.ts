@@ -37,3 +37,6 @@ export const DISCOUNT_PERCENT_DEFAULT = 10; // PLACEHOLDER: percent a year; matc
 export const ALLOWED_UNMET_PERCENT_DEFAULT = 5; // PLACEHOLDER: percent of demand allowed unserved; backend 0.05
 export const PERCENT_PER_FRACTION = 100; // CONVENTION: people read percent, the backend wants fractions
 export const FRACTION_DECIMALS = 1_000_000; // CONVENTION: fractions are rounded to six places so 5% is exactly 0.05
+export const DISPLAY_DECIMALS = 1; // CONVENTION: numbers on the Answer page show one decimal place
+export const CHART_WIDTH_PIXELS = 520; // PLACEHOLDER: width of each chart on the Answer page
+export const CHART_HEIGHT_PIXELS = 260; // PLACEHOLDER: height of each chart on the Answer page
