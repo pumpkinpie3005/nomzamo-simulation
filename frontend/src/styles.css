@@ -1,24 +1,50 @@
+/* Pastel look: white page, soft blue, pink and green. Colours live in these variables only. */
 :root {
-	--accent: #1b6ca8;
-	--ink: #1d2733;
-	--line: #d5dde5;
+	--blue: #d9ecfb; --blue-edge: #9ccbee; --blue-deep: #3d7fb5;
+	--pink: #fde4ee; --pink-edge: #f1aac6; --pink-deep: #b5456f;
+	--green: #dff4e8; --green-edge: #9fd7b8; --green-deep: #2f8a5b;
+	--ink: #243241; --muted: #5b6b7b; --line: #e3e9ef; --accent: var(--blue-deep);
 	font-family: "Segoe UI", Arial, sans-serif;
 	color: var(--ink);
 }
 body { margin: 0; background: #fff; }
 .page { max-width: 64rem; margin: 0 auto; padding: 1.5rem; }
+h1, h2, h3 { color: var(--ink); }
+h2 { border-bottom: 3px solid var(--pink-edge); padding-bottom: 0.3rem; display: inline-block; }
 .step-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
 .step-nav button {
 	border: 1px solid var(--line); background: #fff; color: var(--ink);
 	padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer; font-size: 1rem;
 }
-.step-nav button[aria-current="step"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.step-nav button:nth-child(3n+1):hover { background: var(--blue); }
+.step-nav button:nth-child(3n+2):hover { background: var(--pink); }
+.step-nav button:nth-child(3n):hover { background: var(--green); }
+.step-nav button[aria-current="step"] { font-weight: 600; border-width: 2px; }
+.step-nav button:nth-child(3n+1)[aria-current="step"] { background: var(--blue); border-color: var(--blue-edge); }
+.step-nav button:nth-child(3n+2)[aria-current="step"] { background: var(--pink); border-color: var(--pink-edge); }
+.step-nav button:nth-child(3n)[aria-current="step"] { background: var(--green); border-color: var(--green-edge); }
 .step-number { font-weight: 600; }
 .field { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.6rem 0; }
 .field label { min-width: 13rem; }
-.field input[type="number"], .field input[type="text"], .field input[type="date"] { padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; }
-.field.slider input { flex: 1 1 14rem; accent-color: var(--accent); }
-.ends { display: flex; justify-content: space-between; width: 100%; font-size: 0.85rem; color: #5b6b7b; }
-fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0.5rem 1rem 1rem; }
-.problems { background: #fdf3e7; border: 1px solid #e0b36a; border-radius: 8px; padding: 0.75rem 1.5rem; }
+.field input[type="number"], .field input[type="text"], .field input[type="date"], select, textarea {
+	padding: 0.35rem 0.5rem; border: 1px solid var(--blue-edge); border-radius: 8px; background: #fff;
+}
+.field input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); border-color: var(--blue-deep); }
+.field.slider input { flex: 1 1 14rem; accent-color: var(--pink-deep); }
+.ends { display: flex; justify-content: space-between; width: 100%; font-size: 0.85rem; color: var(--muted); }
+fieldset { border: 1px solid var(--green-edge); background: #fbfefc; border-radius: 12px; margin: 1rem 0; padding: 0.5rem 1rem 1rem; }
+legend { background: var(--green); border-radius: 999px; padding: 0.1rem 0.8rem; }
+.problems { background: var(--pink); border: 1px solid var(--pink-edge); border-radius: 12px; padding: 0.75rem 1.5rem; }
+.headline { background: var(--green); border: 1px solid var(--green-edge); border-radius: 12px; padding: 0.75rem 1.25rem; }
+.note { color: var(--muted); }
 button { font: inherit; }
+button:not(.step-nav button) {
+	background: var(--blue); border: 1px solid var(--blue-edge); border-radius: 999px;
+	padding: 0.4rem 1rem; color: var(--ink); cursor: pointer;
+}
+button:not(.step-nav button):hover:not(:disabled) { background: var(--green); border-color: var(--green-edge); }
+button:disabled { background: #f3f5f7; border-color: var(--line); color: #98a4b0; cursor: not-allowed; }
+table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+th { background: var(--blue); text-align: left; padding: 0.45rem 0.7rem; border-bottom: 2px solid var(--blue-edge); }
+td { padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--line); }
+tbody tr:nth-child(even) td { background: #fafcfe; }
