@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ApiClient } from "../api/ApiClient";
+import type { JobStarted } from "../api/types";
 import { sleep } from "../run/sleep";
 
-export type ReportState = { phase: "idle" } | { phase: "making" } | { phase: "ready" } | { phase: "failed"; error: string };
+export type FileJobState = { phase: "idle" } | { phase: "making" } | { phase: "ready" } | { phase: "failed"; error: string };
 
-type ReportClient = Pick<ApiClient, "startReport" | "getJob">;
+type JobClient = Pick<ApiClient, "getJob">;
 
-// Asks the server to write the Excel report for a run and waits until the file is ready to download.
-export function useReportJob(client: ReportClient, runId: string, pollMilliseconds: number) {
-	const [state, setState] = useState<ReportState>({ phase: "idle" });
+// Asks the server to start a file job (the Excel report, the zip of every house) and waits until the file is ready.
+export function useFileJob(client: JobClient, start: () => Promise<JobStarted>, pollMilliseconds: number) {
+	const [state, setState] = useState<FileJobState>({ phase: "idle" });
 	const alive = useRef(true);
 
 	useEffect(() => {
@@ -21,7 +22,7 @@ export function useReportJob(client: ReportClient, runId: string, pollMillisecon
 	const make = useCallback(async () => {
 		setState({ phase: "making" });
 		try {
-			const started = await client.startReport(runId);
+			const started = await start();
 			while (alive.current) {
 				const job = await client.getJob(started.job_id);
 				if (job.status === "done") {
@@ -29,7 +30,7 @@ export function useReportJob(client: ReportClient, runId: string, pollMillisecon
 					return;
 				}
 				if (job.status === "failed" || job.status === "cancelled") {
-					setState({ phase: "failed", error: job.error ?? "The report was not written." });
+					setState({ phase: "failed", error: job.error ?? "The file was not written." });
 					return;
 				}
 				await sleep(pollMilliseconds);
@@ -37,7 +38,7 @@ export function useReportJob(client: ReportClient, runId: string, pollMillisecon
 		} catch (problem) {
 			setState({ phase: "failed", error: problem instanceof Error ? problem.message : "Something went wrong." });
 		}
-	}, [client, runId, pollMilliseconds]);
+	}, [client, start, pollMilliseconds]);
 
 	return { state, make };
 }
