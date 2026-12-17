@@ -89,6 +89,28 @@ describe("App", () => {
 		expect(client.startStudy.mock.calls[0][0].houses).toHaveLength(400);
 	});
 
+	it("opens a past run on the Answer step", async () => {
+		const client = {
+			startStudy: vi.fn(),
+			getJob: vi.fn(),
+			cancelJob: vi.fn(),
+			listProjects: vi.fn().mockResolvedValue([]),
+			listRuns: vi.fn().mockResolvedValue([{ run_id: "old1", name: "Earlier", created_at: "2026-12-17T10:00:00+00:00", software_version: "0.1.0", headline: null }]),
+			renameRun: vi.fn(),
+			deleteRun: vi.fn(),
+			getRun: vi.fn().mockResolvedValue({ run_id: "old1", project: "Nomzamo", name: "Earlier", created_at: "", software_version: "", settings: {}, summary: saved }),
+			startReport: vi.fn(),
+			reportUrl: (runId: string) => `http://x/runs/${runId}/report.xlsx`,
+		};
+		render(<App client={client} />);
+		fireEvent.click(screen.getByRole("button", { name: /Past runs/ }));
+		fireEvent.click(await screen.findByRole("button", { name: "Open Earlier" }));
+
+		expect(await screen.findByText(/^Linking does not pay/)).toBeInTheDocument();
+		expect(client.listRuns).toHaveBeenCalledWith("Nomzamo");
+		expect(client.getRun).toHaveBeenCalledWith("old1");
+	});
+
 	it("says to run a study first when the Answer step is opened early", () => {
 		render(<App />);
 		fireEvent.click(screen.getByRole("button", { name: /Answer/ }));
