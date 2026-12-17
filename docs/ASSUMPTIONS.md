@@ -533,3 +533,9 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** You asked for a white page with light pastel colours for the presentation.
 - **Limits:** Pastel bars on white are lighter than before, so a projector in bright light may wash them out. The bar colours are a placeholder you can change in one line.
 - **Affects:** I1, I6.
+
+### D24. The bus voltage is a setting of the study (T42)
+- **Rule:** A study request carries `bus_voltage_volts` (more than 0; the default is 12 V, the Peco picogrid voltage). It sets the voltage of the shared cable for sizing, the cable choice and the hour-by-hour check. The Prices step has a "Network" group with a "Bus voltage" field, limited to 50 V (the top of extra-low voltage, D9). Saved runs from before this setting load with 12 V.
+- **Why:** The first full test of the demo showed that at 12 V no linked layout of 40 houses, 30 m apart, can be built: the cables cannot carry the current and the voltage collapses. At 24 V one star layout with aluminium 16 mm2 passes, and at 48 V a star with copper 2.5 mm2 passes. Which voltage and which cable give the lowest cost is the question of the study, so the voltage must be something the engineer can change.
+- **Limits:** One voltage for the whole network. Converter efficiency and rating are the same at every voltage (placeholders, D8); real converters differ by voltage. Cable prices are placeholders (D3a). The Answer page does not yet print the voltage; put it in the run name.
+- **Affects:** D9, D13, D14, D15, D19.

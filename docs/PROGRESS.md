@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T40 are done and merged; T41 (pastel look) is awaiting merge. The original task list is complete; later work is follow-up items listed under Open questions and in ASSUMPTIONS. Backend: 1155 tests pass. Frontend: 180 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
+- T00 to T41 are done and merged; T42 (bus voltage setting) is awaiting merge. The original task list is complete; later work is follow-up items listed under Open questions and in ASSUMPTIONS. Backend: 1160 tests pass. Frontend: 184 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
 
 ## Done
+- T42: Bus voltage setting: `bus_voltage_volts` in the study request (default 12 V), passed to the pipeline factory, and a "Bus voltage" field in a new Network group on the Prices step. See D24.
 - T41: Pastel look: white page, soft blue, pink and green set from variables in `styles.css`; pastel bar colours in `defaults.ts`. See I9.
 - T40: Zip of every house: the pipeline is split into a plan and a repeatable check, `ZippedHouseCsv` writes the hours of 50 houses per pass into one zip, `HouseCsvService`, routes `POST /runs/{id}/houses` and `GET /runs/{id}/houses.zip`, a shared file-making button and a button on the Answer step. See D23.
 - T39: The start-at-first-solar-hour setting is now applied: the time axis can start after midnight, solar sources report their first sunny hour, the study inputs and the Excel report use the cut axis. See C2.
