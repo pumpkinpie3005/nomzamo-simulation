@@ -53,9 +53,14 @@ def settings(day_count=15, shares=(60.0, 40.0), house_count=10, protect_sellers=
 
 
 def inputs(
-	day_count=15, shares=(60.0, 40.0), house_count=10, demand_source=None, protect_sellers=True
+	day_count=15,
+	shares=(60.0, 40.0),
+	house_count=10,
+	demand_source=None,
+	protect_sellers=True,
+	locations=None,
 ):
 	study = settings(day_count, shares, house_count, protect_sellers)
 	population = CohortPopulationBuilder().build(study.cohorts, study.house_count, study.seed)
 
-	return StudyInputs(study, population, None, demand_source or RampDemand(), DaySun())
+	return StudyInputs(study, population, locations, demand_source or RampDemand(), DaySun())
