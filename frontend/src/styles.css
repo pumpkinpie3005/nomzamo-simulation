@@ -1,0 +1,16 @@
+:root {
+	--accent: #1b6ca8;
+	--ink: #1d2733;
+	--line: #d5dde5;
+	font-family: "Segoe UI", Arial, sans-serif;
+	color: var(--ink);
+}
+body { margin: 0; background: #fff; }
+.page { max-width: 64rem; margin: 0 auto; padding: 1.5rem; }
+.step-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+.step-nav button {
+	border: 1px solid var(--line); background: #fff; color: var(--ink);
+	padding: 0.5rem 0.9rem; border-radius: 999px; cursor: pointer; font-size: 1rem;
+}
+.step-nav button[aria-current="step"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.step-number { font-weight: 600; }
