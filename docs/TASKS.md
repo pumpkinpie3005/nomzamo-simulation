@@ -66,6 +66,7 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T32 | Network step (pictures and drawing) | Layout sent to the API |
 | T33 | Prices step with units and placeholder notes | Values validated |
 | T34 | Run and progress | Job status shown |
+| T34b | Cancel a run (token, job state, route, Stop button) | A stopped study saves nothing |
 | T35 | Answer page (plain sentence, warnings, charts, Excel) | Matches API results |
 | T36 | Multiple communities as projects | Projects separate |
 | T37 | Deployment (Render free tier, static site plus web service) | Smoke test passes |
