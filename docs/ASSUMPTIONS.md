@@ -493,3 +493,11 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Rules of the states:** A finished, failed or already cancelled job cannot be cancelled again and keeps its message. Cancelling one job never touches another.
 - **Limits:** Work already done by the sizing solver for a single layout cannot be interrupted, so a very slow single layout delays the stop. A server restart still loses unfinished jobs (D19).
 - **Affects:** D19, I5, T29 (report jobs), T34.
+
+### I6. The Answer page (T35)
+- **Rule:** After a study finishes, the Answer step loads the saved run from the API (`GET /runs/{id}`) and shows, in order: the headline sentence, the warnings, both yearly costs (each house on its own and the best linked layout), a table of the layouts compared (with the reasons when a layout cannot be built), three charts, a table of equipment per kind of house (alone and linked), the hour-by-hour check in short sentences, and the Excel report button.
+- **Charts:** Cost per year of each option, and panel size and battery size per kind of house, alone and linked. They are drawn from the saved summary, which holds no hour-by-hour series. The hour-by-hour detail stays in the Excel report, so the page stays light for 400 or 100000 houses.
+- **Excel report:** The report is made when you press "Make the Excel report" (a background job, D20), and the page then shows a download link. The report is not made automatically, because it can be large.
+- **Unreadable runs:** If a saved summary does not have the shape the page expects, the page says so in a sentence instead of showing wrong numbers. A backend test compares the real summary with a saved example the page tests also read, so the two cannot drift apart without a test failing.
+- **Limits:** No hour-by-hour chart on the page yet. The report cannot be stopped from the page (the API can). Only the run just finished is shown; the list of past runs comes in T38.
+- **Affects:** D19, D20, I5, T36, T38.
