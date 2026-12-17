@@ -48,7 +48,7 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T23 | `CohortSizingOptimiser` (linopy and HiGHS), `CostAssumptions` | Meets service target at lowest cost on test cases |
 | T23b | `VillageSizer` (cohort or house sizing), `SizingVerifier` | Per-house sizing meets the target for a heavy user; cohort sizing may not |
 | T24 | `PooledNetworkEstimator`, `CommunitySizingOptimiser` (cohort-level pooled LP) | Hand cases; no-trade limit equals standalone; saving never negative |
-| T25 | `CableSizeSelector` | Cheapest cable inside limits |
+| T25 | `CableSizeSelector` | Cheapest cable inside limits; stops at first pass; loss limit pushes to thicker cable |
 | T26 | `LayoutComparer` and `CostAssumptions` | Layouts ranked by annualised cost |
 | T27 | Database and `ResultRepository` (SQLite, swappable): save, load, list, delete runs per project | Save, list and load round trip; deleting one run leaves others |
 | T28 | FastAPI routes and background jobs | API tests pass; engine has no web imports |

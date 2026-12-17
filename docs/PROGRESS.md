@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T24 are done. Next task: T25 (`CableSizeSelector`). 885 tests pass, ruff is clean.
+- T00 to T25 are done. Next task: T26 (`LayoutComparer`, cable costs in `CostAssumptions`). 901 tests pass, ruff is clean.
 
 ## Done
+- T25: `CableSizeSelector` (cheapest single cable that passes every check, tried cheapest-first, stops at the first pass), `CableTrial`, `CableSelection` (winner, rejected cables and their reasons). Added an optional cable loss limit to `ElectricalLimits` and a "cable loss" check in `NetworkFeasibilityChecker`, and `NetworkTopology.with_uniform_cable`. Hand case: 10 W drawn 100 m away needs 10 mm2 (2.5 mm2 sags 10.7%, 4 mm2 sags 6.4%); a 2% loss limit pushes it to 16 mm2. See D14.
 - T24 (your answers: pooled village, estimated from the layout, sizes only): `PooledNetwork`, `PooledNetworkEstimator` (efficiency and transfer limit from the layout), `CommunitySizingModel` (linopy and HiGHS), `CommunitySizingResult`, `CommunitySizingOptimiser`. Hand cases: two cohorts with idle sun in each other's demand hour each need 10/1.8 W instead of 10 W at 80% efficiency (saving 44%); a 5 Wh transfer limit gives 6 W each; no transfer room gives no saving. See D13.
 - T23b (your idea): `SizingMode` (cohort or house), `VillageSizer`, `VillageSizing`, `SizingVerifier` and `SizingCheck`. Per-house sizing lets heavy users get what they need; the verifier reports how many houses meet the target. Cohort sizing uses the cohort's average demand and sun. Timing: about 0.3 s per house for six weeks, 7.6 s for a year.
 - T23: `CostAssumptions` (equipment costs spread over lifetimes), `SizingModel` (linopy and HiGHS), `SizingResult`, `CohortSizingOptimiser`. Hand cases: one hour with full service needs a 10 W panel and no battery; 5% unmet allowed gives 9.5 W; sun by day and a 10 Wh night load gives 11.08 W of panel and a 21.05 Wh battery at 95% efficiency. Sizes found are simulated hour by hour and meet the target. Cost defaults are placeholders: R12/W panel (20 years), R4/Wh battery (10 years), 10% discount rate.
