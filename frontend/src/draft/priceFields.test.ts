@@ -49,3 +49,24 @@ describe("priceProblems", () => {
 		expect(priceProblems(withValue(newDraft(), field("pvRandPerWatt"), Number.NaN))).toEqual(["The solar panel cost cannot be below 0."]);
 	});
 });
+
+describe("bus voltage", () => {
+	it("starts at 12 V, is read and written in the draft, and is shown as a number of volts", () => {
+		const changed = withValue(newDraft(), field("busVoltageVolts"), 48);
+
+		expect(valueOf(newDraft(), field("busVoltageVolts"))).toBe(12);
+		expect(changed.busVoltageVolts).toBe(48);
+		expect(changed.allowedUnmetPercent).toBe(5);
+		expect(field("busVoltageVolts").unit).toBe("V");
+	});
+
+	it("refuses zero volts and anything above the 50 V extra-low limit, and accepts 24 and 50", () => {
+		const check = (volts: number) => priceProblems(withValue(newDraft(), field("busVoltageVolts"), volts));
+
+		expect(check(0)).toEqual(["The bus voltage must be more than 0."]);
+		expect(check(60)).toEqual(["The bus voltage cannot be above 50."]);
+		expect(check(24)).toEqual([]);
+		expect(check(50)).toEqual([]);
+	});
+});
+

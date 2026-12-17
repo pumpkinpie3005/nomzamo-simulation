@@ -1,8 +1,9 @@
+import { EXTRA_LOW_VOLTAGE_CEILING } from "../defaults";
 import type { CostDraft, StudyDraft, TariffDraft } from "./types";
 
 // One editable price or cost: where it lives in the draft, how it is labelled and what values are allowed.
 export interface PriceField {
-	group: "tariffs" | "costs" | "target";
+	group: "tariffs" | "costs" | "target" | "network";
 	key: string;
 	label: string;
 	unit: string;
@@ -26,6 +27,7 @@ export const PRICE_FIELDS: PriceField[] = [
 	{ group: "costs", key: "cableLifetimeYears", label: "Cable lifetime", unit: "years", note: PLACEHOLDER_NOTE, min: 0, mustBeAboveMin: true, step: 1 },
 	{ group: "costs", key: "discountPercent", label: "Discount rate", unit: "% a year", note: "Used to spread each purchase over its lifetime. " + PLACEHOLDER_NOTE, min: 0, mustBeAboveMin: false, step: 0.5 },
 	{ group: "target", key: "allowedUnmetPercent", label: "Allowed unserved demand", unit: "% of demand", note: "The service target every house should meet. " + PLACEHOLDER_NOTE, min: 0, max: 100, mustBeAboveMin: false, step: 0.5 },
+	{ group: "network", key: "busVoltageVolts", label: "Bus voltage", unit: "V", note: "The voltage of the shared cable. A higher voltage carries the same power with less current, so thinner cable can work; above 50 V is outside the extra-low limit. " + PLACEHOLDER_NOTE, min: 0, max: EXTRA_LOW_VOLTAGE_CEILING, mustBeAboveMin: true, step: 12 },
 ];
 
 export function valueOf(draft: StudyDraft, field: PriceField): number {
@@ -34,6 +36,9 @@ export function valueOf(draft: StudyDraft, field: PriceField): number {
 	}
 	if (field.group === "costs") {
 		return draft.costs[field.key as keyof CostDraft];
+	}
+	if (field.group === "network") {
+		return draft.busVoltageVolts;
 	}
 	return draft.allowedUnmetPercent;
 }
@@ -44,6 +49,9 @@ export function withValue(draft: StudyDraft, field: PriceField, value: number): 
 	}
 	if (field.group === "costs") {
 		return { ...draft, costs: { ...draft.costs, [field.key]: value } };
+	}
+	if (field.group === "network") {
+		return { ...draft, busVoltageVolts: value };
 	}
 	return { ...draft, allowedUnmetPercent: value };
 }

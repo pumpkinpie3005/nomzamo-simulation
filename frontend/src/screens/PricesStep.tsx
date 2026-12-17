@@ -11,6 +11,7 @@ const GROUPS: { id: PriceField["group"]; title: string }[] = [
 	{ id: "tariffs", title: "Prices for traded energy" },
 	{ id: "costs", title: "Equipment costs" },
 	{ id: "target", title: "Service target" },
+	{ id: "network", title: "Network" },
 ]; // CONVENTION: the order the groups are shown in
 
 // Step 4: every price, cost and the service target, each with its unit and a note on where it comes from.
