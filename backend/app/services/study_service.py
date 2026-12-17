@@ -27,7 +27,7 @@ class StudyService:
 		job.cancel_token.raise_if_cancelled()
 		job.say("Building the village.")
 		inputs = self._input_factory.build(request)
-		pipeline = self._pipeline_factory.build(request.costs)
+		pipeline = self._pipeline_factory.build(request.costs, request.bus_voltage_volts)
 		job.say("Running the study: sizing, cables and the hour-by-hour check.")
 		outcome = pipeline.run(inputs, request.layouts, job.cancel_token)
 		job.cancel_token.raise_if_cancelled()  # a stop asked for late still saves nothing

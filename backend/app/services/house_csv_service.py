@@ -33,7 +33,7 @@ class HouseCsvService:
 		request = StudyRequest.from_record(record)
 		job.say("Repeating the study from its saved settings.")
 		inputs = self._input_factory.build(request)
-		pipeline = self._pipeline_factory.build(request.costs)
+		pipeline = self._pipeline_factory.build(request.costs, request.bus_voltage_volts)
 		self._folder.mkdir(parents=True, exist_ok=True)
 		job.say("Writing one CSV file for every house.")
 		self._exporter.write(

@@ -20,12 +20,12 @@ from backend.app.engine.tree_assembler import TreeAssembler
 class StudyPipelineFactory:
 	"""The only place that knows how the parts fit together, so the service and the API need not."""
 
-	def build(self, costs):
+	def build(self, costs, bus_voltage_volts=defaults.BUS_VOLTAGE_VOLTS):
 		# one catalogue, one set of converters and one set of limits are shared by every part
 		catalogue = CableCatalogue.from_defaults()
 		converters = ConverterModel.from_defaults()
 		limits = ElectricalLimits.from_defaults()
-		bus = defaults.BUS_VOLTAGE_VOLTS
+		bus = bus_voltage_volts  # the request's choice, so the page can compare 12, 24 and 48 V
 		comparer = LayoutComparer(
 			PooledNetworkEstimator(
 				bus,

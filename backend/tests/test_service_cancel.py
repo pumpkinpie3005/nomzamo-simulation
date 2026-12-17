@@ -20,7 +20,7 @@ class CancellingFactory:
 	def __init__(self, job):
 		self._job = job
 
-	def build(self, costs):
+	def build(self, costs, bus_voltage_volts):
 		job = self._job
 
 		class Pipeline:

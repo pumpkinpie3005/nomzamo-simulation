@@ -2,6 +2,7 @@
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from backend.app import defaults
 from backend.app.engine.cost_assumptions import CostAssumptions
 from backend.app.engine.house_locations import HouseLocations
 from backend.app.engine.layout_request import LayoutRequest
@@ -20,6 +21,9 @@ class StudyRequest(BaseModel):
 	houses: tuple[HouseRecord, ...] = Field(min_length=1)
 	layouts: tuple[LayoutRequest, ...] = Field(min_length=1)
 	costs: CostAssumptions = Field(default_factory=CostAssumptions)
+	bus_voltage_volts: float = Field(
+		default=defaults.BUS_VOLTAGE_VOLTS, gt=0
+	)  # the network's voltage; older saved runs get the default
 
 	@model_validator(mode="after")
 	def _houses_must_match_the_settings(self):
