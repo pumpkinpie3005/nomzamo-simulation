@@ -470,3 +470,11 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Privacy:** House places stay in the browser until a study is started. They are not saved in the run history (only the settings and the summary are) and the Excel Inputs sheet leaves them out (D20, POPIA).
 - **Contract:** `backend/tests/fixtures/frontend_request.json` is the request the page builds for a small village. The page test checks the page builds exactly this, and a backend test checks the API accepts it, so the two cannot drift apart unnoticed.
 - **Affects:** B (house places), D2, T34 (the Run step shows the checks).
+
+### I4. The Prices step: every number has a unit and a note, and is checked (T33)
+- **Rule:** The Prices step holds the three tariffs (solar, battery energy and network fee, in R/kWh), the equipment costs (panel R per W, battery R per Wh, the three lifetimes in years, the discount rate in percent a year), the service target (allowed unserved demand, in percent of demand) and the "no house worse off" switch (D7, on by default). All money is in rand. Each number shows its unit and a note that it is a placeholder until a real quote or agreed tariff replaces it.
+- **Checks:** Prices, costs, the discount rate and the target cannot be negative; the target cannot be above 100%; a lifetime must be more than zero (a lifetime of zero would divide by zero when the cost is spread over the years). The problems are shown in plain sentences at the bottom of every step and again before a run.
+- **Percent on the page, fractions in the engine:** The page shows the discount rate and the target as percentages and sends fractions (5% becomes 0.05, rounded to six places so it is exact).
+- **Starting values:** The page has its own copy of the starting numbers (`frontend/src/defaults.ts`). A backend test reads the request the page builds and checks the starting costs, tariffs and target equal the backend defaults, so the two copies cannot drift apart unnoticed.
+- **Not editable yet:** The cable table (sizes, materials and prices per metre) comes from the backend's built-in table; the page says so. Editing it needs a backend change and is a later task.
+- **Affects:** E1, D7, T34.
