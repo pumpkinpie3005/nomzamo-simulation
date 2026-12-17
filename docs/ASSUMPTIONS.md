@@ -507,3 +507,9 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** Different communities have different houses, demand and layouts, so comparing runs across them would mislead. Keeping them apart also keeps the personal data of one village out of another's history (POPIA).
 - **Limits:** There is no separate "create project" or "delete project" action, and no rename of a whole project; the Past runs page (T38) lists the runs of one project. No sign-in yet, so anyone who can reach the server can see every project (see the cloud task T37).
 - **Affects:** D19, I5, T37, T38.
+
+### D22. Deployment on Render, free plan first (T37)
+- **Rule:** The API runs as one Render web service and the page as a Render static site, both described in `render.yaml`. The server reads where to keep its files and which web address may call it from environment variables (`NOMZAMO_HISTORY_DB`, `NOMZAMO_REPORT_DIR`, `NOMZAMO_CACHE_DIR`, `NOMZAMO_ALLOWED_ORIGINS`), and uses the defaults when they are not set. A smoke check asks a running server whether it is up, whether the page may call it and whether it can list projects.
+- **Why:** You chose Render and said the history stays on the laptop until a paid plan with a persistent disk. Reading settings from the environment means moving to a paid plan is a settings change, not a code change.
+- **Limits:** On the free plan the server sleeps when idle and loses its files on every restart, so history, reports and cached solar data do not last. Only one instance can run (jobs live in memory). There is no sign-in. The steps that need your Render account are in `docs/DEPLOYMENT.md`; they have not been run, so the blueprint has never been tried on Render itself.
+- **Affects:** D19, I5, I7, T38.
