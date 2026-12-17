@@ -11,6 +11,8 @@ FLOW_SERIES = (
 	"charge_watt_hours",
 	"discharge_watt_hours",
 	"curtailment_watt_hours",
+	"energy_sold_watt_hours",
+	"energy_bought_watt_hours",
 )
 # conditions at the end of each hour; these do not add up
 STATE_SERIES = ("state_of_charge_fraction", "stored_watt_hours")
@@ -67,12 +69,15 @@ class DispatchResult:
 
 	@staticmethod
 	def _balance_errors(values):
-		# supply side: sun plus battery output goes to the load, the battery or the bin
-		supply_error = values["pv_generation_watt_hours"] + values["discharge_watt_hours"]
+		# supply side: sun, battery output and energy bought go to the load, the battery, the bin or a buyer
+		# (bought energy is part of demand served; with no trading, sold and bought are simply absent)
+		bought = values.get("energy_bought_watt_hours", 0.0)
+		sold = values.get("energy_sold_watt_hours", 0.0)
+		supply_error = values["pv_generation_watt_hours"] + values["discharge_watt_hours"] + bought
 		supply_error = (
 			supply_error - values["demand_served_watt_hours"] - values["charge_watt_hours"]
 		)
-		supply_error = supply_error - values["curtailment_watt_hours"]
+		supply_error = supply_error - values["curtailment_watt_hours"] - sold
 
 		# demand side: all demand is either served or unmet
 		demand_error = values["demand_watt_hours"] - values["demand_served_watt_hours"]

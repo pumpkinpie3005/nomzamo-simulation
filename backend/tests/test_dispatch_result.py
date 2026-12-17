@@ -73,3 +73,34 @@ def test_unknown_series_names_are_rejected():
 def test_recorded_houses_must_exist():
 	with pytest.raises(ValueError, match="outside the fleet"):
 		DispatchResult(hour_count=1, house_count=2, recorded_house_indices=[5])
+
+
+def test_a_seller_and_a_buyer_balance_when_sold_and_bought_energy_are_counted():
+	# house 0 has 10 Wh of sun, uses nothing and sells 10 Wh; house 1 wants 10 Wh and buys all of it
+	values = {name: np.zeros(2) for name in FLOW_SERIES + STATE_SERIES}
+	values["pv_generation_watt_hours"][0] = 10.0
+	values["energy_sold_watt_hours"][0] = 10.0
+	values["demand_watt_hours"][1] = 10.0
+	values["demand_served_watt_hours"][1] = 10.0
+	values["energy_bought_watt_hours"][1] = 10.0
+
+	DispatchResult(hour_count=1, house_count=2).verify_hour(0, values, tolerance_watt_hours=1e-9)
+
+
+def test_selling_energy_that_was_never_there_is_caught():
+	values = balanced_hour(1)
+	values["energy_sold_watt_hours"][0] = 5.0
+	result = DispatchResult(hour_count=1, house_count=1)
+
+	with pytest.raises(ValueError, match="supply side"):
+		result.verify_hour(0, values, tolerance_watt_hours=1e-9)
+
+
+def test_sold_and_bought_energy_have_totals_like_the_other_flows():
+	result = DispatchResult(hour_count=1, house_count=1)
+	values = balanced_hour(1)
+	values["energy_sold_watt_hours"][0] = 3.0
+
+	result.record_hour(0, values)
+
+	assert result.total_watt_hours("energy_sold_watt_hours").tolist() == [3.0]
