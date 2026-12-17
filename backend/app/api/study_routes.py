@@ -21,4 +21,9 @@ def build_router(runner, service):
 		# an unknown id becomes a 404 through the exception handler
 		return runner.get(job_id).to_dict()
 
+	@router.post("/jobs/{job_id}/cancel")
+	def cancel_job(job_id: str):
+		# the study stops at its next safe point, so the answer may still say running; the page keeps asking
+		return runner.cancel(job_id).to_dict()
+
 	return router
