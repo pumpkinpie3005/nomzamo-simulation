@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import saved from "../../backend/tests/fixtures/frontend_summary.json";
 import { App } from "./App";
 import { STEPS } from "./steps";
 
@@ -67,6 +68,9 @@ describe("App", () => {
 			startStudy: vi.fn().mockResolvedValue({ job_id: "j", status_url: "/jobs/j" }),
 			getJob: vi.fn().mockResolvedValue({ job_id: "j", status: "done", message: "", run_id: "r7", error: null }),
 			cancelJob: vi.fn(),
+			getRun: vi.fn().mockResolvedValue({ run_id: "r7", project: "p", name: "n", created_at: "", software_version: "", settings: {}, summary: saved }),
+			startReport: vi.fn(),
+			reportUrl: (runId: string) => `http://x/runs/${runId}/report.xlsx`,
 		};
 		render(<App client={client} />);
 		fireEvent.click(screen.getByRole("button", { name: /Network/ }));
@@ -76,7 +80,8 @@ describe("App", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Start the study" }));
 		fireEvent.click(await screen.findByRole("button", { name: "See the answer" }));
 
-		expect(screen.getByText("Run r7 is saved.")).toBeInTheDocument();
+		expect(await screen.findByText(/^Linking does not pay/)).toBeInTheDocument();
+		expect(client.getRun).toHaveBeenCalledWith("r7");
 		expect(client.startStudy.mock.calls[0][0].houses).toHaveLength(400);
 	});
 

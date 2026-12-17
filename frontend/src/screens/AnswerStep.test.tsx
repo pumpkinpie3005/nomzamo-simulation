@@ -39,4 +39,42 @@ describe("AnswerStep", () => {
 
 		expect(await screen.findByRole("alert")).toHaveTextContent("The saved run could not be shown: There is no saved run with the id r1.");
 	});
+
+	it("says in a sentence when the saved summary is in a format the page cannot read", async () => {
+		render(<AnswerStep runId="r1" client={clientReturning({ headline: "x" })} />);
+
+		expect(await screen.findByRole("alert")).toHaveTextContent("saved in a format the page cannot read");
+	});
+
+	it("uses a general sentence for a problem without a message", async () => {
+		const client = clientReturning(saved);
+		client.getRun.mockRejectedValue("odd");
+		render(<AnswerStep runId="r1" client={client} />);
+
+		expect(await screen.findByRole("alert")).toHaveTextContent("The saved run could not be shown: Something went wrong.");
+	});
+
+	it("shows the loading sentence again while a different run loads", async () => {
+		const client = clientReturning(saved);
+		const { rerender } = render(<AnswerStep runId="r1" client={client} />);
+		await screen.findByText(/^Linking does not pay/);
+		client.getRun.mockReturnValue(new Promise(() => {}));
+		rerender(<AnswerStep runId="r2" client={client} />);
+
+		expect(client.getRun).toHaveBeenLastCalledWith("r2");
+		expect(screen.getByText("Loading the saved run.")).toBeInTheDocument();
+	});
+
+	it("ignores a late answer for an older run", async () => {
+		const client = clientReturning(saved);
+		let answerOlder: (record: unknown) => void = () => {};
+		client.getRun.mockReturnValueOnce(new Promise((resolve) => (answerOlder = resolve)));
+		const { rerender } = render(<AnswerStep runId="r1" client={client} />);
+		client.getRun.mockReturnValue(new Promise(() => {}));
+		rerender(<AnswerStep runId="r2" client={client} />);
+		answerOlder({ summary: saved });
+		await new Promise((resolve) => setTimeout(resolve, 20));
+
+		expect(screen.getByText("Loading the saved run.")).toBeInTheDocument();
+	});
 });
