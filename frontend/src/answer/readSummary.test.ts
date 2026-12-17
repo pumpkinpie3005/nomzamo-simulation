@@ -1,5 +1,5 @@
 import saved from "../../../backend/tests/fixtures/frontend_summary.json";
-import { readSummary } from "./readSummary";
+import { readSummary, UnreadableSummaryError } from "./readSummary";
 
 const raw = () => structuredClone(saved) as Record<string, unknown>;
 
@@ -33,5 +33,43 @@ describe("readSummary", () => {
 		expect(view.check).toBeNull();
 		expect(view.cost.bestLayout).toBeNull();
 		expect(view.cost.savingShare).toBeNull();
+	});
+
+	it("keeps a layout that cannot be built with its reasons and no cost", () => {
+		const data = raw();
+		data.layouts = [
+			{
+				name: "ring",
+				buildable: false,
+				cable: null,
+				equipment_rand_per_year: 390,
+				cable_rand_per_year: 0,
+				total_rand_per_year: null,
+				failure_reasons: ["The voltage drop is too large."],
+			},
+		];
+		const view = readSummary(data);
+
+		expect(view.layouts[0]).toMatchObject({ buildable: false, cable: null, totalRandPerYear: null });
+		expect(view.layouts[0].failureReasons).toEqual(["The voltage drop is too large."]);
+	});
+
+	it("says plainly what is wrong when the summary is not the saved format", () => {
+		const missing = raw();
+		delete (missing.cost as Record<string, unknown>).standalone_rand_per_year;
+		const badWarnings = { ...raw(), warnings: [1] };
+
+		expect(() => readSummary(missing)).toThrow("This run was saved in a format the page cannot read (standalone_rand_per_year).");
+		expect(() => readSummary(badWarnings)).toThrow(UnreadableSummaryError);
+		expect(() => readSummary({})).toThrow(/community/);
+		expect(() => readSummary({ ...raw(), layouts: "x" })).toThrow(/layouts/);
+		expect(() => readSummary({ ...raw(), headline: 3 })).toThrow(/headline/);
+	});
+
+	it("refuses numbers that are not finite", () => {
+		const data = raw();
+		(data.cost as Record<string, unknown>).standalone_rand_per_year = Number.NaN;
+
+		expect(() => readSummary(data)).toThrow(/standalone_rand_per_year/);
 	});
 });
