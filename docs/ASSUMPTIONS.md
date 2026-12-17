@@ -315,6 +315,8 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 ### E2. Sizing uses one representative house per cohort
 - **Rule:** The linear programme sizes one typical house per cohort and applies the answer to the whole cohort.
 - **Why:** Keeps the problem small for any village size. Results are then checked with the full simulation.
+- **How sizing works (T23, your answers of 17 December):** The panel and the battery can be any size (continuous), then rounded to real products later. The service target is a share of demand that may go unserved over the run (5% is the placeholder). The battery follows the simulator's rules (efficiencies, minimum and maximum charge, power limits), and it must end the run at least as full as it started, so it cannot be emptied for free. Costs (R per watt of panel, R per Wh of battery, lifetimes, discount rate) are placeholders you can edit, spread over their lifetimes with a capital recovery factor. The sizes found are checked by simulating them hour by hour.
+- **Limits:** The battery power limits are fixed numbers, not tied to the battery size. Only one representative house per cohort is sized, so a cohort's own spread of demand is not reflected. The share of unmet demand is over the whole run, not per day, so a long bad spell can be hidden by good weeks.
 
 ### E3. Every run is reproducible
 - **Rule:** The Excel workbook has an Inputs sheet with all settings, the seed, the software version and the date.

@@ -45,7 +45,7 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 ## Phase 4: Decisions, storage, API
 | ID | Task | Done when |
 |---|---|---|
-| T23 | `CohortSizingOptimiser` (linopy and HiGHS) | Meets service target at lowest cost on test cases |
+| T23 | `CohortSizingOptimiser` (linopy and HiGHS), `CostAssumptions` | Meets service target at lowest cost on test cases |
 | T24 | `CommunitySizingOptimiser` (cohort-level network LP), if you approve | Checked against full simulation |
 | T25 | `CableSizeSelector` | Cheapest cable inside limits |
 | T26 | `LayoutComparer` and `CostAssumptions` | Layouts ranked by annualised cost |
