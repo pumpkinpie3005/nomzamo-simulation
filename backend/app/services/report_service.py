@@ -31,9 +31,7 @@ class ReportService:
 		# the job carries progress lines for the web page; the run id is returned when the file is written
 		record = self._repository.load(run_id)
 		job.say("Repeating the study from its saved settings.")
-		request = StudyRequest.model_validate(
-			{**record.settings, "project": record.project, "run_name": record.name}
-		)
+		request = StudyRequest.from_record(record)
 		inputs = self._input_factory.build(request)
 		outcome = self._pipeline_factory.build(request.costs).run(
 			inputs, request.layouts, job.cancel_token
