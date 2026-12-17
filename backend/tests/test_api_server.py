@@ -30,3 +30,23 @@ def test_the_real_server_has_the_report_routes(tmp_path):
 	assert client.post("/runs/nope/report").json() == {
 		"detail": "There is no saved run with the id nope."
 	}
+
+
+def test_a_host_can_set_the_allowed_web_address_and_the_report_folder(tmp_path):
+	environment = {
+		"NOMZAMO_ALLOWED_ORIGINS": "https://village.example",
+		"NOMZAMO_REPORT_DIR": str(tmp_path / "reports"),
+		"NOMZAMO_CACHE_DIR": str(tmp_path / "cache"),
+	}
+	client = TestClient(create_default_app(tmp_path / "history.db", environment))
+	allowed = client.options(
+		"/health",
+		headers={"Origin": "https://village.example", "Access-Control-Request-Method": "GET"},
+	)
+	refused = client.options(
+		"/health",
+		headers={"Origin": "https://other.example", "Access-Control-Request-Method": "GET"},
+	)
+
+	assert allowed.headers["access-control-allow-origin"] == "https://village.example"
+	assert "access-control-allow-origin" not in refused.headers
