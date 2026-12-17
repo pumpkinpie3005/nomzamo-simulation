@@ -80,6 +80,19 @@ class NetworkTopology:
 
 		return self.segments.capital_cost_rand() + spare_cost
 
+	def with_uniform_cable(self, cable_name):
+		# the same layout laid with one cable everywhere, spare cables included; this network is not changed
+		spare = self._redundant_segments
+		spare_uniform = None if spare is None else spare.with_uniform_cable(cable_name)
+
+		return NetworkTopology(
+			self._parents,
+			self.house_count,
+			self.segments.with_uniform_cable(cable_name),
+			self.approximation_note,
+			spare_uniform,
+		)
+
 	@property
 	def parents(self):
 		# the parent of every node, -1 for the root; a copy
