@@ -51,6 +51,10 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T25 | `CableSizeSelector` | Cheapest cable inside limits; stops at first pass; loss limit pushes to thicker cable |
 | T26 | `LayoutComparer`, `LayoutCost`, `LayoutRanking`, cable lifetime in `CostAssumptions` | Layouts ranked by annualised cost; linking pays only when the best layout beats standalone |
 | T27 | Database and `ResultRepository` (SQLite, swappable): save, load, list, delete runs per project | Save, list and load round trip; deleting one run leaves others; projects stay apart; history survives reopening the file |
+| T27b | `StudyInputs` and `CohortProfiles`: settings, population, locations and the demand and sun sources, with chunked hours and per-cohort mean profiles | Chunked run equals one-piece run; cohort means by hand |
+| T27c | `LayoutSizingStage`: sizes and ranks the layouts you supply (builders, sizing, cable, comparer), with the cable-check hours chosen from the worst surplus and deficit hours | Ranking matches hand case; check hours by hand |
+| T27d | `SizedStudyCheck`: applies the linked sizes to the population and runs the full hour-by-hour study on the best layout, with the harm report and service check | Balance error zero; target and harm reported |
+| T27e | `StudySummary` and `StudyPipeline` (thin coordinator, saves to the history) | Summary is plain JSON; a small village runs end to end |
 | T28 | FastAPI routes and background jobs | API tests pass; engine has no web imports |
 | T29 | `ExcelReportWriter` with Inputs sheet; hourly sheets with demand, generation, stored energy and net (excess or deficit) per sampled house and for the whole village (F1) | Workbook reproduces a run; net equals generation minus demand in every row |
 
