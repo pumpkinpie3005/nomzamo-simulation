@@ -478,3 +478,10 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Starting values:** The page has its own copy of the starting numbers (`frontend/src/defaults.ts`). A backend test reads the request the page builds and checks the starting costs, tariffs and target equal the backend defaults, so the two copies cannot drift apart unnoticed.
 - **Not editable yet:** The cable table (sizes, materials and prices per metre) comes from the backend's built-in table; the page says so. Editing it needs a backend change and is a later task.
 - **Affects:** E1, D7, T34.
+
+### I5. Running a study from the page (T34)
+- **Rule:** The Run step lists what is still missing in plain sentences and keeps "Start the study" switched off until nothing is missing, the run has a name, and no study is already running from this page. A started study is followed by asking the API how its job is going every 1.5 seconds (`JOB_POLL_MILLISECONDS`); the job's latest message is shown. When it is done a button leads to the Answer step. When it fails, the reason is shown in words; a request the API refuses (such as a 422) shows the API's own sentence.
+- **Project name:** For now the community name is the project the run is saved under. Separate projects for separate communities come in T36.
+- **Limits:** A study cannot be stopped once it has started (the backend has no cancel). Leaving the page stops the page asking, but the server keeps working on the job and still saves the run, which then appears in the history. Progress is three coarse messages (D19). The page keeps the job id only in memory, so reloading the page loses the link to a running job; the finished run is still in the history.
+- **Address of the API:** `VITE_API_URL` when the page is built, otherwise `API_URL_DEFAULT` in `frontend/src/defaults.ts`.
+- **Affects:** D19, T35, T36, T38.
