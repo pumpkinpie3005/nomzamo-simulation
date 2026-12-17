@@ -8,6 +8,8 @@ from backend.app.api.server_settings import HISTORY_ENVIRONMENT_VARIABLE, Server
 from backend.app.db.sqlite_result_repository import SqliteResultRepository
 from backend.app.engine.pvgis_cache import PvgisCache
 from backend.app.reporting.excel_report_writer import ExcelReportWriter
+from backend.app.reporting.zipped_house_csv import ZippedHouseCsv
+from backend.app.services.house_csv_service import HouseCsvService
 from backend.app.services.job_runner import JobRunner
 from backend.app.services.report_service import ReportService
 from backend.app.services.study_input_factory import StudyInputFactory
@@ -29,10 +31,15 @@ def create_default_app(database_path=None, environment=None):
 		repository, inputs, StudyPipelineFactory(), ExcelReportWriter(), settings.report_folder()
 	)
 
+	house_files = HouseCsvService(
+		repository, inputs, StudyPipelineFactory(), ZippedHouseCsv(), settings.report_folder()
+	)
+
 	return create_app(
 		repository,
 		JobRunner(),
 		service,
 		allowed_origins=settings.allowed_origins(),
 		report_service=reports,
+		house_csv_service=house_files,
 	)
