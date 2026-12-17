@@ -119,3 +119,38 @@ def test_asking_for_more_houses_than_exist_gives_everyone():
 def test_a_sample_must_hold_at_least_one_house():
 	with pytest.raises(ValueError, match="at least 1"):
 		small_population().select_sample(0, seed=1)
+
+
+def test_new_equipment_is_given_to_every_house_of_the_named_cohorts_only():
+	# Small gets 10 W and 20 Wh, Large is not named and keeps what it had
+	original = small_population()
+	changed = original.with_equipment(["Small"], [10.0], [20.0])
+
+	assert changed.pv_fleet().rated_peak_watts.tolist() == [10.0, 120.0, 10.0, 120.0, 120.0]
+	# a new battery starts half full
+	assert changed.battery_fleet().stored_watt_hours.tolist() == [10.0, 90.0, 10.0, 90.0, 90.0]
+	assert changed.cohort_index.tolist() == original.cohort_index.tolist()
+
+
+def test_giving_new_equipment_does_not_change_the_original_population():
+	original = small_population()
+	original.with_equipment(["Small", "Large"], [1.0, 2.0], [3.0, 4.0])
+
+	assert original.pv_fleet().rated_peak_watts.tolist() == [60.0, 120.0, 60.0, 120.0, 120.0]
+
+
+def test_new_equipment_must_come_with_one_size_per_cohort_and_a_real_cohort():
+	with pytest.raises(ValueError):
+		small_population().with_equipment(["Small", "Large"], [1.0], [2.0, 3.0])
+	with pytest.raises(ValueError, match="no cohort called 'Nope'"):
+		small_population().with_equipment(["Nope"], [1.0], [2.0])
+
+
+def test_appliance_ownership_is_kept_when_equipment_changes():
+	owners = HousePopulation(
+		("A",), [0, 0], [1.0, 1.0], [1.0, 1.0], owns_fridge=[True, False], owns_tv=[False, True]
+	)
+	changed = owners.with_equipment(["A"], [5.0], [6.0])
+
+	assert changed.owns_fridge.tolist() == [True, False]
+	assert changed.owns_tv.tolist() == [False, True]
