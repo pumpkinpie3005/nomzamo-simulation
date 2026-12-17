@@ -63,3 +63,18 @@ def test_rename_refuses_extra_fields(tmp_path):
 	assert (
 		client.patch(f"/runs/{saved.run_id}", json={"name": "x", "project": "y"}).status_code == 422
 	)
+
+
+def test_projects_are_listed_with_their_run_counts(tmp_path):
+	client, repository, _ = make_client(tmp_path)
+
+	assert client.get("/projects").json() == []
+
+	save_run(repository, "one")
+	save_run(repository, "two")
+	save_run(repository, "elsewhere", project="Other")
+
+	assert client.get("/projects").json() == [
+		{"project": "Nomzamo", "run_count": 2},
+		{"project": "Other", "run_count": 1},
+	]

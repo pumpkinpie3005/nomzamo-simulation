@@ -4,7 +4,7 @@ import json
 import uuid
 from datetime import UTC, datetime
 
-from sqlmodel import Session, SQLModel, create_engine, select
+from sqlmodel import Session, SQLModel, create_engine, func, select
 
 from backend.app.db.result_repository import ResultRepository
 from backend.app.db.run_not_found_error import RunNotFoundError
@@ -49,6 +49,17 @@ class SqliteResultRepository(ResultRepository):
 			)
 
 			return [self._to_record(row) for row in session.exec(query)]
+
+	def list_projects(self):
+		# one grouped query, so the cost does not grow with the number of runs read into Python
+		with Session(self._engine) as session:
+			query = (
+				select(RunRow.project, func.count())
+				.group_by(RunRow.project)
+				.order_by(RunRow.project)
+			)
+
+			return [(project, count) for project, count in session.exec(query)]
 
 	def rename(self, run_id, new_name):
 		# the new name is checked by the record, so a blank name never reaches the database

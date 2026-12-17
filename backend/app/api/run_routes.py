@@ -27,6 +27,11 @@ def build_router(repository):
 	# every route works inside one project or on one run id; other runs are never touched
 	router = APIRouter()
 
+	@router.get("/projects")
+	def list_projects():
+		# every community that has saved runs, so the page can offer them
+		return [{"project": name, "run_count": count} for name, count in repository.list_projects()]
+
 	@router.get("/projects/{project}/runs")
 	def list_runs(project: str):
 		# newest first

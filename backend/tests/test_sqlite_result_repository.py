@@ -127,3 +127,20 @@ def test_without_a_test_clock_runs_are_dated_now_in_utc(tmp_path):
 
 	assert before <= saved.created_at <= datetime.now(UTC)
 	assert saved.created_at.utcoffset() == timedelta(0)
+
+
+def test_projects_are_listed_by_name_with_their_run_counts(repository):
+	assert repository.list_projects() == []
+
+	repository.save(record("a", project="Nomzamo"))
+	repository.save(record("b", project="Nomzamo"))
+	repository.save(record("c", project="Alpha"))
+
+	assert repository.list_projects() == [("Alpha", 1), ("Nomzamo", 2)]
+
+
+def test_deleting_the_last_run_of_a_project_removes_it_from_the_list(repository):
+	only = repository.save(record("a", project="Alpha"))
+	repository.delete(only.run_id)
+
+	assert repository.list_projects() == []
