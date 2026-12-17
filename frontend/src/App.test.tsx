@@ -61,4 +61,28 @@ describe("App", () => {
 
 		expect(screen.getByRole("alert")).toHaveTextContent("The price of solar energy cannot be below 0.");
 	});
+
+	it("runs a study from the Run step and moves to the Answer step when it is seen", async () => {
+		const client = {
+			startStudy: vi.fn().mockResolvedValue({ job_id: "j", status_url: "/jobs/j" }),
+			getJob: vi.fn().mockResolvedValue({ job_id: "j", status: "done", message: "", run_id: "r7", error: null }),
+		};
+		render(<App client={client} />);
+		fireEvent.click(screen.getByRole("button", { name: /Network/ }));
+		fireEvent.click(screen.getByRole("button", { name: /Use a sample village/ }));
+		fireEvent.click(screen.getByLabelText(/Every house is joined to one centre/));
+		fireEvent.click(screen.getByRole("button", { name: /Run$/ }));
+		fireEvent.click(screen.getByRole("button", { name: "Start the study" }));
+		fireEvent.click(await screen.findByRole("button", { name: "See the answer" }));
+
+		expect(screen.getByText("Run r7 is saved.")).toBeInTheDocument();
+		expect(client.startStudy.mock.calls[0][0].houses).toHaveLength(400);
+	});
+
+	it("says to run a study first when the Answer step is opened early", () => {
+		render(<App />);
+		fireEvent.click(screen.getByRole("button", { name: /Answer/ }));
+
+		expect(screen.getByText("Run a study first.")).toBeInTheDocument();
+	});
 });

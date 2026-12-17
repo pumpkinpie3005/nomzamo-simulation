@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { ApiClient } from "./api/ApiClient";
+import { API_URL } from "./config";
 import { problemsWith } from "./draft/checkDraft";
 import { newDraft } from "./draft/newDraft";
 import type { StudyDraft } from "./draft/types";
@@ -6,12 +8,19 @@ import { CommunityStep } from "./screens/CommunityStep";
 import { HouseholdsStep } from "./screens/HouseholdsStep";
 import { NetworkStep } from "./screens/NetworkStep";
 import { PricesStep } from "./screens/PricesStep";
+import { RunStep } from "./screens/RunStep";
 import { StepNav } from "./StepNav";
 import { STEPS, type StepId } from "./steps";
 
 // The page shell: a title, the step buttons, the current step and any problems with the draft so far.
-export function App() {
+interface AppProps {
+	client?: Pick<ApiClient, "startStudy" | "getJob">; // given by tests; the page makes its own client otherwise
+}
+
+export function App({ client }: AppProps) {
 	const [current, setCurrent] = useState<StepId>(STEPS[0].id);
+	const apiClient = useMemo(() => client ?? new ApiClient(API_URL), [client]);
+	const [finishedRunId, setFinishedRunId] = useState<string | null>(null);
 	const [draft, setDraft] = useState<StudyDraft>(newDraft);
 	const step = STEPS.find((candidate) => candidate.id === current) ?? STEPS[0];
 	const problems = problemsWith(draft);
@@ -25,6 +34,17 @@ export function App() {
 				<p>{step.hint}</p>
 				{current === "community" ? <CommunityStep draft={draft} onChange={setDraft} /> : null}
 				{current === "households" ? <HouseholdsStep draft={draft} onChange={setDraft} /> : null}
+				{current === "run" ? (
+					<RunStep
+						draft={draft}
+						client={apiClient}
+						onFinished={(runId) => {
+							setFinishedRunId(runId);
+							setCurrent("answer");
+						}}
+					/>
+				) : null}
+				{current === "answer" ? <p>{finishedRunId === null ? "Run a study first." : `Run ${finishedRunId} is saved.`}</p> : null}
 				{current === "prices" ? <PricesStep draft={draft} onChange={setDraft} /> : null}
 				{current === "network" ? <NetworkStep draft={draft} onChange={setDraft} /> : null}
 			</section>
