@@ -9,6 +9,8 @@ from backend.app.services.study_input_factory import StudyInputFactory
 from backend.app.services.study_pipeline_factory import StudyPipelineFactory
 from backend.tests.service_examples import study_request
 
+FIRST_SUNNY_HOUR = 5  # the clear-sky sun at Ermelo on 1 January rises in the fifth hour
+
 
 @pytest.fixture(scope="module")
 def workbook(tmp_path_factory):
@@ -18,7 +20,7 @@ def workbook(tmp_path_factory):
 	inputs = StudyInputFactory(PvgisCache(folder / "cache")).build(request)
 	outcome = StudyPipelineFactory().build(request.costs).run(inputs, request.layouts)
 	path = folder / "report.xlsx"
-	ExcelReportWriter().write(path, request, outcome, "9.9", "2026-12-17")
+	ExcelReportWriter().write(path, request, outcome, "9.9", "2026-12-17", inputs.time_axis)
 
 	return load_workbook(path), outcome
 
@@ -55,7 +57,7 @@ def test_village_sheet_has_one_row_per_hour_and_net_is_generation_minus_demand_i
 		titles.index(name) for name in titles if name.startswith(("Demand", "PV gen", "Net"))
 	)
 
-	assert len(rows) - 1 == 48
+	assert len(rows) - 1 == 48 - FIRST_SUNNY_HOUR
 	assert all(row[net] == pytest.approx(row[sun] - row[demand]) for row in rows[1:])
 
 
@@ -97,3 +99,13 @@ def test_no_hourly_sheets_are_written_when_no_layout_could_be_checked(tmp_path):
 	ExcelReportWriter().write(tmp_path / "x.xlsx", study_request(), NoCheck(), "1", "today")
 
 	assert load_workbook(tmp_path / "x.xlsx").sheetnames == ["Inputs", "Summary"]
+
+
+def test_the_village_sheet_starts_at_the_first_sunny_hour_and_ends_at_the_end_of_the_run(workbook):
+	book, _ = workbook
+	rows = list(book["Village hourly"].values)
+
+	assert rows[0][:2] == ("Date and hour", "Hour of day")
+	assert rows[1][0] == "2026-01-01 05:00"
+	assert rows[1][1] == FIRST_SUNNY_HOUR
+	assert rows[-1][0] == "2026-01-02 23:00"

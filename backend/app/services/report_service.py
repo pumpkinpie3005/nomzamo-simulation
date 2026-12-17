@@ -34,15 +34,21 @@ class ReportService:
 		request = StudyRequest.model_validate(
 			{**record.settings, "project": record.project, "run_name": record.name}
 		)
+		inputs = self._input_factory.build(request)
 		outcome = self._pipeline_factory.build(request.costs).run(
-			self._input_factory.build(request), request.layouts, job.cancel_token
+			inputs, request.layouts, job.cancel_token
 		)
 		job.cancel_token.raise_if_cancelled()  # a stop asked for late writes no file
 		job.say("Writing the Excel file.")
 		self._folder.mkdir(parents=True, exist_ok=True)
 		created_text = record.created_at.date().isoformat()
 		self._writer.write(
-			self.report_path(run_id), request, outcome, record.software_version, created_text
+			self.report_path(run_id),
+			request,
+			outcome,
+			record.software_version,
+			created_text,
+			inputs.time_axis,
 		)
 
 		return run_id

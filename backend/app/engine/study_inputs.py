@@ -19,6 +19,7 @@ class StudyInputs:
 		demand_source,
 		solar_source,
 		hours_per_chunk=defaults.CHUNK_HOURS,
+		time_axis=None,
 	):
 		# the sources are the interchangeable parts: synthetic or uploaded demand, calculated or PVGIS sun
 		self._settings = settings
@@ -26,7 +27,7 @@ class StudyInputs:
 		self._locations = locations
 		self._demand_source = demand_source
 		self._solar_source = solar_source
-		self._time_axis = settings.time_axis()
+		self._time_axis = time_axis or settings.time_axis()  # a given axis may start after midnight
 		self._days_per_chunk = max(1, int(hours_per_chunk) // self.HOURS_PER_DAY)
 
 		return
