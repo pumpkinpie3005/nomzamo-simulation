@@ -9,7 +9,11 @@ function readyDraft(): StudyDraft {
 }
 
 function client(job: object = { job_id: "j", status: "done", message: "", run_id: "r9", error: null }) {
-	return { startStudy: vi.fn().mockResolvedValue({ job_id: "j", status_url: "/jobs/j" }), getJob: vi.fn().mockResolvedValue(job) };
+	return {
+		startStudy: vi.fn().mockResolvedValue({ job_id: "j", status_url: "/jobs/j" }),
+		getJob: vi.fn().mockResolvedValue(job),
+		cancelJob: vi.fn().mockResolvedValue(job),
+	};
 }
 
 describe("RunStep", () => {
@@ -50,5 +54,26 @@ describe("RunStep", () => {
 
 		await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Building the village."));
 		expect(screen.getByRole("button", { name: "Start the study" })).toBeDisabled();
+	});
+
+	it("offers a Stop button only while a study runs, and sends the stop to the server", async () => {
+		const running = client({ job_id: "j", status: "running", message: "Sizing.", run_id: null, error: null });
+		render(<RunStep draft={readyDraft()} client={running} onFinished={() => {}} />);
+		expect(screen.queryByRole("button", { name: "Stop the study" })).toBeNull();
+		fireEvent.click(screen.getByRole("button", { name: "Start the study" }));
+		fireEvent.click(await screen.findByRole("button", { name: "Stop the study" }));
+
+		await waitFor(() => expect(running.cancelJob).toHaveBeenCalledWith("j"));
+		expect(screen.getByRole("status")).toHaveTextContent("Stopping the study.");
+	});
+
+	it("says nothing was saved when the study ends cancelled, and allows a new start", async () => {
+		const stopped = client({ job_id: "j", status: "cancelled", message: "", run_id: null, error: null });
+		render(<RunStep draft={readyDraft()} client={stopped} onFinished={() => {}} />);
+		fireEvent.click(screen.getByRole("button", { name: "Start the study" }));
+
+		expect(await screen.findByText("The study was stopped. Nothing was saved.")).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Start the study" })).toBeEnabled();
+		expect(screen.queryByRole("button", { name: "See the answer" })).toBeNull();
 	});
 });

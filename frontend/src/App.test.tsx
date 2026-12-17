@@ -66,6 +66,7 @@ describe("App", () => {
 		const client = {
 			startStudy: vi.fn().mockResolvedValue({ job_id: "j", status_url: "/jobs/j" }),
 			getJob: vi.fn().mockResolvedValue({ job_id: "j", status: "done", message: "", run_id: "r7", error: null }),
+			cancelJob: vi.fn(),
 		};
 		render(<App client={client} />);
 		fireEvent.click(screen.getByRole("button", { name: /Network/ }));
