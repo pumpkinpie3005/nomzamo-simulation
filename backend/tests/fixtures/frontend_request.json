@@ -9,6 +9,13 @@
 		"seed": 1,
 		"routine_diversity": 0.5,
 		"load_size_diversity": 0.5,
+		"allowed_unmet_demand_fraction": 0.05,
+		"no_house_worse_off": true,
+		"tariffs": {
+			"solar_rand_per_kilowatt_hour": 2,
+			"non_solar_rand_per_kilowatt_hour": 3,
+			"network_fee_rand_per_kilowatt_hour": 0.5
+		},
 		"cohorts": [
 			{
 				"name": "Typical house",
@@ -19,6 +26,14 @@
 				"tv_ownership_percent": 40
 			}
 		]
+	},
+	"costs": {
+		"pv_rand_per_watt": 12,
+		"pv_lifetime_years": 20,
+		"battery_rand_per_watt_hour": 4,
+		"battery_lifetime_years": 10,
+		"cable_lifetime_years": 25,
+		"discount_rate": 0.1
 	},
 	"houses": [
 		{

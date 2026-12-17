@@ -1,4 +1,4 @@
-import { toSettings } from "./toSettings";
+import { toCosts, toSettings } from "./toSettings";
 import type { StudyDraft } from "./types";
 
 // The whole request the API expects for POST /studies (StudyRequest in the backend).
@@ -7,6 +7,7 @@ export function toRequest(draft: StudyDraft, project: string, runName: string) {
 		project,
 		run_name: runName,
 		settings: toSettings(draft),
+		costs: toCosts(draft),
 		houses: draft.houses.map((house) => ({
 			label: house.label,
 			latitude: house.latitude,
