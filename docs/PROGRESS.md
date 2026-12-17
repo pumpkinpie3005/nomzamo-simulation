@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T42 are done and merged; T43 (answer page polish) is awaiting merge. The original task list is complete; later work is follow-up items listed under Open questions and in ASSUMPTIONS. Backend: 1160 tests pass. Frontend: 185 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
+- T00 to T43 are done and merged; T44 (demo guide) is awaiting merge. The original task list is complete; later work is follow-up items listed under Open questions and in ASSUMPTIONS. Backend: 1160 tests pass. Frontend: 185 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
 
 ## Done
+- T44: `docs/DEMO.md`: how to start the tool, a five-minute demo with expected answers, a prepared 400-house example with timings, what to avoid live, and a fallback plan. Two open problems found while testing are listed under Open questions.
 - T43: Answer page polish: the equipment table shows one decimal, the chart legend words are dark beside the pastel bars, and sliders use a softer pink. See I9.
 - T42: Bus voltage setting: `bus_voltage_volts` in the study request (default 12 V), passed to the pipeline factory, and a "Bus voltage" field in a new Network group on the Prices step. See D24.
 - T41: Pastel look: white page, soft blue, pink and green set from variables in `styles.css`; pastel bar colours in `defaults.ts`. See I9.
@@ -102,6 +103,8 @@ See `ASSUMPTIONS.md` for the full list with reasons.
 ## Open questions
 - T38 left out "compare two runs" and "re-run with changes"; both need a decision on how the page shows two answers side by side.
 - Format of the community's demand data, once it is collected.
+- Linked sizing and the trading simulation disagree for villages with more than one kind of household: the pooled programme lets some kinds shrink their panels (about 1 W in one test) because the pool should supply them, but the hour-by-hour run traded nothing and the check reported up to 88% unmet. The cause is not yet known (the seller guarantee, or the programme assuming free pooling). Found while preparing the demo (T44); see `docs/DEMO.md`.
+- Sizing on the average house of a kind misses the target when houses inside one kind differ a lot (for example 15% with a fridge). `SizingMode.house` exists but costs about 50 minutes for 400 houses over a year and is not on the page.
 
 ## Blocked
 - Nothing.
