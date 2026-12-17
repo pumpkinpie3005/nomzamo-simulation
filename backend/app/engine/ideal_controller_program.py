@@ -41,7 +41,9 @@ class IdealControllerProgram:
 		if max_unmet_watt_hours is not None:
 			self._cap_unmet(np.asarray(max_unmet_watt_hours, dtype=float))
 		self._model.add_objective(self._model["unmet"].sum())
-		status, _ = self._model.solve(solver_name="highs", io_api="lp", output_flag=False)
+		status, _ = self._model.solve(
+			solver_name="highs", io_api="lp", output_flag=False, progress=False
+		)
 		if status != "ok":
 			raise ValueError("The ideal controller programme could not be solved.")
 
