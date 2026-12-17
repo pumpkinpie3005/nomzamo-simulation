@@ -36,7 +36,7 @@ describe("ReportButton", () => {
 		render(<ReportButton runId="r1" client={clientWith([job("cancelled")])} />);
 		fireEvent.click(screen.getByRole("button", { name: "Make the Excel report" }));
 
-		expect(await screen.findByRole("alert")).toHaveTextContent("The report could not be made: The report was not written.");
+		expect(await screen.findByRole("alert")).toHaveTextContent("The report could not be made: The file was not written.");
 	});
 
 	it("uses a general sentence when the problem has no message", async () => {
