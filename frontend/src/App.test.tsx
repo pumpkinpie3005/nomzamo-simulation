@@ -43,4 +43,14 @@ describe("App", () => {
 		expect(screen.queryByRole("alert")).toBeNull();
 		expect(screen.getByText("Daily routine diversity")).toBeInTheDocument();
 	});
+
+	it("shows the Network step, and a sample village keeps the household count in step", () => {
+		render(<App />);
+		fireEvent.click(screen.getByRole("button", { name: /Network/ }));
+		fireEvent.click(screen.getByRole("button", { name: /Use a sample village of 400 houses/ }));
+
+		expect(screen.getByText("400 houses have a place.")).toBeInTheDocument();
+		fireEvent.click(screen.getByRole("button", { name: /Community/ }));
+		expect(screen.getByLabelText("Number of households")).toHaveValue(400);
+	});
 });
