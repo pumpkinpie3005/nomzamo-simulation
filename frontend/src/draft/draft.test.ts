@@ -1,6 +1,6 @@
 import { problemsWith } from "./checkDraft";
 import { newCohort, newDraft } from "./newDraft";
-import { toSettings } from "./toSettings";
+import { toCosts, toSettings } from "./toSettings";
 
 describe("newDraft", () => {
 	it("starts with one cohort holding the whole village and both sliders in the middle", () => {
@@ -47,5 +47,32 @@ describe("problemsWith", () => {
 
 	it("refuses part households", () => {
 		expect(problemsWith({ ...newDraft(), houseCount: 2.5 })).toContain("The village needs at least one household.");
+	});
+});
+
+describe("costs and prices in the request", () => {
+	it("sends tariffs, the target as a fraction and the discount as a fraction", () => {
+		const draft = { ...newDraft(), allowedUnmetPercent: 7, noHouseWorseOff: false };
+		draft.costs = { ...draft.costs, discountPercent: 12.5 };
+		draft.tariffs = { ...draft.tariffs, solarRandPerKilowattHour: 1.5 };
+
+		expect(toSettings(draft)).toMatchObject({
+			allowed_unmet_demand_fraction: 0.07,
+			no_house_worse_off: false,
+			tariffs: { solar_rand_per_kilowatt_hour: 1.5, non_solar_rand_per_kilowatt_hour: 3, network_fee_rand_per_kilowatt_hour: 0.5 },
+		});
+		expect(toCosts(draft)).toEqual({
+			pv_rand_per_watt: 12,
+			pv_lifetime_years: 20,
+			battery_rand_per_watt_hour: 4,
+			battery_lifetime_years: 10,
+			cable_lifetime_years: 25,
+			discount_rate: 0.125,
+		});
+	});
+
+	it("turns 5 percent into exactly 0.05", () => {
+		expect(toSettings(newDraft()).allowed_unmet_demand_fraction).toBe(0.05);
+		expect(toCosts(newDraft()).discount_rate).toBe(0.1);
 	});
 });
