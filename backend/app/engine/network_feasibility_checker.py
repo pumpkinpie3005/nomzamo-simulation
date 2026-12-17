@@ -31,6 +31,7 @@ class NetworkFeasibilityChecker:
 		if usable.any():
 			self._check_cable_current(report, result, usable)
 			self._check_voltage_band(report, result, usable)
+			self._check_cable_loss(report, result, power, usable)
 		self._check_converters(report, power[:, : self._topology.house_count])
 
 		return report
@@ -87,6 +88,27 @@ class NetworkFeasibilityChecker:
 				f"{self._limits.max_deviation_fraction * 100:g}% from the bus voltage in "
 				f"{int(over.any(axis=1).sum())} hour(s). Worst: node {worst} is "
 				f"{deviation[:, worst].max() * 100:.1f}% off.",
+			)
+
+		return
+
+	def _check_cable_loss(self, report, result, power, usable):
+		# heat in the cables wastes solar energy, so the loss is held to a share of the energy fed in
+		limit = self._limits.max_loss_fraction
+		if limit is None:
+			return
+
+		houses = power[usable, : self._topology.house_count]
+		fed_in = (
+			np.maximum(houses, 0.0).sum()
+			+ np.maximum(result.root_injection_watts()[usable], 0.0).sum()
+		)
+		lost = result.segment_losses_watts[usable].sum()
+		if fed_in > 0 and lost / fed_in > limit:
+			report.add(
+				"cable loss",
+				f"The cables lose {lost / fed_in * 100:.1f}% of the energy fed in, "
+				f"and the limit is {limit * 100:g}%. Use thicker cable or shorter runs.",
 			)
 
 		return

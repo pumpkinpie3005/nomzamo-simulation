@@ -1,5 +1,7 @@
 """Checks the feasibility checker on two-node circuits whose answers were worked out by hand."""
 
+import warnings
+
 import pytest
 
 from backend.app.engine.converter_model import ConverterModel
@@ -139,3 +141,51 @@ def test_the_cable_message_counts_hours_and_segments_separately():
 
 	assert "1 cable segment(s)" in report.messages()[0]
 	assert "in 2 hour(s)" in report.messages()[0]
+
+
+def test_a_load_that_loses_too_much_in_the_cables_is_flagged_when_a_loss_limit_is_set():
+	# 10 W on the 100 m cable of 1.376 ohms settles at 10.716 V: 0.933 A, so 1.376 x 0.933^2 = 1.198 W is lost
+	# and the root feeds in 11.198 W, a loss of 10.7%; with a 20% limit that passes and with 5% it does not
+	network = network_with_lengths([-1, 0], [100.0])
+	converters = ConverterModel(1.0, 0.0, 500.0)
+	wide = ElectricalLimits(0.5, 50.0, max_loss_fraction=0.2)
+	tight = ElectricalLimits(0.5, 50.0, max_loss_fraction=0.05)
+
+	assert (
+		NetworkFeasibilityChecker(network, BUS, converters, wide)
+		.check([[0.0, -10.0]])
+		.is_feasible()
+	)
+	report = NetworkFeasibilityChecker(network, BUS, converters, tight).check([[0.0, -10.0]])
+	assert report.broken_rules() == ["cable loss"]
+	assert "10.7%" in report.messages()[0]
+
+
+def test_the_loss_is_not_limited_unless_a_limit_is_given():
+	network = network_with_lengths([-1, 0], [100.0])
+	limits = ElectricalLimits(0.5, 50.0)
+
+	assert limits.max_loss_fraction is None
+	assert (
+		NetworkFeasibilityChecker(network, BUS, ConverterModel(1.0, 0.0, 500.0), limits)
+		.check([[0.0, -10.0]])
+		.is_feasible()
+	)
+
+
+def test_a_loss_limit_outside_zero_to_one_is_refused():
+	with pytest.raises(ValueError, match="cable loss"):
+		ElectricalLimits(0.05, 50.0, max_loss_fraction=0.0)
+
+
+def test_an_idle_network_has_nothing_to_lose_and_raises_no_warning():
+	# nothing is fed in, so there is no share to work out
+	network = network_with_lengths([-1, 0], [100.0])
+	limits = ElectricalLimits(0.05, 50.0, max_loss_fraction=0.05)
+	checker = NetworkFeasibilityChecker(network, BUS, ConverterModel(1.0, 0.0, 500.0), limits)
+
+	with warnings.catch_warnings():
+		warnings.simplefilter("error")
+		report = checker.check([[0.0, 0.0]])
+
+	assert report.is_feasible()
