@@ -312,6 +312,13 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Limits:** It ignores where each cohort lives. The typical trade size is an assumption, and the loss is first order. The root-cable room is generous for local trades that never reach the root. It counts equipment only, so a saving here is the most the cables may cost, not a final answer. The full hour-by-hour study (T20) still checks any chosen design.
 - **Affects:** E2, T26 (layout comparison).
 
+### D14. The cable is the cheapest single cable that passes every check (T25)
+- **Rule:** Given a layout and the hours that matter (for example the worst sunny hour and the worst evening hour), the selector lays one cable type everywhere and runs the full feasibility check (D9) on it. It tries the catalogue from the cheapest price per metre upwards and stops at the first cable that passes. The checks are the safe current of every cable, the voltage band, the converter rating, the extra-low-voltage ceiling and a new limit on cable loss: the loss may not exceed a share of the energy fed into the network (10% is a placeholder, `MAX_LOSS_FRACTION`). If nothing passes, the answer says so and gives the reasons the cheapest cable failed.
+- **Why:** Cost of one cable is length times price, so the cheapest-first order is exact for one cable everywhere. It also tells the engineer why a cheaper cable lost.
+- **Limits:** One cable everywhere, not a thick trunk with thin branches (a later improvement could size each segment). Only the hours given are tested, so the choice is only as good as those hours. The loss limit is a limit, not a price: the value of the lost energy is not traded off against cable cost. The bus voltage is fixed per run; compare voltages by running the selector once per voltage. Prices are placeholders.
+- **How to change it:** The catalogue, the loss limit, the voltage band and the bus voltage are all settings.
+- **Affects:** T26 (layouts are ranked by annualised cost including the chosen cable).
+
 ## E. Optimiser and results
 
 ### E1. Objective is total annualised cost in rand
