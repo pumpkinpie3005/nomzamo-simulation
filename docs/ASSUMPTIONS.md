@@ -298,6 +298,13 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **How it is measured:** Two separate checks, with no rand price on unserved energy. (1) Money: what a house pays for bought energy and fees, minus what it earns (its net bill). A house standing alone pays nothing, so a net bill above zero is flagged only if the house's service has not improved, that is, its unmet demand is not lower than its standalone twin's (you decided this on 17 December). (2) Service: unmet demand compared with the standalone twin; any increase is flagged. A house is no worse off only if neither check flags it. A single rand-based number can be added later if a defensible price for unserved energy is agreed.
 - **How to change it:** A setting. The result always shows its cost.
 
+### D12. The ideal controller benchmark
+- **Rule:** For a small cluster (at most 50 houses, a placeholder), a linear programme with perfect foresight of sun and demand works out the least unmet demand the cluster could reach. Houses share freely through the network, with every transfer passing through two converters (efficiency squared, from the mean converter efficiency), within each converter's rating. The batteries follow the same rules as the simulator. By default no house may end with more unmet demand than it would have alone. The gap compares standalone, our selling rules and this ideal: the share of the ideal saving that the rules achieve.
+- **Why:** You asked how far simple rules are from the best possible. It also shows what a protective rule costs.
+- **First measurement (two-house test village):** selling everything reaches about 97% of the ideal saving, selling only spare sun about 61%, and the seller guarantee about 55%. The guarantee costs saving because a seller tops up its own battery before it sells.
+- **Limits:** The ideal ignores cable limits, voltage drop and cable loss, wallets, tariffs and the one-hour decision limit, so it is an upper bound, not a layout result. It is only for small clusters. A real controller cannot see the future.
+- **Affects:** Nothing in the study itself. It is a yardstick to judge the selling rules.
+
 ## E. Optimiser and results
 
 ### E1. Objective is total annualised cost in rand
