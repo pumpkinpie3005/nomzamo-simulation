@@ -1,12 +1,10 @@
-"""Turns one hour of traded energy into money (assumption D4)."""
-
-import numpy as np
+"""Turns one hour of traded energy into money (assumption D4a)."""
 
 from backend.app.engine.hour_settlement import HourSettlement
 
 
 class SettlementCalculator:
-	"""Sellers earn for energy sent, buyers pay for energy delivered, and a fee is added."""
+	"""Sellers earn for energy sent. Buyers pay for the energy sent on their behalf, cable loss included, plus a fee."""
 
 	def __init__(self, tariffs):
 		# prices come from the settings in R per Wh, so nothing is fixed here
@@ -16,35 +14,17 @@ class SettlementCalculator:
 
 		return
 
-	def settle(self, sent_solar_watt_hours, sent_storage_watt_hours, received_watt_hours):
-		# one hour; every argument is one number per house, measured at the house terminals
-		solar = np.asarray(sent_solar_watt_hours, dtype=float)
-		storage = np.asarray(sent_storage_watt_hours, dtype=float)
-		received = np.asarray(received_watt_hours, dtype=float)
-		self._check(solar, storage, received)
-		credits = solar * self._solar_price + storage * self._non_solar_price
-		pool_price = self._pool_price(credits.sum(), (solar + storage).sum())
-		fee = received * self._fee_price
+	def settle(self, trade):
+		# one hour; the trade is a LocalTradeResult, so every amount is one number per house
+		credits = self._rand_for(trade.solar.sent_watt_hours, trade.storage.sent_watt_hours)
+		charged = self._rand_for(
+			trade.solar.sent_for_buyers_watt_hours, trade.storage.sent_for_buyers_watt_hours
+		)
+		fee = trade.received_watt_hours * self._fee_price
 
-		return HourSettlement(credits, received * pool_price + fee, fee)
+		return HourSettlement(credits, charged + fee, fee)
 
-	@staticmethod
-	def _pool_price(total_credit_rand, total_sent_watt_hours):
-		# buyers are not matched to one seller, so they pay the average price of everything sent
-		if total_sent_watt_hours <= 0:
-			return 0.0
+	def _rand_for(self, solar_watt_hours, storage_watt_hours):
+		# solar energy at the solar price, battery energy at the non-solar price
 
-		return total_credit_rand / total_sent_watt_hours
-
-	@staticmethod
-	def _check(solar, storage, received):
-		# the same number of houses everywhere, and no negative energy
-		if not solar.shape == storage.shape == received.shape or solar.ndim != 1:
-			raise ValueError(
-				"Give one value per house for solar sent, storage sent and energy received."
-			)
-
-		if np.any(solar < 0) or np.any(storage < 0) or np.any(received < 0):
-			raise ValueError("Energy sent or received cannot be negative.")
-
-		return
+		return solar_watt_hours * self._solar_price + storage_watt_hours * self._non_solar_price

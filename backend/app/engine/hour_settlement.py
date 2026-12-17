@@ -22,7 +22,7 @@ class HourSettlement:
 
 	@property
 	def buyer_debits_rand(self):
-		# what each house pays for the energy it received, fee included
+		# what each house pays for the energy sent on its behalf, fee included
 
 		return self._buyer_debits.copy()
 
@@ -33,8 +33,7 @@ class HourSettlement:
 		return self._fee.copy()
 
 	def network_balance_rand(self):
-		# buyers pay for what arrives and sellers earn for what left, so the network keeps the fee and
-		# pays for the energy lost on the way; a negative balance means the fee does not cover the losses
+		# buyers pay for everything the sellers sent, loss included, so the network keeps exactly the fee
 
 		return float(self._buyer_debits.sum() - self._seller_credits.sum())
 
