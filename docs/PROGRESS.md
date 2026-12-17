@@ -4,6 +4,7 @@
 - T00 to T20 are done. Next task: T21 (controller benchmark). 789 tests pass, ruff is clean.
 
 ## Done
+- T23b (your idea): `SizingMode` (cohort or house), `VillageSizer`, `VillageSizing`, `SizingVerifier` and `SizingCheck`. Per-house sizing lets heavy users get what they need; the verifier reports how many houses meet the target. Cohort sizing uses the cohort's average demand and sun. Timing: about 0.3 s per house for six weeks, 7.6 s for a year.
 - T23: `CostAssumptions` (equipment costs spread over lifetimes), `SizingModel` (linopy and HiGHS), `SizingResult`, `CohortSizingOptimiser`. Hand cases: one hour with full service needs a 10 W panel and no battery; 5% unmet allowed gives 9.5 W; sun by day and a 10 Wh night load gives 11.08 W of panel and a 21.05 Wh battery at 95% efficiency. Sizes found are simulated hour by hour and meet the target. Cost defaults are placeholders: R12/W panel (20 years), R4/Wh battery (10 years), 10% discount rate.
 - T22: `HourChunker` and `CommunityStudy.run_in_chunks` (batteries, twins and wallets carry on between chunks; a chunked run gives exactly the same answer as one run). `backend/benchmarks/` holds `SyntheticVillage` and `run_benchmarks` (`uv run python -m backend.benchmarks.run_benchmarks`, one process per size so memory is honest). Timings for a whole year (8,760 hours) with trading, the seller guarantee, 20/100/200 W panels, 100 Wh batteries, a binary tree of 5 to 20 m cables, made-up demand, on a 2-core cloud machine:
 

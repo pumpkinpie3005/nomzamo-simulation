@@ -46,6 +46,7 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | ID | Task | Done when |
 |---|---|---|
 | T23 | `CohortSizingOptimiser` (linopy and HiGHS), `CostAssumptions` | Meets service target at lowest cost on test cases |
+| T23b | `VillageSizer` (cohort or house sizing), `SizingVerifier` | Per-house sizing meets the target for a heavy user; cohort sizing may not |
 | T24 | `CommunitySizingOptimiser` (cohort-level network LP), if you approve | Checked against full simulation |
 | T25 | `CableSizeSelector` | Cheapest cable inside limits |
 | T26 | `LayoutComparer` and `CostAssumptions` | Layouts ranked by annualised cost |
