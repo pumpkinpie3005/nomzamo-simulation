@@ -23,6 +23,10 @@ export class ApiClient {
 		return this.send<JobView>("GET", `/jobs/${encodeURIComponent(jobId)}`);
 	}
 
+	cancelJob(jobId: string): Promise<JobView> {
+		return this.send<JobView>("POST", `/jobs/${encodeURIComponent(jobId)}/cancel`);
+	}
+
 	listRuns(project: string): Promise<RunListing[]> {
 		return this.send<RunListing[]>("GET", `/projects/${encodeURIComponent(project)}/runs`);
 	}

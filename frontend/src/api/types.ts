@@ -1,5 +1,5 @@
 // The shapes the API sends back. They mirror backend/app/api and are plain data.
-export type JobStatus = "queued" | "running" | "done" | "failed";
+export type JobStatus = "queued" | "running" | "done" | "failed" | "cancelled";
 
 export interface JobView {
 	job_id: string;
