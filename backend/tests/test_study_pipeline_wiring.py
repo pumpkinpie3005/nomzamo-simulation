@@ -25,7 +25,7 @@ def test_the_answer_can_be_saved_and_read_back_from_the_run_history(tmp_path):
 class RecordingCheck:
 	"""Stands in for the hour-by-hour check and remembers the network it was given."""
 
-	def run(self, inputs, profiles, layout_cost, topology, recorded):
+	def run(self, inputs, profiles, layout_cost, topology, recorded, token):
 		self.topology = topology
 		self.layout_cost = layout_cost
 

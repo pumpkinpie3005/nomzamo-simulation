@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from backend.app.engine.cancel_token import NEVER_CANCELLED
 from backend.app.engine.layout_cost import LayoutCost
 from backend.app.engine.layout_ranking import LayoutRanking
 
@@ -27,11 +28,13 @@ class LayoutComparer:
 		house_counts,
 		house_power_watts,
 		allowed_unmet,
+		token=NEVER_CANCELLED,
 	):
 		# layouts is a dictionary of name to topology; house power is (hours, houses) for the cable checks
 		costs = []
 		standalone = 0.0
 		for name, topology in layouts.items():
+			token.raise_if_cancelled()  # each layout needs solver runs, so this is the natural place to stop
 			cost, standalone = self._evaluate(
 				name,
 				topology,

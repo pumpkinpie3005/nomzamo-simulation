@@ -39,7 +39,7 @@ class SizedLayout:
 		)
 
 
-def check(panels, batteries=(0.0, 0.0), protect_sellers=True):
+def check(panels, batteries=(0.0, 0.0), protect_sellers=True, **extra):
 	study = inputs(
 		day_count=2,
 		shares=(50.0, 50.0),
@@ -50,7 +50,7 @@ def check(panels, batteries=(0.0, 0.0), protect_sellers=True):
 	profiles = study.cohort_profiles()
 	topology = network_with_lengths([2, 2, -1], [20.0, 20.0], 2)
 	checker = SizedStudyCheck(ConverterModel(0.9, 0.0, 500.0), 12.0, 0.5)
-	result = checker.run(study, profiles, SizedLayout(panels, batteries), topology)
+	result = checker.run(study, profiles, SizedLayout(panels, batteries), topology, **extra)
 
 	return study, result
 

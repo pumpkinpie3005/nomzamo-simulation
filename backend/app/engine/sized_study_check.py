@@ -3,6 +3,7 @@
 import numpy as np
 
 from backend.app import defaults
+from backend.app.engine.cancel_token import NEVER_CANCELLED
 from backend.app.engine.community_study import CommunityStudy
 from backend.app.engine.local_first_trade_matcher import LocalFirstTradeMatcher
 from backend.app.engine.seller_guarantee_policy import SellerGuaranteePolicy
@@ -27,7 +28,15 @@ class SizedStudyCheck:
 
 		return
 
-	def run(self, inputs, profiles, layout_cost, topology, recorded_house_indices=None):
+	def run(
+		self,
+		inputs,
+		profiles,
+		layout_cost,
+		topology,
+		recorded_house_indices=None,
+		token=NEVER_CANCELLED,
+	):
 		# the topology must already carry the chosen cable; layout_cost holds the sizes for each cohort
 		settings = inputs.settings
 		sizing = layout_cost.sizing
@@ -48,7 +57,7 @@ class SizedStudyCheck:
 		)
 		wallets = np.full(sized.count, defaults.WALLET_STARTING_BALANCE_RAND)
 		result = study.run_in_chunks(
-			inputs.chunks(), inputs.time_axis.hour_count, wallets, recorded_house_indices
+			inputs.chunks(), inputs.time_axis.hour_count, wallets, recorded_house_indices, token
 		)
 
 		return SizedCheckResult(result, sized, settings.allowed_unmet_demand_fraction)
