@@ -5,6 +5,7 @@ import pytest
 
 from backend.app.engine.community_study import CommunityStudy
 from backend.app.engine.harm_checker import HarmChecker
+from backend.app.engine.hour_chunker import HourChunker
 from backend.app.engine.hourly_dispatch_engine import HourlyDispatchEngine
 from backend.app.engine.pv_fleet import PvFleet
 from backend.app.engine.seller_guarantee_policy import SellerGuaranteePolicy
@@ -144,3 +145,19 @@ def test_a_checker_with_wide_tolerances_can_be_given_to_the_report():
 	relaxed = HarmChecker(money_tolerance_rand=100.0, service_tolerance_watt_hours=1e6)
 
 	assert result.harm_report(relaxed).no_house_worse_off()
+
+
+def test_a_run_in_chunks_gives_exactly_the_same_answer_as_one_run():
+	whole = study().run(DEMAND, SUN, WALLETS)
+	pieces = study().run_in_chunks(HourChunker(3).split(DEMAND, SUN), 4, WALLETS)
+
+	assert pieces.unmet_watt_hours.tolist() == whole.unmet_watt_hours.tolist()
+	assert pieces.totals.net_bill_rand.tolist() == whole.totals.net_bill_rand.tolist()
+	assert pieces.wallets.balances_rand.tolist() == whole.wallets.balances_rand.tolist()
+	hourly = "state_of_charge_fraction"
+	assert pieces.dispatch.hourly(hourly).tolist() == whole.dispatch.hourly(hourly).tolist()
+
+
+def test_chunks_that_do_not_add_up_to_the_expected_hours_are_refused():
+	with pytest.raises(ValueError, match="expected"):
+		study().run_in_chunks(HourChunker(2).split(DEMAND, SUN), 5, WALLETS)
