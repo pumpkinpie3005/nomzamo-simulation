@@ -19,4 +19,28 @@ describe("App", () => {
 		expect(screen.getByText("Check the costs and tariffs.")).toBeInTheDocument();
 		expect(screen.getByRole("button", { name: /Community/ })).not.toHaveAttribute("aria-current");
 	});
+
+	it("shows the Community fields and keeps what was typed when moving between steps", () => {
+		render(<App />);
+		fireEvent.change(screen.getByLabelText("Number of households"), { target: { value: "123" } });
+		fireEvent.click(screen.getByRole("button", { name: /Households/ }));
+		fireEvent.click(screen.getByRole("button", { name: /Community/ }));
+
+		expect(screen.getByLabelText("Number of households")).toHaveValue(123);
+	});
+
+	it("lists a problem in plain words as soon as the draft has one", () => {
+		render(<App />);
+		fireEvent.change(screen.getByLabelText("Community name"), { target: { value: "" } });
+
+		expect(screen.getByRole("alert")).toHaveTextContent("Give the community a name.");
+	});
+
+	it("shows no problem list for a good draft and shows the Households step", () => {
+		render(<App />);
+		fireEvent.click(screen.getByRole("button", { name: /Households/ }));
+
+		expect(screen.queryByRole("alert")).toBeNull();
+		expect(screen.getByText("Daily routine diversity")).toBeInTheDocument();
+	});
 });
