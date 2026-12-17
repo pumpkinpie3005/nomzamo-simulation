@@ -34,6 +34,7 @@ NETWORK_FEE_RAND_PER_KILOWATT_HOUR = 0.5  # PLACEHOLDER: fee on delivered energy
 # --- study settings ---
 DEFAULT_SIMULATION_DAYS = 365  # CONVENTION: one full year
 DEFAULT_RANDOM_SEED = 1  # CONVENTION: fixed so a run repeats exactly unless the seed is changed
+SOFTWARE_VERSION = "0.1.0"  # CONVENTION: saved with each run; matches pyproject.toml
 DEFAULT_ROUTINE_DIVERSITY = 0.5  # PLACEHOLDER: 0 = identical routines, 1 = very different (slider)
 DEFAULT_LOAD_SIZE_DIVERSITY = 0.5  # PLACEHOLDER: 0 = identical loads, 1 = very different (slider)
 COHORT_SHARE_TOLERANCE_PERCENT = 0.01  # CONVENTION: rounding allowed when shares must add up to 100
