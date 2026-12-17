@@ -22,3 +22,11 @@ def test_the_environment_variable_sets_the_history_file_when_no_path_is_given(
 	create_default_app()
 
 	assert path.is_file()
+
+
+def test_the_real_server_has_the_report_routes(tmp_path):
+	client = TestClient(create_default_app(tmp_path / "history.db"))
+
+	assert client.post("/runs/nope/report").json() == {
+		"detail": "There is no saved run with the id nope."
+	}
