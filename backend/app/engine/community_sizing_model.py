@@ -67,6 +67,8 @@ class CommunitySizingModel:
 		# returns panel watts and battery watt-hours for one house of each cohort
 		self._add_variables()
 		self._add_battery_rules()
+		self._add_balance_and_pool()
+		self._add_targets(allowed_unmet_fraction)
 		m = self._model
 		counts = xr.DataArray(self._counts, coords={"cohort": self._coords["cohort"]})
 		m.add_objective(
@@ -120,5 +122,34 @@ class CommunitySizingModel:
 			)
 			m.add_constraints(step == 0, name="battery")
 		m.add_constraints(m["stored"].isel(hour=-1) >= start * size, name="no_free_energy")
+
+		return
+
+	def _add_balance_and_pool(self):
+		# each house balances its energy, and in every hour the village receives at most what it sends less the loss
+		m = self._model
+		sun = xr.DataArray(self._sun, coords=self._coords)
+		demand = xr.DataArray(self._demand, coords=self._coords)
+		counts = xr.DataArray(self._counts, coords={"cohort": self._coords["cohort"]})
+		supply = sun * m["panel_watts"] + m["discharge"] + m["received"]
+		use = (demand - m["unmet"]) + m["charge"] + m["curtail"] + m["sent"]
+		m.add_constraints(supply == use, name="balance")
+		total_sent = (counts * m["sent"]).sum("cohort")
+		total_received = (counts * m["received"]).sum("cohort")
+		m.add_constraints(total_received <= self._network.efficiency * total_sent, name="pool")
+		m.add_constraints(
+			total_sent <= self._network.transfer_limit_watt_hours, name="transfer_limit"
+		)
+
+		return
+
+	def _add_targets(self, allowed_unmet_fraction):
+		# every cohort, not just the village, must keep its unmet demand inside the target
+		m = self._model
+		allowed = xr.DataArray(
+			allowed_unmet_fraction * self._demand.sum(axis=0),
+			coords={"cohort": self._coords["cohort"]},
+		)
+		m.add_constraints(m["unmet"].sum("hour") <= allowed, name="target")
 
 		return
