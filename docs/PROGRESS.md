@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T30 are done; T30 is merged; T31 (Community and Households steps) is awaiting merge. Next: T32. Backend: 1072 tests pass. Frontend: 31 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
+- T00 to T31 are done; T30 is merged; T31 (Community and Households steps) is awaiting merge. Next: T32. Backend: 1072 tests pass. Frontend: 31 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
 
 ## Done
+- T32: Network step: house list upload or paste, sample village grid, layout picker (star, chain, ring, tree, cluster), cable-by-cable drawn layouts, Leaflet map on OpenStreetMap, checks before a run, the study request builder, and a contract file shared by the page and backend tests. See I3. The map has not yet been looked at in a real browser.
 - T31: Community step; Households step with cohort percentage sliders that rebalance to exactly 100, add and remove kinds, per-kind panel, battery, fridge and TV; the two diversity sliders; the draft (`newDraft`, `toSettings`, `problemsWith`) and the shell showing plain-sentence problems. See I2.
 - T30: `frontend/` with React, TypeScript, Vite, Vitest and ESLint; `ApiClient` (the only code that calls the API) with `ApiError`; the wizard shell (`StepNav`, six steps). See I1.
 - T29: `DispatchResult.village_hourly` (every house added up), `HourlyTable` (kWh columns with net), `FlatRows` and `ReportSheets` (Inputs and Summary rows, no house places), `ExcelReportWriter` (write-only workbook, bold Arial headers, frozen header row), `ReportService` (repeats a saved run) and the report routes. Net equals generation minus demand in every row, and the village sheet equals the sum of the house sheets (tests). See D20.

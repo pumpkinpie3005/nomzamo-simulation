@@ -461,3 +461,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Not built yet:** When community demand is uploaded it replaces the sliders (B2); the page will show the sliders as unused then. The upload step comes with the network and data tasks.
 - **Starting numbers:** Names, panel size, battery size, fridge and TV shares are placeholders in `frontend/src/defaults.ts`.
 - **Affects:** B2, B9, B10, T32 onwards.
+
+### I3. House places and layouts on the Network step (T32)
+- **Rule:** House places come from an uploaded or pasted list (a header row with label, latitude, longitude and, if known, cohort; commas, tabs or semicolons) or from a sample village on a square grid (30 m apart, near Ermelo) so the tool can be tried without real data. Reading a list changes the household count to match. A list with any problem is refused as a whole, with a sentence per problem that counts rows as a person does (the header is row 1).
+- **Layouts:** Tick star, chain, ring, tree or cluster to compare them; each is built on the server from the house places. You can also draw your own layout by joining pairs of houses; cables between the same two houses, a house to itself, or houses that do not exist are refused. The engine only evaluates the layouts you give it (D2).
+- **Before a run:** The page lists what is missing in plain sentences: no places, a different number of places and households, a house whose kind is not one of the kinds of household, no layout, a cluster layout when not every house has a kind, a drawn layout with no cables, or two layouts with the same name.
+- **Map:** OpenStreetMap tiles, a dot per house and a line per cable of a drawn layout. Star, chain, ring, tree and cluster layouts are not drawn on the map, because they are built on the server and the page does not repeat that work. The first real look at the map in a browser still has to be done by a person.
+- **Privacy:** House places stay in the browser until a study is started. They are not saved in the run history (only the settings and the summary are) and the Excel Inputs sheet leaves them out (D20, POPIA).
+- **Contract:** `backend/tests/fixtures/frontend_request.json` is the request the page builds for a small village. The page test checks the page builds exactly this, and a backend test checks the API accepts it, so the two cannot drift apart unnoticed.
+- **Affects:** B (house places), D2, T34 (the Run step shows the checks).
