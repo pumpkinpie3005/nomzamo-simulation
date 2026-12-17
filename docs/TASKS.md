@@ -50,7 +50,7 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T24 | `PooledNetworkEstimator`, `CommunitySizingOptimiser` (cohort-level pooled LP) | Hand cases; no-trade limit equals standalone; saving never negative |
 | T25 | `CableSizeSelector` | Cheapest cable inside limits; stops at first pass; loss limit pushes to thicker cable |
 | T26 | `LayoutComparer`, `LayoutCost`, `LayoutRanking`, cable lifetime in `CostAssumptions` | Layouts ranked by annualised cost; linking pays only when the best layout beats standalone |
-| T27 | Database and `ResultRepository` (SQLite, swappable): save, load, list, delete runs per project | Save, list and load round trip; deleting one run leaves others |
+| T27 | Database and `ResultRepository` (SQLite, swappable): save, load, list, delete runs per project | Save, list and load round trip; deleting one run leaves others; projects stay apart; history survives reopening the file |
 | T28 | FastAPI routes and background jobs | API tests pass; engine has no web imports |
 | T29 | `ExcelReportWriter` with Inputs sheet; hourly sheets with demand, generation, stored energy and net (excess or deficit) per sampled house and for the whole village (F1) | Workbook reproduces a run; net equals generation minus demand in every row |
 

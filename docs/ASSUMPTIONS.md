@@ -377,6 +377,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Affects:** Storage and the Past runs page.
 - **How to change it:** Retention and the sample size are settings. A run can be deleted by hand.
 
+### G3. What a saved run holds, and how it is stored (T27)
+- **Rule:** A saved run is a project name, a run name, the date (UTC), the software version, the settings and the summary. Settings and summary are stored as JSON text, so they hold only plain numbers, text, lists and dictionaries (no NaN, no numpy numbers); anything else is refused with a message instead of being stored broken. The repository gives each run a random id and its date, so two runs never share an id. Runs are listed per project, newest first. A run can be renamed or deleted on its own, and neither touches any other run. Asking for an id that does not exist is an error, not an empty answer.
+- **Why:** JSON text means the table does not change when settings are added. Generating the id and date in one place keeps them trustworthy.
+- **Limits:** One project name is just text until the projects task (T36). The list returns whole records, which is fine while summaries stay small (hourly detail lives in the Excel file, F1). There is no search, paging or retention limit yet.
+- **Affects:** G1, G2, the API (T28) and the Past runs page (T38).
+
 ### G2. History needs storage that survives restarts
 - **Rule:** History is only as durable as the database behind it. On Render's free tier the disk is wiped on restart or redeploy, so history would be lost there.
 - **Why:** This is a limit of free hosting, not of the design. The repository class is swappable, so a persistent database can be chosen without changing the engine.
