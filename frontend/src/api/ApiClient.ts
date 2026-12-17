@@ -51,6 +51,15 @@ export class ApiClient {
 		return this.send<JobStarted>("POST", `/runs/${encodeURIComponent(runId)}/report`);
 	}
 
+	startHouseFiles(runId: string): Promise<JobStarted> {
+		return this.send<JobStarted>("POST", `/runs/${encodeURIComponent(runId)}/houses`);
+	}
+
+	houseFilesUrl(runId: string): string {
+		// a plain link, because the browser downloads the zip itself
+		return `${this.baseUrl}/runs/${encodeURIComponent(runId)}/houses.zip`;
+	}
+
 	reportUrl(runId: string): string {
 		// a plain link, because the browser downloads the file itself
 		return `${this.baseUrl}/runs/${encodeURIComponent(runId)}/report.xlsx`;

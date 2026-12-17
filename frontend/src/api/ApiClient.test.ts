@@ -39,6 +39,13 @@ describe("ApiClient", () => {
 		await expect(client.getRun("q")).rejects.toBeInstanceOf(ApiError);
 	});
 
+	it("starts the zip of every house with a POST to the run", async () => {
+		const fetcher = fakeFetch(202, { job_id: "j3", status_url: "/jobs/j3" });
+		await new ApiClient("http://x", fetcher).startHouseFiles("r 1");
+
+		expect(fetcher).toHaveBeenCalledWith("http://x/runs/r%201/houses", { method: "POST", headers: undefined, body: undefined });
+	});
+
 	it("keeps a list of reasons as text and falls back when the body is not JSON", async () => {
 		const reasons = new ApiClient("http://x", fakeFetch(422, { detail: [{ msg: "bad" }] }));
 		const broken = new ApiClient("http://x", vi.fn(async () => new Response("oops", { status: 500 })));
@@ -56,6 +63,7 @@ describe("ApiClient", () => {
 
 		expect(calls[0][0]).toBe("http://x/runs/a%20b");
 		expect(client.reportUrl("r/1")).toBe("http://x/runs/r%2F1/report.xlsx");
+		expect(client.houseFilesUrl("r/1")).toBe("http://x/runs/r%2F1/houses.zip");
 	});
 
 	it("renames with a JSON body and lists runs of a project", async () => {
