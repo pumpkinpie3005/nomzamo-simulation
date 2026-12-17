@@ -1,5 +1,5 @@
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from "recharts";
-import { BAR_COLOURS, CHART_HEIGHT_PIXELS, CHART_WIDTH_PIXELS } from "../defaults";
+import { BAR_COLOURS, CHART_HEIGHT_PIXELS, CHART_WIDTH_PIXELS, LEGEND_TEXT_COLOUR } from "../defaults";
 
 interface Props {
 	title: string;
@@ -18,7 +18,7 @@ export function BarsChart({ title, rows, labelKey, valueKeys }: Props) {
 				<XAxis dataKey={labelKey} />
 				<YAxis />
 				<Tooltip />
-				{valueKeys.length > 1 ? <Legend /> : null}
+				{valueKeys.length > 1 ? <Legend formatter={(name) => <span style={{ color: LEGEND_TEXT_COLOUR }}>{name}</span>} /> : null}
 				{valueKeys.map(({ key, name }, position) => (
 					<Bar key={key} dataKey={key} name={name} fill={BAR_COLOURS[position % BAR_COLOURS.length]} />
 				))}

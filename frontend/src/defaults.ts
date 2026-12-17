@@ -42,4 +42,5 @@ export const FRACTION_DECIMALS = 1_000_000; // CONVENTION: fractions are rounded
 export const DISPLAY_DECIMALS = 1; // CONVENTION: numbers on the Answer page show one decimal place
 export const CHART_WIDTH_PIXELS = 520; // PLACEHOLDER: width of each chart on the Answer page
 export const CHART_HEIGHT_PIXELS = 260; // PLACEHOLDER: height of each chart on the Answer page
+export const LEGEND_TEXT_COLOUR = "#243241"; // PLACEHOLDER: dark text so the legend reads on white beside pastel bars
 export const BAR_COLOURS = ["#8fc4ee", "#f1a3c0"]; // PLACEHOLDER: pastel blue and pink bar series
