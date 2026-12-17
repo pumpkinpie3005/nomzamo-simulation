@@ -5,6 +5,7 @@ import type { StudyDraft } from "./draft/types";
 import { CommunityStep } from "./screens/CommunityStep";
 import { HouseholdsStep } from "./screens/HouseholdsStep";
 import { NetworkStep } from "./screens/NetworkStep";
+import { PricesStep } from "./screens/PricesStep";
 import { StepNav } from "./StepNav";
 import { STEPS, type StepId } from "./steps";
 
@@ -24,6 +25,7 @@ export function App() {
 				<p>{step.hint}</p>
 				{current === "community" ? <CommunityStep draft={draft} onChange={setDraft} /> : null}
 				{current === "households" ? <HouseholdsStep draft={draft} onChange={setDraft} /> : null}
+				{current === "prices" ? <PricesStep draft={draft} onChange={setDraft} /> : null}
 				{current === "network" ? <NetworkStep draft={draft} onChange={setDraft} /> : null}
 			</section>
 			{problems.length > 0 ? (

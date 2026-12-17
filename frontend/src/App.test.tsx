@@ -53,4 +53,12 @@ describe("App", () => {
 		fireEvent.click(screen.getByRole("button", { name: /Community/ }));
 		expect(screen.getByLabelText("Number of households")).toHaveValue(400);
 	});
+
+	it("shows the Prices step and lists a bad price as a problem", () => {
+		render(<App />);
+		fireEvent.click(screen.getByRole("button", { name: /Prices/ }));
+		fireEvent.change(screen.getByLabelText("Price of solar energy"), { target: { value: "-2" } });
+
+		expect(screen.getByRole("alert")).toHaveTextContent("The price of solar energy cannot be below 0.");
+	});
 });
