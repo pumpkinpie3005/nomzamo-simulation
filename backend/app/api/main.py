@@ -6,7 +6,13 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from backend.app import defaults
-from backend.app.api import health_routes, report_routes, run_routes, study_routes
+from backend.app.api import (
+	health_routes,
+	house_csv_routes,
+	report_routes,
+	run_routes,
+	study_routes,
+)
 from backend.app.db.run_not_found_error import RunNotFoundError
 from backend.app.services.job_not_found_error import JobNotFoundError
 
@@ -25,7 +31,12 @@ def _invalid(request: Request, problem):
 
 
 def create_app(
-	repository, runner, service, allowed_origins=defaults.ALLOWED_ORIGINS, report_service=None
+	repository,
+	runner,
+	service,
+	allowed_origins=defaults.ALLOWED_ORIGINS,
+	report_service=None,
+	house_csv_service=None,
 ):
 	# everything the routes need is given here, so tests can use a temporary history and a fake service
 	app = FastAPI(title="Nomzamo microgrid simulator", version=defaults.SOFTWARE_VERSION)
@@ -43,5 +54,7 @@ def create_app(
 	app.include_router(run_routes.build_router(repository))
 	if report_service is not None:
 		app.include_router(report_routes.build_router(runner, report_service))
+	if house_csv_service is not None:
+		app.include_router(house_csv_routes.build_router(runner, house_csv_service))
 
 	return app
