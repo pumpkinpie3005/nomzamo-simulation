@@ -181,6 +181,7 @@ TRADE_CAPACITY_MARGIN = 0.02  # PLACEHOLDER: share of each cable's limit kept fr
 # fmt: on
 
 # --- wallets ---
+WALLET_ROUNDS = 5  # CONVENTION: times a request is shrunk to fit a wallet
 WALLET_STARTING_BALANCE_RAND = 50.0  # PLACEHOLDER: prepaid credit each house starts with
 
 # --- service target ---
