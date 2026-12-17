@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { BAR_COLOURS } from "../defaults";
+import { BAR_COLOURS, LEGEND_TEXT_COLOUR } from "../defaults";
 import { BarsChart } from "./BarsChart";
 
 const rows = [{ label: "Typical house", alone: 50, linked: 30 }];
@@ -19,6 +19,12 @@ describe("BarsChart", () => {
 		const fills = Array.from(container.querySelectorAll(".recharts-legend-icon")).map((shape) => shape.getAttribute("fill"));
 
 		expect(fills).toEqual(BAR_COLOURS.slice(0, 2));
+	});
+
+	it("writes the legend words in dark text, not in the pale bar colour", () => {
+		render(<BarsChart title="Panel size" rows={rows} labelKey="label" valueKeys={[{ key: "alone", name: "Alone" }, { key: "linked", name: "Linked" }]} />);
+
+		expect(screen.getByText("Alone")).toHaveStyle({ color: LEGEND_TEXT_COLOUR });
 	});
 
 	it("shows no legend for a single series", () => {
