@@ -6,7 +6,7 @@ from backend.app import defaults
 
 
 class CostAssumptions(BaseModel):
-	"""All editable. Cables are added when the network is costed."""
+	"""All editable. Cables are included here, so a whole village is costed with one set of numbers."""
 
 	model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -16,6 +16,7 @@ class CostAssumptions(BaseModel):
 		default=defaults.BATTERY_COST_RAND_PER_WATT_HOUR, ge=0
 	)
 	battery_lifetime_years: float = Field(default=defaults.BATTERY_LIFETIME_YEARS, gt=0)
+	cable_lifetime_years: float = Field(default=defaults.CABLE_LIFETIME_YEARS, gt=0)
 	discount_rate: float = Field(default=defaults.DISCOUNT_RATE, ge=0)
 
 	def capital_recovery_factor(self, lifetime_years):
@@ -38,3 +39,8 @@ class CostAssumptions(BaseModel):
 		return self.battery_rand_per_watt_hour * self.capital_recovery_factor(
 			self.battery_lifetime_years
 		)
+
+	def cable_rand_per_year(self, purchase_rand):
+		# yearly cost of a purchased amount of cable, spread over the cable lifetime
+
+		return purchase_rand * self.capital_recovery_factor(self.cable_lifetime_years)
