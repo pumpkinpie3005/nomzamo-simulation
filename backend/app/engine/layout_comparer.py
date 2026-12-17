@@ -52,9 +52,9 @@ class LayoutComparer:
 		selection = self._selector.select(topology, self._node_power(topology, house_power))
 		cable = self._cable_cost(selection)
 
-		return LayoutCost(
-			name, sizing.linked_cost_rand(), selection, cable
-		), sizing.standalone_cost_rand()
+		cost = LayoutCost(name, sizing.linked_cost_rand(), selection, cable, sizing)
+
+		return cost, sizing.standalone_cost_rand()
 
 	def _cable_cost(self, selection):
 		# the chosen cable spread over its life; nothing when no cable passed
