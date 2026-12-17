@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T27 are done; T27e is in progress (the study pipeline, which the API needs). 1000 tests pass, ruff is clean.
+- T00 to T28 are done (T28 awaiting merge); T29 (Excel report) is next. 1042 tests pass, ruff is clean.
 
 ## Done
+- T28: `JobRunner` (one worker thread) with `Job` and `JobNotFoundError`, `StudyRequest` and `HouseRecord`, `StudyInputFactory`, `StudyPipelineFactory`, `StudyService` (runs the pipeline and saves the run), and the FastAPI app (health, studies, jobs, run history) with CORS and plain 404 and 422 answers. A real four-house study runs over HTTP in a test. `create_default_app` is the server entry point, as in CLAUDE.md. See D19.
 - T27e: `LayoutRequest` and `LayoutFactory` (star, chain, ring, tree, cluster, drawn), `StudySummary` with `SummarySections`, `SummaryWording` and `StudySummaryBuilder`, `StudyOutcome` and `StudyPipeline` (thin coordinator). An end-to-end test runs a four-house village through every step. Saving to the run history is done by the service layer in T28, so the engine does not depend on the database. See D18.
 - T27d: `SizedStudyCheck` (applies the linked sizes with `HousePopulation.with_equipment`, runs the full study on the chosen layout) and `SizedCheckResult` (unmet share per house and cohort against the target, harm report, energy sold, cable loss, balance error). Hand case: two houses with the same 10 W panel and no battery are each short 42.5 of 192 Wh and trade nothing. See D17.
 - T27c: `LayoutSizingStage`, `CableCheckHours` (the hour of most surplus and the hour of most deficit, read in chunks, held to the converter rating), `ExtremeHour`, and `LayoutCost` now keeps the linked sizing so the chosen layout's panels and batteries can be applied later. See D15.
