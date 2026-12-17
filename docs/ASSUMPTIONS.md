@@ -355,6 +355,7 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 ### F1. Summary on screen, detail in Excel
 - **Rule:** The web page shows summaries and charts for a sample of houses. The Excel download has the detail: Inputs, summary, per-house and per-cohort sheets, and hourly rows for a chosen sample of houses (default 100). Full hourly data for every house is a separate zipped CSV download.
 - **Why:** Excel stops at 1,048,576 rows per sheet, which is about 119 houses for a year of hours. A browser also cannot draw 100,000 houses. The zipped CSV keeps all detail without that limit.
+- **Hourly columns (asked for by a teammate, 17 December):** Every hourly sheet has, for each hour, the demand, the PV generation, the energy stored in the battery (and the charge and discharge), and the net, which is generation minus demand: a positive net is an excess and a negative net is a deficit. The unmet demand and the curtailed energy are shown beside it, because they are what is left after the battery has done its work. There is one hourly sheet for each sampled house, and one more for the whole village with every house added up, so the village totals do not depend on the sample. All in kWh and kW at the edge, as in A1.
 - **Affects:** Results page and the report writer.
 - **How to change it:** The sample size is a setting.
 
