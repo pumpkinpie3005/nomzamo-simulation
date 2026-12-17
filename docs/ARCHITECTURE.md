@@ -143,7 +143,7 @@ What is minimised: total annualised cost in rand (equipment spread over its life
 | Memory | O(N) state plus a sample of hourly detail | Full N x H arrays are never held |
 | Sizing optimiser | O(cohorts x H) | Cohorts, not houses |
 
-Estimates, not measurements, until the first benchmark is run. Rings and meshes need a simplified flow rule and will be labelled as an approximation.
+Measured on 17 December 2026 (see PROGRESS, T22): a whole year with trading takes 17 s for 400 houses, 31 s for 2,000 and 101 s for 10,000, in about 50 to 115 MB, so cost per hour grows a little slower than the number of houses. Rings and meshes need a simplified flow rule and will be labelled as an approximation.
 
 ## 8. Front end (plain language)
 
