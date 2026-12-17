@@ -33,7 +33,7 @@ class ReportService:
 		job.say("Repeating the study from its saved settings.")
 		request = StudyRequest.from_record(record)
 		inputs = self._input_factory.build(request)
-		outcome = self._pipeline_factory.build(request.costs).run(
+		outcome = self._pipeline_factory.build(request.costs, request.bus_voltage_volts).run(
 			inputs, request.layouts, job.cancel_token
 		)
 		job.cancel_token.raise_if_cancelled()  # a stop asked for late writes no file
