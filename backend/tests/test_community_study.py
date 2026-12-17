@@ -59,12 +59,22 @@ def test_energy_balances_over_the_whole_run():
 	assert result.totals.sent_watt_hours.sum() > 0.0
 
 
-def test_the_buyer_is_flagged_on_money_because_it_pays_and_the_seller_is_not():
+def test_the_buyer_pays_but_is_served_better_so_nobody_is_flagged():
 	report = study().run(DEMAND, SUN, WALLETS).harm_report()
 
-	assert report.worse_on_money.tolist() == [False, True]
+	assert report.worse_on_money.tolist() == [False, False]
 	assert report.worse_on_service.tolist() == [False, False]
-	assert not report.no_house_worse_off()
+	assert report.no_house_worse_off()
+
+
+def test_a_buyer_who_pays_and_gets_no_better_service_is_flagged_on_money():
+	# an empty wallet means nothing is bought, but a tiny net bill with no service gain is still harm
+	result = study().run(DEMAND, SUN, WALLETS)
+	checker_report = HarmChecker().check(
+		[0.0, 0.5], result.unmet_watt_hours, result.unmet_watt_hours
+	)
+
+	assert checker_report.worse_on_money.tolist() == [False, True]
 
 
 def test_the_seller_guarantee_never_leaves_a_seller_with_more_unmet_demand_than_alone():

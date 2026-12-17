@@ -84,3 +84,17 @@ def test_exactly_the_tolerance_is_not_harm():
 	checker = HarmChecker(money_tolerance_rand=0.5, service_tolerance_watt_hours=2.0)
 
 	assert checker.check([0.5], [12.0], [10.0]).no_house_worse_off()
+
+
+def test_a_positive_bill_is_not_harm_when_service_improved():
+	report = check([0.5], [3.0], [10.0])
+
+	assert report.worse_on_money.tolist() == [False]
+	assert report.no_house_worse_off()
+
+
+def test_a_gain_of_exactly_the_tolerance_is_not_an_improvement():
+	checker = HarmChecker(money_tolerance_rand=0.0, service_tolerance_watt_hours=2.0)
+
+	assert checker.check([0.5], [8.0], [10.0]).worse_on_money.tolist() == [True]
+	assert checker.check([0.5], [7.9], [10.0]).worse_on_money.tolist() == [False]
