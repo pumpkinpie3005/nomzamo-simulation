@@ -5,6 +5,7 @@ import zipfile
 import pandas as pd
 import pytest
 
+from backend.app.engine.cancel_token import CancelToken, StudyCancelled
 from backend.app.reporting.hourly_table import NET_COLUMN
 from backend.app.reporting.zipped_house_csv import ZippedHouseCsv
 from backend.tests.pipeline_examples import REQUESTS, SQUARE, pipeline, study
@@ -62,3 +63,22 @@ def test_a_village_with_no_buildable_layout_gets_an_explanation_instead_of_hours
 	with zipfile.ZipFile(path) as archive:
 		assert archive.namelist() == ["README.txt"]
 		assert b"No layout could be built" in archive.read("README.txt")
+
+
+def test_a_stopped_export_leaves_no_file_behind(tmp_path):
+	token = CancelToken()
+	token.cancel()
+
+	with pytest.raises(StudyCancelled):
+		ZippedHouseCsv().write(tmp_path / "x.zip", pipeline(), study(), REQUESTS, token)
+
+	assert list(tmp_path.iterdir()) == []
+
+
+def test_a_pass_must_hold_at_least_one_house():
+	with pytest.raises(ValueError, match="At least one house"):
+		ZippedHouseCsv(houses_per_pass=0)
+
+
+def test_house_files_are_numbered_from_one():
+	assert ZippedHouseCsv.house_file_name(0) == "house_1_hourly.csv"
