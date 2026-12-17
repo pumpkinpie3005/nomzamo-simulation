@@ -2,10 +2,14 @@
 
 import threading
 
+from backend.app.engine.cancel_token import CancelToken
+
 QUEUED = "queued"
 RUNNING = "running"
 DONE = "done"
 FAILED = "failed"
+CANCELLED = "cancelled"
+FINISHED = (DONE, FAILED, CANCELLED)  # states a job never leaves
 
 
 class Job:
@@ -20,6 +24,7 @@ class Job:
 		self._run_id = None
 		self._error = None
 		self._finished = threading.Event()
+		self.cancel_token = CancelToken()  # given to the study, which stops at its next safe point
 
 		return
 
@@ -55,6 +60,28 @@ class Job:
 			self._status = FAILED
 			self._message = "Stopped with a problem."
 			self._error = error_text
+
+		self._finished.set()
+
+		return
+
+	def request_cancel(self):
+		# asks the study to stop; a job that has already ended is left as it is
+		with self._lock:
+			if self._status in FINISHED:
+				return
+
+			self._message = "Stopping the study."
+
+		self.cancel_token.cancel()
+
+		return
+
+	def mark_cancelled(self):
+		# the study stopped at a safe point and saved nothing
+		with self._lock:
+			self._status = CANCELLED
+			self._message = "Stopped. Nothing was saved."
 
 		self._finished.set()
 
