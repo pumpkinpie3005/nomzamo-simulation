@@ -1,6 +1,7 @@
 """Runs one whole study from settings to answer: layouts, sizing, cable, hour-by-hour check, summary (T27e, D18)."""
 
 from backend.app import defaults
+from backend.app.engine.cancel_token import NEVER_CANCELLED
 from backend.app.engine.study_outcome import StudyOutcome
 
 
@@ -26,15 +27,22 @@ class StudyPipeline:
 
 		return
 
-	def run(self, inputs, layout_requests):
+	def run(self, inputs, layout_requests, token=NEVER_CANCELLED):
 		# the cohort mean houses size the equipment; the full village is then simulated on the best layout
+		token.raise_if_cancelled()
 		profiles = inputs.cohort_profiles()
 		layouts = self._factory.build_all(layout_requests, inputs.locations)
-		ranking = self._stage.run(inputs, profiles, layouts)
+		ranking = self._stage.run(inputs, profiles, layouts, token)
+		token.raise_if_cancelled()
 		best = ranking.best()
 		sample = inputs.population.select_sample(self._sample_size, inputs.settings.seed)
 		topology = self._chosen_topology(layouts, best)
-		check = None if best is None else self._check.run(inputs, profiles, best, topology, sample)
+		check = (
+			None
+			if best is None
+			else self._check.run(inputs, profiles, best, topology, sample, token)
+		)
+		token.raise_if_cancelled()
 		summary = self._summary_builder.build(inputs, profiles, ranking, topology, check)
 
 		return StudyOutcome(summary, ranking, check, sample)

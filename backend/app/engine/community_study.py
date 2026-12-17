@@ -3,6 +3,7 @@
 import numpy as np
 
 from backend.app import defaults
+from backend.app.engine.cancel_token import NEVER_CANCELLED
 from backend.app.engine.dispatch_result import DispatchResult
 from backend.app.engine.standalone_shadow_fleet import StandaloneShadowFleet
 from backend.app.engine.study_result import StudyResult
@@ -36,7 +37,14 @@ class CommunityStudy:
 			[(demand, solar)], demand.shape[0], wallet_balances_rand, recorded_house_indices
 		)
 
-	def run_in_chunks(self, chunks, hour_count, wallet_balances_rand, recorded_house_indices=None):
+	def run_in_chunks(
+		self,
+		chunks,
+		hour_count,
+		wallet_balances_rand,
+		recorded_house_indices=None,
+		token=NEVER_CANCELLED,
+	):
 		# chunks yield (demand, solar) pairs one after another, each (hours, houses), so a long run for a big village
 		# never holds all its hours in memory; batteries, twins and wallets carry on from one chunk to the next
 		battery = self._battery_fleet.copy()
@@ -48,6 +56,7 @@ class CommunityStudy:
 		dispatch = DispatchResult(hour_count, self._pv_fleet.count, recorded_house_indices)
 		hours_done = 0
 		for demand, solar in chunks:
+			token.raise_if_cancelled()  # a chunk is a few whole days, so stopping here leaves nothing half-done
 			self._check(demand, solar)
 			self._run_hours(hour, dispatch, demand, solar, hours_done)
 			hours_done += demand.shape[0]
