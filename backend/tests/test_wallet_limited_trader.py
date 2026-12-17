@@ -61,3 +61,24 @@ def test_enough_rounds_fit_a_long_cable_buyer_too():
 
 	assert 0.0 < result.received_watt_hours[1] < 100.0
 	assert settlement.buyer_debits_rand[1] <= 0.05
+
+
+def trade_with_balance(balance):
+	# the buyer wants 100 Wh and its wallet holds the given balance
+	return trader().trade([200.0, 0.0], [0.0, 0.0], [0.0, 100.0], np.array([1.0, balance]))
+
+
+def test_a_wallet_a_rounding_hair_below_zero_does_not_break_a_buyer_who_buys_nothing():
+	# a wallet spent to zero can end at -1e-13; a buyer who wants nothing must not be treated as short
+	result, settlement = trader().trade(
+		[200.0, 0.0], [0.0, 0.0], [0.0, 0.0], np.array([1.0, -1e-13])
+	)
+
+	assert np.isfinite(settlement.buyer_debits_rand).all()
+	assert result.received_watt_hours.tolist() == [0.0, 0.0]
+
+
+def test_a_buyer_with_a_hair_below_zero_in_its_wallet_who_wants_energy_buys_nothing():
+	result, _ = trade_with_balance(-1e-13)
+
+	assert result.received_watt_hours[1] == 0.0
