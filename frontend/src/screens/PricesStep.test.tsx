@@ -26,6 +26,16 @@ describe("PricesStep", () => {
 		expect(onChange.mock.calls[2][0].allowedUnmetPercent).toBe(3);
 	});
 
+	it("lets the person choose the bus voltage in the Network group", () => {
+		const onChange = vi.fn();
+		render(<PricesStep draft={newDraft()} onChange={onChange} />);
+		fireEvent.change(screen.getByLabelText("Bus voltage"), { target: { value: "48" } });
+
+		expect(screen.getByText("Network")).toBeInTheDocument();
+		expect(screen.getByLabelText("Bus voltage")).toHaveValue(12);
+		expect(onChange.mock.calls[0][0].busVoltageVolts).toBe(48);
+	});
+
 	it("turns the no-house-worse-off rule off and on", () => {
 		const onChange = vi.fn();
 		render(<PricesStep draft={newDraft()} onChange={onChange} />);
