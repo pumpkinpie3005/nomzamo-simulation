@@ -61,3 +61,15 @@ describe("ApiClient", () => {
 		expect(calls[1][0]).toBe("http://x/projects/My%20project/runs");
 	});
 });
+
+describe("ApiClient cancelJob", () => {
+	it("posts to the job's cancel address and returns the job as it stands", async () => {
+		const fetcher = fakeFetch(200, { job_id: "j9", status: "running", message: "Stopping the study.", run_id: null, error: null });
+		const job = await new ApiClient("http://x", fetcher).cancelJob("j 9");
+		const calls = fetcher.mock.calls as unknown as [string, RequestInit][];
+
+		expect(calls[0][0]).toBe("http://x/jobs/j%209/cancel");
+		expect(calls[0][1].method).toBe("POST");
+		expect(job.message).toBe("Stopping the study.");
+	});
+});
