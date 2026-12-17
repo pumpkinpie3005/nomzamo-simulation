@@ -29,6 +29,13 @@ class SolarProfileSource(ABC):
 
 		return np.broadcast_to(series[:, None], (series.size, house_count))
 
+	def first_sunny_hour(self, time_axis):
+		# position of the first hour with any sunshine in the first 24 hours, or 0 when there is none
+		factors = self._checked_series(self.hourly_factors(time_axis), time_axis)
+		sunny = np.flatnonzero(factors[:24] > 0)
+
+		return int(sunny[0]) if sunny.size else 0
+
 	def solar_for(self, house_count, time_axis):
 		# the whole run in one go
 

@@ -79,3 +79,28 @@ def test_the_engine_accepts_the_broadcast_view_directly():
 	)
 
 	assert result.total_watt_hours("pv_generation_watt_hours").shape == (2,)
+
+
+def daylight_series(first_sunny_hour_of_day):
+	# a made-up sun: nothing before the given hour of each day, a flat 0.5 from then on
+	hour_of_day = np.arange(AXIS.hour_count) % 24
+
+	return np.where(hour_of_day >= first_sunny_hour_of_day, 0.5, 0.0)
+
+
+def test_the_first_sunny_hour_is_the_first_hour_with_any_sun():
+	assert RisingSource(daylight_series(6)).first_sunny_hour(AXIS) == 6
+	assert RisingSource(daylight_series(0)).first_sunny_hour(AXIS) == 0
+
+
+def test_a_first_day_without_sun_starts_at_hour_zero():
+	dark_first_day = np.concatenate([np.zeros(24), np.full(AXIS.hour_count - 24, 0.5)])
+
+	assert RisingSource(dark_first_day).first_sunny_hour(AXIS) == 0
+
+
+def test_the_first_sunny_hour_is_found_on_the_first_day_only():
+	late_sun = np.zeros(AXIS.hour_count)
+	late_sun[30] = 0.5
+
+	assert RisingSource(late_sun).first_sunny_hour(AXIS) == 0
