@@ -185,3 +185,5 @@ WALLET_STARTING_BALANCE_RAND = 50.0  # PLACEHOLDER: prepaid credit each house st
 
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
+HARM_MONEY_RAND = 1e-6  # CONVENTION: a net bill above this (rand) is worse than standalone
+HARM_SERVICE_WH = 1e-6  # CONVENTION: more unmet demand than this (Wh) is worse
