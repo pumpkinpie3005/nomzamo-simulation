@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T36 are done and merged; T37 (deployment files) is awaiting merge. Next: T38. Backend: 1125 tests pass. Frontend: 159 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
+- T00 to T37 are done and merged; T38 (Past runs page) is awaiting merge. The task list is complete after T38; open items are listed under Open questions and in ASSUMPTIONS. Backend: 1125 tests pass. Frontend: 176 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
 
 ## Done
+- T38: Past runs step: list a project's runs, open one on the Answer step, rename, delete with a second confirmation. See I8.
 - T37: Deployment files: `render.yaml` (API web service plus static page), server settings read from the environment, a smoke check for a running server, and `docs/DEPLOYMENT.md` with the steps you do on Render. Not yet tried on Render itself. See D22.
 - T36: Projects: `GET /projects` (name and run count), `list_projects` in the run history, and a Project field with suggestions on the Run step. See I7.
 - T35: Answer page: headline, warnings, yearly costs, layout table, cost/panel/battery charts (Recharts), equipment table, hour-by-hour check, Excel report button with download link, and a backend test keeping the saved summary shape equal to the page's example. See I6.
@@ -94,6 +95,7 @@ See `ASSUMPTIONS.md` for the full list with reasons.
 - All houses still share the same routines until T09b (appliances) and T09c (habits) are done. Those replace the idea of a per-cohort demand scale.
 
 ## Open questions
+- T38 left out "compare two runs" and "re-run with changes"; both need a decision on how the page shows two answers side by side.
 - Format of the community's demand data, once it is collected.
 
 ## Blocked

@@ -513,3 +513,9 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** You chose Render and said the history stays on the laptop until a paid plan with a persistent disk. Reading settings from the environment means moving to a paid plan is a settings change, not a code change.
 - **Limits:** On the free plan the server sleeps when idle and loses its files on every restart, so history, reports and cached solar data do not last. Only one instance can run (jobs live in memory). There is no sign-in. The steps that need your Render account are in `docs/DEPLOYMENT.md`; they have not been run, so the blueprint has never been tried on Render itself.
 - **Affects:** D19, I5, I7, T38.
+
+### I8. The Past runs page (T38)
+- **Rule:** The last wizard step, "Past runs", lists the saved runs of one project, newest first, with each run's name, date and headline sentence. The project starts as the community name and can be changed by typing another. A run can be opened (it then shows on the Answer step), renamed (a blank name is not allowed) or deleted. Delete asks a second time ("Yes, delete" or "Keep it") because a deleted run cannot be brought back. Only the chosen run changes; runs of other projects are never touched (I7).
+- **Why:** You asked for run history saved per project, with the detail in Excel and the summary on the page. This page is how the history is read.
+- **Limits:** Comparing two runs and re-running a run with changed settings (both named in the task list) are not built yet. The list is not paged or searched, so a project with thousands of runs shows them all. Deleting a run does not delete an Excel report file already made for it. No sign-in (D22).
+- **Affects:** D19, I6, I7, D22.
