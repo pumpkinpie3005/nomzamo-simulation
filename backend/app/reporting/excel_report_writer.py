@@ -22,25 +22,25 @@ class ExcelReportWriter:
 
 		return
 
-	def write(self, path, request, outcome, software_version, created_text):
+	def write(self, path, request, outcome, software_version, created_text, time_axis=None):
 		# write-only mode keeps memory flat even with a hundred hourly sheets
 		book = Workbook(write_only=True)
 		self._key_value_sheet(
 			book, "Inputs", self._sheets.inputs_rows(request, software_version, created_text)
 		)
 		self._key_value_sheet(book, "Summary", self._sheets.summary_rows(outcome.summary))
-		self._hourly_sheets(book, request, outcome)
+		self._hourly_sheets(book, request, outcome, time_axis or request.settings.time_axis())
 		book.save(path)
 
 		return
 
-	def _hourly_sheets(self, book, request, outcome):
+	def _hourly_sheets(self, book, request, outcome, time_axis):
 		# the village first, then each sampled house; nothing when no layout could be checked
 		if outcome.check is None:
 			return
 
 		dispatch = outcome.check.study_result.dispatch
-		builder = HourlyTable(request.settings.time_axis())
+		builder = HourlyTable(time_axis)
 		self._table_sheet(book, VILLAGE_SHEET, builder.for_village(dispatch))
 		for house_index in outcome.sampled_houses:
 			table = builder.for_house(dispatch, house_index)

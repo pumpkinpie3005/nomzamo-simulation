@@ -29,4 +29,15 @@ class StudyInputFactory:
 			self._cache, locations.centre_latitude, locations.centre_longitude
 		)
 
-		return StudyInputs(settings, population, locations, demand, solar)
+		time_axis = self._time_axis(settings, solar)
+
+		return StudyInputs(settings, population, locations, demand, solar, time_axis=time_axis)
+
+	@staticmethod
+	def _time_axis(settings, solar):
+		# the run may start at the first sunny hour of day one (assumption C2) instead of at midnight
+		axis = settings.time_axis()
+		if not settings.start_at_first_solar_hour:
+			return axis
+
+		return axis.without_first_hours(solar.first_sunny_hour(axis))
