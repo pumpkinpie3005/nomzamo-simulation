@@ -1,0 +1,31 @@
+# Render blueprint: the API as a web service and the page as a static site (task T37).
+# Free tier: the history file lives on the service's own disk and is lost on redeploy or restart.
+# For a paid plan, uncomment the disk block and the three NOMZAMO_ paths so history survives.
+services:
+  - type: web
+    name: nomzamo-api
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run --no-sync uvicorn backend.app.api.server:create_default_app --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: NOMZAMO_ALLOWED_ORIGINS
+        sync: false # the web address of the static site below, e.g. https://nomzamo-web.onrender.com
+    # disk:
+    #   name: nomzamo-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # and set NOMZAMO_HISTORY_DB=/var/data/history.db, NOMZAMO_REPORT_DIR=/var/data/reports, NOMZAMO_CACHE_DIR=/var/data/cache
+
+  - type: web
+    name: nomzamo-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false # the web address of the API service above, e.g. https://nomzamo-api.onrender.com
