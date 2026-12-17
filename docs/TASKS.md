@@ -38,7 +38,7 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T18 | `SettlementCalculator`, `WalletLedger` | Prototype hand-calc trades reproduce (30 Wh case) |
 | T18b | `LocalFirstTradeMatcher`, `TreeCapacity`, `LocalFirstPass`, `LossAttribution` | Near sellers served first; buyers pay the loss; energy balances; agrees with the full solver |
 | T19 | `TradeTotals`, `HarmChecker`, `HarmReport` | Seller harm and no-house-worse-off reported as two separate checks |
-| T20 | `CommunityStudy` end to end | Two-house case matches the prototype |
+| T20 | `CommunityStudy` end to end | Two-house case matches hand calculations; energy balances; twin equals the independent engine |
 | T21 | `ControllerBenchmark` (LP on 10 to 20 houses) | Gap to ideal reported |
 | T22 | Performance benchmarks at 400, 2,000 and 10,000 houses | Timings recorded in `PROGRESS.md` |
 

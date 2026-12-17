@@ -261,6 +261,13 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **How to change it:** Another matching rule can replace the matcher class without changing the rest.
 - **Affects:** How much energy is traded, the losses and who pays them.
 
+### D11. The order of one networked hour
+- **Rule:** In each hour: (1) the standalone twin of every house is stepped; (2) each house serves its own load from its own sun, then its own battery; (3) a house that still has unmet demand wants to buy, and a house with spare sun or spare battery energy (as the selling policy allows, D6) offers it, solar first; (4) the matcher trades (D10) and the money is settled (D4a); (5) energy sold from batteries leaves them, unsold spare sun charges the battery, and anything the battery cannot take is wasted (curtailed). A house that is short never sells in the same hour.
+- **Why:** A house should use its own energy before asking its neighbours, and unsold sun should not be wasted if the battery has room. Every hour is checked for energy balance for every house, with energy sold and bought counted.
+- **Wallets:** A buyer cannot be charged more than its prepaid wallet holds. If a request would cost more, it is shrunk in proportion, up to 5 times (a placeholder), and if it still does not fit the buyer buys nothing that hour.
+- **Limits:** Houses decide only for the current hour, with no forecasting. Sellers do not choose their price. Money-based harm (D7) counts any net bill above zero as worse, even when service improves; both checks are shown separately so you can judge.
+- **Affects:** Everything the study reports.
+
 ### D5. Tariffs are editable
 - **Rule:** Solar and non-solar prices are set in R/kWh. Defaults are PLACEHOLDER.
 - **Why:** No agreed tariff exists yet.
