@@ -61,3 +61,11 @@ def test_linking_does_not_pay_when_the_cable_costs_more_than_the_panels_it_saves
 	assert not ranking.linking_pays()
 	assert ranking.best().name == "short"
 	assert ranking.saving_rand_per_year() == pytest.approx(20 - 20 / 1.980889 - 360.0, abs=1e-4)
+
+
+def test_a_layout_keeps_the_sizes_behind_its_equipment_cost():
+	# 10 m arms: each cohort's linked panel is 10 / 1.980889 W (no battery is bought at this battery price)
+	best = compare({"short": star(10.0)}).best()
+
+	assert best.sizing.linked_panel_watts.tolist() == pytest.approx([10 / 1.980889] * 2, abs=1e-4)
+	assert best.sizing.linked_battery_watt_hours.tolist() == pytest.approx([0.0, 0.0], abs=1e-6)

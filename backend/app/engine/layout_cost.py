@@ -4,12 +4,16 @@
 class LayoutCost:
 	"""Equipment from the linked sizing, cable from the selector. A layout no cable can serve has no total."""
 
-	def __init__(self, name, linked_equipment_rand, cable_selection, cable_rand_per_year):
-		# a layout with no passing cable keeps its reasons, so the engineer can see what to change
+	def __init__(
+		self, name, linked_equipment_rand, cable_selection, cable_rand_per_year, sizing=None
+	):
+		# a layout with no passing cable keeps its reasons, so the engineer can see what to change;
+		# the sizing is kept so the chosen layout's panels and batteries can be applied to the village
 		self._name = name
 		self._equipment = linked_equipment_rand
 		self._selection = cable_selection
 		self._cable_rand_per_year = cable_rand_per_year
+		self._sizing = sizing
 
 		return
 
@@ -30,6 +34,12 @@ class LayoutCost:
 		# the chosen cable spread over its life; zero when no cable passed
 
 		return self._cable_rand_per_year
+
+	@property
+	def sizing(self):
+		# the linked sizing behind the equipment cost: panel and battery of one house of each cohort
+
+		return self._sizing
 
 	def is_feasible(self):
 		# true when some cable keeps the network inside every limit
