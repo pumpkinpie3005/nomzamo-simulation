@@ -13,3 +13,4 @@ data/reports/
 # Frontend
 node_modules/
 frontend/dist/
+frontend/*.tsbuildinfo
