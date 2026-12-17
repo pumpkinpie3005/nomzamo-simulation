@@ -14,6 +14,14 @@ describe("ApiClient", () => {
 		expect(fetcher).toHaveBeenCalledWith("http://x/jobs/j1", { method: "GET", headers: undefined, body: undefined });
 	});
 
+	it("lists the projects that have saved runs", async () => {
+		const fetcher = fakeFetch(200, [{ project: "Nomzamo", run_count: 2 }]);
+		const projects = await new ApiClient("http://x", fetcher).listProjects();
+
+		expect(projects).toEqual([{ project: "Nomzamo", run_count: 2 }]);
+		expect(fetcher).toHaveBeenCalledWith("http://x/projects", { method: "GET", headers: undefined, body: undefined });
+	});
+
 	it("sends a study as JSON with a JSON header", async () => {
 		const fetcher = fakeFetch(202, { job_id: "j2", status_url: "/jobs/j2" });
 		await new ApiClient("http://x", fetcher).startStudy({ project: "P" });
