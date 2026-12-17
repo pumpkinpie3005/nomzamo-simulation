@@ -501,3 +501,9 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Unreadable runs:** If a saved summary does not have the shape the page expects, the page says so in a sentence instead of showing wrong numbers. A backend test compares the real summary with a saved example the page tests also read, so the two cannot drift apart without a test failing.
 - **Limits:** No hour-by-hour chart on the page yet. The report cannot be stopped from the page (the API can). Only the run just finished is shown; the list of past runs comes in T38.
 - **Affects:** D19, D20, I5, T36, T38.
+
+### I7. One project per community (T36)
+- **Rule:** Every saved run belongs to one project, and one project is one community. Projects never see each other's runs: listing, opening, renaming and deleting always work inside one project or on one run id. The Run step has a "Project" field that starts as the community name and can be changed; the field suggests projects that already have saved runs (from `GET /projects`, which gives each project's name and number of runs) and says when a new project will be made. A project exists as soon as it has a saved run and disappears from the list when its last run is deleted.
+- **Why:** Different communities have different houses, demand and layouts, so comparing runs across them would mislead. Keeping them apart also keeps the personal data of one village out of another's history (POPIA).
+- **Limits:** There is no separate "create project" or "delete project" action, and no rename of a whole project; the Past runs page (T38) lists the runs of one project. No sign-in yet, so anyone who can reach the server can see every project (see the cloud task T37).
+- **Affects:** D19, I5, T37, T38.
