@@ -35,8 +35,9 @@ class ReportService:
 			{**record.settings, "project": record.project, "run_name": record.name}
 		)
 		outcome = self._pipeline_factory.build(request.costs).run(
-			self._input_factory.build(request), request.layouts
+			self._input_factory.build(request), request.layouts, job.cancel_token
 		)
+		job.cancel_token.raise_if_cancelled()  # a stop asked for late writes no file
 		job.say("Writing the Excel file.")
 		self._folder.mkdir(parents=True, exist_ok=True)
 		created_text = record.created_at.date().isoformat()

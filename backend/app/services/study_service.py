@@ -24,11 +24,13 @@ class StudyService:
 
 	def run(self, request, job):
 		# the job carries progress lines for the web page; the id of the saved run is returned
+		job.cancel_token.raise_if_cancelled()
 		job.say("Building the village.")
 		inputs = self._input_factory.build(request)
 		pipeline = self._pipeline_factory.build(request.costs)
 		job.say("Running the study: sizing, cables and the hour-by-hour check.")
-		outcome = pipeline.run(inputs, request.layouts)
+		outcome = pipeline.run(inputs, request.layouts, job.cancel_token)
+		job.cancel_token.raise_if_cancelled()  # a stop asked for late still saves nothing
 		job.say("Saving the answer.")
 
 		return self._repository.save(self._record(request, outcome)).run_id
