@@ -176,3 +176,18 @@ def test_negative_energy_is_rejected():
 def test_bad_settings_are_rejected_with_a_plain_message(changes, message):
 	with pytest.raises(ValueError, match=message):
 		reference_battery(**changes)
+
+
+def test_operating_limits_describe_the_battery_and_are_copies():
+	battery = reference_battery(capacity_watt_hours=[100.0, 200.0])
+	limits = battery.operating_limits()
+
+	assert limits["min_stored_watt_hours"].tolist() == [20.0, 40.0]
+	assert limits["max_stored_watt_hours"].tolist() == [100.0, 200.0]
+	assert limits["stored_watt_hours"].tolist() == [50.0, 100.0]
+	assert (limits["max_charge_watt_hours"], limits["max_discharge_watt_hours"]) == (50.0, 100.0)
+	assert (limits["charge_efficiency"], limits["discharge_efficiency"]) == (0.9, 0.9)
+
+	limits["stored_watt_hours"][:] = 0.0
+
+	assert battery.stored_watt_hours.tolist() == [50.0, 100.0]
