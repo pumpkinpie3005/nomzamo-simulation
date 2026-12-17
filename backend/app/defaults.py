@@ -188,6 +188,13 @@ WALLET_TOLERANCE_RAND = 1e-12  # CONVENTION: rounding allowed when a wallet is s
 WALLET_ROUNDS = 5  # CONVENTION: times a request is shrunk to fit a wallet
 WALLET_STARTING_BALANCE_RAND = 50.0  # PLACEHOLDER: prepaid credit each house starts with
 
+# --- costs (all PLACEHOLDERS until Peco quotes arrive) ---
+PV_COST_RAND_PER_WATT = 12.0  # PLACEHOLDER: installed cost of solar panels
+PV_LIFETIME_YEARS = 20  # PLACEHOLDER: years a panel lasts
+BATTERY_COST_RAND_PER_WATT_HOUR = 4.0  # PLACEHOLDER: installed cost of battery storage
+BATTERY_LIFETIME_YEARS = 10  # PLACEHOLDER: years a battery lasts
+DISCOUNT_RATE = 0.10  # PLACEHOLDER: yearly rate used to spread equipment cost over its life
+
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
 HARM_MONEY_RAND = 1e-6  # CONVENTION: a net bill above this (rand) is worse than standalone
