@@ -181,6 +181,7 @@ TRADE_CAPACITY_MARGIN = 0.02  # PLACEHOLDER: share of each cable's limit kept fr
 # fmt: on
 
 # --- wallets ---
+FIRST_SUN_FACTOR = 0.0  # CONVENTION: an hour counts as sunny when the solar factor is above this
 WALLET_ROUNDS = 5  # CONVENTION: times a request is shrunk to fit a wallet
 WALLET_STARTING_BALANCE_RAND = 50.0  # PLACEHOLDER: prepaid credit each house starts with
 
