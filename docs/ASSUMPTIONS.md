@@ -443,3 +443,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 ### H3. Settings are built in stages
 - **Rule:** The tool settings (StudySettings, CohortSpecification, TariffSettings) exist now. Cost settings come with the cost model (T26) and the final summary of results with the metrics (T19).
 - **Why:** A setting is only useful once something uses it, and cost settings depend on choices not made yet.
+
+## I. Web page
+
+### I1. A step-by-step page, a light look and OpenStreetMap (T30)
+- **Rule:** The page is a wizard with six steps in order: Community, Households, Network, Prices, Run, Answer. The look is clean and light. The map background comes from OpenStreetMap tiles.
+- **Why:** You chose these on 17 December. A wizard is the easiest route for engineers who are new to the tool, and OpenStreetMap is free and needs no key at this traffic.
+- **Talking to the backend:** Only `ApiClient` calls the API. Components never call `fetch`. The API address is `API_URL_DEFAULT` in `frontend/src/defaults.ts`, changed with `VITE_API_URL`.
+- **Limits:** Map tiles are an outside request, so the map background needs internet (the houses and cables are still drawn without it). The page has no sign-in (see D19).
+- **Affects:** T31 to T38.
