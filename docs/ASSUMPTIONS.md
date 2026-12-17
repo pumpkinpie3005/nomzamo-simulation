@@ -305,6 +305,13 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Limits:** The ideal ignores cable limits, voltage drop and cable loss, wallets, tariffs and the one-hour decision limit, so it is an upper bound, not a layout result. It is only for small clusters. A real controller cannot see the future.
 - **Affects:** Nothing in the study itself. It is a yardstick to judge the selling rules.
 
+### D13. Linked sizing treats the village as one pool (T24)
+- **Rule:** The cohort-level sizing programme (`CommunitySizingOptimiser`) lets every cohort send energy into one village pool and take energy out. In each hour the energy received by all houses is at most the energy sent times the pool efficiency, and the energy sent is at most the pool transfer limit. Each house also keeps its own converter rating on what it sends. Every cohort must meet the unmet-demand target on its own. The programme chooses only the panel and battery of each cohort; cable cost is added afterwards (T26) and the cable choice is T25.
+- **Why:** You chose this on 17 December: cohorts are mixed through the village, so there is no cohort-to-cohort cable map, and the programme stays small for any village size.
+- **How the pool is estimated from the layout (you can edit both numbers afterwards):** Efficiency = the mean converter efficiency squared (a transfer passes two converters) times one minus the average path loss. The average path loss assumes a typical trade (placeholder 10 Wh per hour) between two houses and uses the mean loop resistance over all pairs of houses in the layout. The transfer limit is the sum of the room on the cables that leave the root, since all pooled energy has to cross the village centre.
+- **Limits:** It ignores where each cohort lives. The typical trade size is an assumption, and the loss is first order. The root-cable room is generous for local trades that never reach the root. It counts equipment only, so a saving here is the most the cables may cost, not a final answer. The full hour-by-hour study (T20) still checks any chosen design.
+- **Affects:** E2, T26 (layout comparison).
+
 ## E. Optimiser and results
 
 ### E1. Objective is total annualised cost in rand
