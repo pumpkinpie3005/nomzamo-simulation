@@ -22,6 +22,11 @@ export interface RunListing {
 	headline: string | null;
 }
 
+export interface ProjectListing {
+	project: string;
+	run_count: number;
+}
+
 export interface RunRecord {
 	run_id: string;
 	project: string;

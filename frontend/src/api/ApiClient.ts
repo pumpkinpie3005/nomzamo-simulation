@@ -1,5 +1,5 @@
 import { ApiError } from "./ApiError";
-import type { Health, JobStarted, JobView, RunListing, RunRecord } from "./types";
+import type { Health, JobStarted, JobView, ProjectListing, RunListing, RunRecord } from "./types";
 
 // The only place the page talks to the backend. Components never call fetch themselves.
 export class ApiClient {
@@ -25,6 +25,10 @@ export class ApiClient {
 
 	cancelJob(jobId: string): Promise<JobView> {
 		return this.send<JobView>("POST", `/jobs/${encodeURIComponent(jobId)}/cancel`);
+	}
+
+	listProjects(): Promise<ProjectListing[]> {
+		return this.send<ProjectListing[]>("GET", "/projects");
 	}
 
 	listRuns(project: string): Promise<RunListing[]> {
