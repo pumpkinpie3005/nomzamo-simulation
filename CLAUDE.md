@@ -44,4 +44,4 @@ docs/                    # SPEC, TASKS, PROGRESS
 - `uv sync`: install
 - `uv run pytest -q`: all tests
 - `uv run ruff check . && uv run ruff format .`
-- `uv run uvicorn backend.app.api.main:app --reload`: API (Phase 4+)
+- `uv run uvicorn backend.app.api.server:create_default_app --factory --reload`: API (Phase 4+)
