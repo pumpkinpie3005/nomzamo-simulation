@@ -57,7 +57,7 @@ class SizingModel:
 		m.add_objective(
 			self._prices[0] * m["panel_watts"] + self._prices[1] * m["battery_watt_hours"]
 		)
-		status, _ = m.solve(solver_name="highs", io_api="lp", output_flag=False)
+		status, _ = m.solve(solver_name="highs", io_api="lp", output_flag=False, progress=False)
 		if status != "ok":
 			raise ValueError("The sizing programme could not be solved.")
 
