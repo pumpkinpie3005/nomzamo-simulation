@@ -9,14 +9,14 @@ import { JOB_POLL_MILLISECONDS } from "../defaults";
 
 interface StepProps {
 	draft: StudyDraft;
-	client: Pick<ApiClient, "startStudy" | "getJob">;
+	client: Pick<ApiClient, "startStudy" | "getJob" | "cancelJob">;
 	onFinished: (runId: string) => void;
 }
 
 // Step 5: say what is missing, start the study and show how it is going.
 export function RunStep({ draft, client, onFinished }: StepProps) {
 	const [runName, setRunName] = useState("First look");
-	const { state, start } = useStudyJob(client, JOB_POLL_MILLISECONDS);
+	const { state, start, stop } = useStudyJob(client, JOB_POLL_MILLISECONDS);
 	const problems = problemsBeforeRun(draft);
 	const busy = state.phase === "running";
 	const blank = runName.trim() === "";
@@ -36,7 +36,15 @@ export function RunStep({ draft, client, onFinished }: StepProps) {
 			<button type="button" disabled={problems.length > 0 || busy || blank} onClick={() => start(toRequest(draft, draft.communityName, runName))}>
 				Start the study
 			</button>
-			{state.phase === "running" ? <p role="status">{state.message}</p> : null}
+			{state.phase === "running" ? (
+				<p role="status">
+					{state.message}{" "}
+					<button type="button" onClick={stop}>
+						Stop the study
+					</button>
+				</p>
+			) : null}
+			{state.phase === "cancelled" ? <p role="status">The study was stopped. Nothing was saved.</p> : null}
 			{state.phase === "failed" ? <p role="alert">The study could not run: {state.error}</p> : null}
 			{state.phase === "done" ? (
 				<p role="status">
@@ -46,7 +54,7 @@ export function RunStep({ draft, client, onFinished }: StepProps) {
 					</button>
 				</p>
 			) : null}
-			<p>A study cannot be stopped once it has started. Large villages over long periods take longer.</p>
+			<p>Stopping takes effect at the next safe point, which can be a few seconds away. Large villages over long periods take longer.</p>
 		</div>
 	);
 }
