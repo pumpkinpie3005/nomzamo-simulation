@@ -1,7 +1,7 @@
 # Progress
 
 ## Status
-- T00 to T27 are done; T27d is in progress (the study pipeline, which the API needs). 962 tests pass, ruff is clean.
+- T00 to T27 are done; T27d is in progress (the study pipeline, which the API needs). 960 tests pass, ruff is clean.
 
 ## Done
 - T27d: `SizedStudyCheck` (applies the linked sizes with `HousePopulation.with_equipment`, runs the full study on the chosen layout) and `SizedCheckResult` (unmet share per house and cohort against the target, harm report, energy sold, cable loss, balance error). Hand case: two houses with the same 10 W panel and no battery are each short 42.5 of 192 Wh and trade nothing. See D17.
