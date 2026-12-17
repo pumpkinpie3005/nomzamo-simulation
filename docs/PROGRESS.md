@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T29 are done; T30 (frontend scaffold) is awaiting merge. Next: T31. Backend: 1072 tests pass. Frontend: 8 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
+- T00 to T30 are done; T30 is merged; T31 (Community and Households steps) is awaiting merge. Next: T32. Backend: 1072 tests pass. Frontend: 31 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
 
 ## Done
+- T31: Community step; Households step with cohort percentage sliders that rebalance to exactly 100, add and remove kinds, per-kind panel, battery, fridge and TV; the two diversity sliders; the draft (`newDraft`, `toSettings`, `problemsWith`) and the shell showing plain-sentence problems. See I2.
 - T30: `frontend/` with React, TypeScript, Vite, Vitest and ESLint; `ApiClient` (the only code that calls the API) with `ApiError`; the wizard shell (`StepNav`, six steps). See I1.
 - T29: `DispatchResult.village_hourly` (every house added up), `HourlyTable` (kWh columns with net), `FlatRows` and `ReportSheets` (Inputs and Summary rows, no house places), `ExcelReportWriter` (write-only workbook, bold Arial headers, frozen header row), `ReportService` (repeats a saved run) and the report routes. Net equals generation minus demand in every row, and the village sheet equals the sum of the house sheets (tests). See D20.
 - T28: `JobRunner` (one worker thread) with `Job` and `JobNotFoundError`, `StudyRequest` and `HouseRecord`, `StudyInputFactory`, `StudyPipelineFactory`, `StudyService` (runs the pipeline and saves the run), and the FastAPI app (health, studies, jobs, run history) with CORS and plain 404 and 422 answers. A real four-house study runs over HTTP in a test. `create_default_app` is the server entry point, as in CLAUDE.md. See D19.
