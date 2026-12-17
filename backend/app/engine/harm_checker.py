@@ -7,7 +7,7 @@ from backend.app.engine.harm_report import HarmReport
 
 
 class HarmChecker:
-	"""A house standing alone pays nothing, so money is worse when the net bill is above zero."""
+	"""A house standing alone pays nothing, so a net bill above zero is harm unless its service improved."""
 
 	def __init__(
 		self,
@@ -30,7 +30,8 @@ class HarmChecker:
 				"Give one net bill, one unmet demand and one standalone unmet demand per house."
 			)
 
-		worse_money = bill > self._money_tolerance
 		worse_service = unmet - alone > self._service_tolerance
+		better_service = alone - unmet > self._service_tolerance
+		worse_money = (bill > self._money_tolerance) & ~better_service
 
 		return HarmReport(worse_money, worse_service)

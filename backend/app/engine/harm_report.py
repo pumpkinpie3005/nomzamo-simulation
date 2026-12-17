@@ -15,7 +15,7 @@ class HarmReport:
 
 	@property
 	def worse_on_money(self):
-		# houses whose net bill is above zero, so they pay for trading
+		# houses that pay a net bill and were not served better than alone
 
 		return self._worse_on_money.copy()
 
