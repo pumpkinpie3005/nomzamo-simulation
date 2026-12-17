@@ -85,8 +85,8 @@ For a village with no grid, is it cheaper to meet a service target by upgrading 
 | `TradingPolicy` (abstract) | Decides how much each house may sell this hour | `sellable_energy(hour_state)` |
 | `SellerGuaranteePolicy` | A seller's battery never drops below what it would hold alone | same |
 | `SurplusOnlyPolicy` | Sell only spare solar, never battery | same |
-| `NetworkTradeMatcher` | Matches sellers and buyers along the network, respecting cable limits and losses | `match(sellable, wanted, network)` |
-| `SettlementCalculator` | Money: buyer pays delivered energy, seller earns, network fee | `settle(trades)` |
+| `LocalFirstTradeMatcher` | Matches sellers and buyers nearest first, per price tier, within each cable's room, charging buyers for the loss | `match(solar_offer, storage_offer, wanted)` |
+| `SettlementCalculator` | Money: sellers earn for energy sent, buyers pay for energy sent on their behalf plus the fee | `settle(trade_result)` |
 | `WalletLedger` | Prepaid credit per house | `debit(house, amount)`, `credit(house, amount)` |
 
 ### 4.6 Decide
