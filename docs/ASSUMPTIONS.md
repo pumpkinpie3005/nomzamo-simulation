@@ -452,3 +452,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Talking to the backend:** Only `ApiClient` calls the API. Components never call `fetch`. The API address is `API_URL_DEFAULT` in `frontend/src/defaults.ts`, changed with `VITE_API_URL`.
 - **Limits:** Map tiles are an outside request, so the map background needs internet (the houses and cables are still drawn without it). The page has no sign-in (see D19).
 - **Affects:** T31 to T38.
+
+### I2. Household kinds are percentages that always add up to 100 (T31)
+- **Rule:** On the Households step each kind of household has a share slider. Moving one slider rescales the other kinds in proportion, so the total stays exactly 100%. If the others were all at zero they share what is left equally. Adding or removing a kind splits the village equally again. A lone kind is always 100%. Rounding to two decimals is fixed by the last other kind, so the total is never 99.99 or 100.01.
+- **Why:** You asked for cohorts as percentages. The backend refuses shares that do not add up (B-rules), so the page never lets the total drift.
+- **Two diversity sliders:** "Daily routine diversity" and "Load size diversity", each from 0 to 1 in steps of 0.05, with words beside the value (from "Identical" to "Very different") and a plain sentence at each end. They start in the middle, as the Python defaults do.
+- **Checks on the page:** The page lists problems in plain sentences (a blank name, no households, no days, a repeated or blank kind name, shares not adding to 100). The API checks everything again, so the page is a help and not the only guard.
+- **Not built yet:** When community demand is uploaded it replaces the sliders (B2); the page will show the sliders as unused then. The upload step comes with the network and data tasks.
+- **Starting numbers:** Names, panel size, battery size, fridge and TV shares are placeholders in `frontend/src/defaults.ts`.
+- **Affects:** B2, B9, B10, T32 onwards.
