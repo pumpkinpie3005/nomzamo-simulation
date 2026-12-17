@@ -197,5 +197,6 @@ DISCOUNT_RATE = 0.10  # PLACEHOLDER: yearly rate used to spread equipment cost o
 
 # --- service target ---
 ALLOWED_UNMET_DEMAND_FRACTION = 0.05  # PLACEHOLDER: share of demand allowed to go unserved
+SIZING_TOLERANCE = 1e-6  # CONVENTION: demand share allowed over target for rounding
 HARM_MONEY_RAND = 1e-6  # CONVENTION: a net bill above this (rand) is worse than standalone
 HARM_SERVICE_WH = 1e-6  # CONVENTION: more unmet demand than this (Wh) is worse
