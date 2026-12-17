@@ -318,6 +318,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Limits:** The mean house hides heavy and light users inside a cohort. The hour-by-hour check on the sized village (T27d) shows how many houses still meet the target. Today every house sees the same sun.
 - **Affects:** E2, D13.
 
+### D17. The best layout is checked hour by hour with the sized equipment (T27d)
+- **Rule:** After the layouts are ranked, the best one is laid with its chosen cable (D14), every house of each cohort is given that cohort's linked panel and battery (D13), and the full study (D6, D10) runs for every hour: trading, wallets and settlement. The seller guarantee is used when "no house worse off" is on (the default, D7); if it is turned off, sellers may drain their batteries. The result reports, for every house and every cohort, the unmet share of demand against the allowed share, the no-house-worse-off checks, the energy sold, the cable loss and the energy balance error (which must be zero).
+- **Why:** The sizing and ranking are screening models of cohort-mean houses and a pooled network. This check shows whether the real village, with its spread of houses, actually meets the target and harms nobody.
+- **Limits:** Only the best layout is simulated. Houses with heavy demand inside a cohort can miss the target even when the cohort as a whole meets it; the result says how many houses meet it. Wallets all start with the same balance (placeholder). The setting "start at the first solar hour" is not applied yet.
+- **Affects:** D6, D7, D10, D13, D14, the answer page.
+
 ### D14. The cable is the cheapest single cable that passes every check (T25)
 - **Rule:** Given a layout and the hours that matter (for example the worst sunny hour and the worst evening hour), the selector lays one cable type everywhere and runs the full feasibility check (D9) on it. It tries the catalogue from the cheapest price per metre upwards and stops at the first cable that passes. The checks are the safe current of every cable, the voltage band, the converter rating, the extra-low-voltage ceiling and a new limit on cable loss: the loss may not exceed a share of the energy fed into the network (10% is a placeholder, `MAX_LOSS_FRACTION`). If nothing passes, the answer says so and gives the reasons the cheapest cable failed.
 - **Why:** Cost of one cable is length times price, so the cheapest-first order is exact for one cable everywhere. It also tells the engineer why a cheaper cable lost.
