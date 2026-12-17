@@ -21,14 +21,24 @@ class WalletLimitedTrader:
 		wanted = np.array(wanted, dtype=float)
 		for _ in range(self._max_rounds):
 			trade, settlement = self._match_and_settle(solar_offer, storage_offer, wanted)
-			over = settlement.buyer_debits_rand > balances_rand
+			over = self._cannot_pay(settlement, balances_rand)
 			if not over.any():
 				return trade, settlement
 
-			wanted[over] *= balances_rand[over] / settlement.buyer_debits_rand[over]
+			wanted[over] *= (
+				np.maximum(balances_rand[over], 0.0) / settlement.buyer_debits_rand[over]
+			)
 
 		return self._without_the_buyers_who_cannot_pay(
 			solar_offer, storage_offer, wanted, balances_rand
+		)
+
+	@staticmethod
+	def _cannot_pay(settlement, balances_rand):
+		# a wallet spent to zero can hold a rounding hair below zero, which must not count as being short
+		return (
+			settlement.buyer_debits_rand
+			> np.maximum(balances_rand, 0.0) + defaults.WALLET_TOLERANCE_RAND
 		)
 
 	def _match_and_settle(self, solar_offer, storage_offer, wanted):
@@ -40,6 +50,6 @@ class WalletLimitedTrader:
 	def _without_the_buyers_who_cannot_pay(self, solar_offer, storage_offer, wanted, balances_rand):
 		# the last resort after the rounds run out: those who still cannot pay buy nothing this hour
 		_, settlement = self._match_and_settle(solar_offer, storage_offer, wanted)
-		wanted[settlement.buyer_debits_rand > balances_rand] = 0.0
+		wanted[self._cannot_pay(settlement, balances_rand)] = 0.0
 
 		return self._match_and_settle(solar_offer, storage_offer, wanted)

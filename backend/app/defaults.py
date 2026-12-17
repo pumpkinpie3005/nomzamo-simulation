@@ -184,6 +184,7 @@ TRADE_CAPACITY_MARGIN = 0.02  # PLACEHOLDER: share of each cable's limit kept fr
 FIRST_SUN_FACTOR = 0.0  # CONVENTION: an hour counts as sunny when the solar factor is above this
 BENCHMARK_MAX_HOUSES = 50  # CONVENTION: larger clusters are refused
 CHUNK_HOURS = 7 * 24  # CONVENTION: hours held in memory at once when a long run is split
+WALLET_TOLERANCE_RAND = 1e-12  # CONVENTION: rounding allowed when a wallet is spent to zero
 WALLET_ROUNDS = 5  # CONVENTION: times a request is shrunk to fit a wallet
 WALLET_STARTING_BALANCE_RAND = 50.0  # PLACEHOLDER: prepaid credit each house starts with
 
