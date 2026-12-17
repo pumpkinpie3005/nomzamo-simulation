@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Peer-to-peer DC microgrid simulator for Nomzamo Agri-Village"
 requires-python = ">=3.11"
 dependencies = [
+	"fastapi>=0.168.1",
 	"highspy>=1.16.1",
+	"httpx>=0.29.0",
 	"linopy>=0.10.1",
 	"numpy>=1.26",
 	"openpyxl>=3.1.5",
