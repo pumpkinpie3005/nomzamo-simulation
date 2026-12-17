@@ -19,6 +19,10 @@ class ResultRepository(ABC):
 		"""Return the runs of one project, newest first."""
 
 	@abstractmethod
+	def list_projects(self):
+		"""Return (project name, number of runs) for every project that has runs, sorted by name."""
+
+	@abstractmethod
 	def rename(self, run_id, new_name):
 		"""Give a saved run a new name and return it."""
 
