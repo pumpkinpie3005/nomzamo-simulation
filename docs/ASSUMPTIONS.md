@@ -265,7 +265,7 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Rule:** In each hour: (1) the standalone twin of every house is stepped; (2) each house serves its own load from its own sun, then its own battery; (3) a house that still has unmet demand wants to buy, and a house with spare sun or spare battery energy (as the selling policy allows, D6) offers it, solar first; (4) the matcher trades (D10) and the money is settled (D4a); (5) energy sold from batteries leaves them, unsold spare sun charges the battery, and anything the battery cannot take is wasted (curtailed). A house that is short never sells in the same hour.
 - **Why:** A house should use its own energy before asking its neighbours, and unsold sun should not be wasted if the battery has room. Every hour is checked for energy balance for every house, with energy sold and bought counted.
 - **Wallets:** A buyer cannot be charged more than its prepaid wallet holds. If a request would cost more, it is shrunk in proportion, up to 5 times (a placeholder), and if it still does not fit the buyer buys nothing that hour.
-- **Limits:** Houses decide only for the current hour, with no forecasting. Sellers do not choose their price. Money-based harm (D7) counts any net bill above zero as worse, even when service improves; both checks are shown separately so you can judge.
+- **Limits:** Houses decide only for the current hour, with no forecasting. Sellers do not choose their price. Harm (D7) is judged per house on money and on service; a net bill is only harm if service has not improved.
 - **Affects:** Everything the study reports.
 
 ### D5. Tariffs are editable
@@ -295,7 +295,7 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 ### D7. No house worse off than standalone (on by default)
 - **Rule:** The answer shows whether every house pays no more than it would alone, and the cost of enforcing that.
 - **Why:** You approved it. A scheme that harms some households will not be accepted.
-- **How it is measured:** Two separate checks, with no rand price on unserved energy. (1) Money: what a house pays for bought energy and fees, minus what it earns. A house standing alone pays nothing, so any net bill above zero is a loss unless service improves. (2) Service: unmet demand compared with the standalone twin. A house is no worse off only if neither check gets worse. A single rand-based number can be added later if a defensible price for unserved energy is agreed.
+- **How it is measured:** Two separate checks, with no rand price on unserved energy. (1) Money: what a house pays for bought energy and fees, minus what it earns (its net bill). A house standing alone pays nothing, so a net bill above zero is flagged only if the house's service has not improved, that is, its unmet demand is not lower than its standalone twin's (you decided this on 17 December). (2) Service: unmet demand compared with the standalone twin; any increase is flagged. A house is no worse off only if neither check flags it. A single rand-based number can be added later if a defensible price for unserved energy is agreed.
 - **How to change it:** A setting. The result always shows its cost.
 
 ## E. Optimiser and results
