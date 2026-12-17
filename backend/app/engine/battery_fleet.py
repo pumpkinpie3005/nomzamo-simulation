@@ -141,6 +141,18 @@ class BatteryFleet:
 
 		return np.minimum(gap / self._charge_efficiency, self._max_charge_watt_hours)
 
+	def operating_limits(self):
+		# copies of everything a planner needs to know, so a linear programme can use the same rules as the simulator
+		return {
+			"min_stored_watt_hours": self._min_stored_watt_hours.copy(),
+			"max_stored_watt_hours": self._max_stored_watt_hours.copy(),
+			"max_charge_watt_hours": float(self._max_charge_watt_hours),
+			"max_discharge_watt_hours": float(self._max_discharge_watt_hours),
+			"charge_efficiency": float(self._charge_efficiency),
+			"discharge_efficiency": float(self._discharge_efficiency),
+			"stored_watt_hours": self._stored_watt_hours.copy(),
+		}
+
 	def copy(self):
 		# an independent fleet with the same settings and the same stored energy, for the shadow run
 
