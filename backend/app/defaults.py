@@ -194,6 +194,7 @@ WALLET_TOLERANCE_RAND = 1e-12  # CONVENTION: rounding allowed when a wallet is s
 WALLET_ROUNDS = 5  # CONVENTION: times a request is shrunk to fit a wallet
 WALLET_STARTING_BALANCE_RAND = 50.0  # PLACEHOLDER: prepaid credit each house starts with
 HOURLY_SAMPLE_HOUSES = 100  # PLACEHOLDER: houses whose hours are recorded for the Excel report (F1)
+CSV_HOUSES_PER_PASS = 50  # PLACEHOLDER: houses recorded at once when exporting every house
 
 # --- costs (all PLACEHOLDERS until Peco quotes arrive) ---
 PV_COST_RAND_PER_WATT = 12.0  # PLACEHOLDER: installed cost of solar panels
