@@ -71,3 +71,18 @@ def test_the_ledger_does_not_change_the_array_it_was_started_from():
 	WalletLedger(start).credit([1.0, 1.0])
 
 	assert start.tolist() == [10.0, 5.0]
+
+
+def test_spending_a_wallet_to_zero_allows_a_rounding_hair_over():
+	wallets = WalletLedger([1.0])
+
+	wallets.debit([1.0 + defaults.WALLET_TOLERANCE_RAND / 2])
+
+	assert wallets.balances_rand[0] == pytest.approx(0.0, abs=1e-11)
+
+
+def test_spending_clearly_more_than_the_tolerance_is_refused():
+	wallets = WalletLedger([1.0])
+
+	with pytest.raises(ValueError, match="cannot spend more"):
+		wallets.debit([1.0 + defaults.WALLET_TOLERANCE_RAND * 10])
