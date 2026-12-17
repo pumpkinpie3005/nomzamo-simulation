@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T33 are done; T30 is merged; T31 (Community and Households steps) is awaiting merge. Next: T32. Backend: 1072 tests pass. Frontend: 31 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
+- T00 to T34 are done; T30 is merged; T31 (Community and Households steps) is awaiting merge. Next: T32. Backend: 1072 tests pass. Frontend: 31 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
 
 ## Done
+- T34b: Cancel a run: `CancelToken` and `StudyCancelled` in the engine, safe-point checks in the pipeline, comparer and hour loop, job state "cancelled", `POST /jobs/{id}/cancel`, nothing saved when stopped, and a Stop button on the Run step. See D21.
 - T34: Run step: checks before a run, run name, start button, job polling with live message, failure reasons, hand-off to the Answer step (`useStudyJob`, `RunStep`, API address setting). See I5.
 - T33: Prices step: tariffs, equipment costs, lifetimes, discount rate, service target and the no-house-worse-off switch, each with unit and placeholder note and a plain-sentence check; costs, tariffs and target added to the request; a backend test keeps the page's starting numbers equal to the backend defaults. See I4.
 - T32: Network step: house list upload or paste, sample village grid, layout picker (star, chain, ring, tree, cluster), cable-by-cable drawn layouts, Leaflet map on OpenStreetMap, checks before a run, the study request builder, and a contract file shared by the page and backend tests. See I3. The map has not yet been looked at in a real browser.
