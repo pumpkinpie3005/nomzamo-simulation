@@ -1,7 +1,7 @@
 # Progress
 
 ## Status
-- T00 to T26 are done. Next task: T27 (database and `ResultRepository`). 909 tests pass, ruff is clean.
+- T00 to T26 are done. Next task: T27 (database and `ResultRepository`). 910 tests pass, ruff is clean.
 
 ## Done
 - T26: `LayoutComparer` (thin coordinator), `LayoutCost`, `LayoutRanking`, and a cable lifetime in `CostAssumptions` (25 years, placeholder). Hand case: two lossless cohorts with 10 m arms need panels worth 10.10 R a year plus 0.36 R of 2.5 mm2 cable; with 100 m arms 11.06 R plus 5.6 R of 4 mm2 cable (2.5 mm2 sags 5.03%); standing alone costs 20 R. A layout no cable can serve is listed apart with reasons. See D15.
