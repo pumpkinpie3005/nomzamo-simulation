@@ -7,17 +7,17 @@ const view = () => readSummary(structuredClone(saved) as Record<string, unknown>
 
 describe("SizingTable", () => {
 	it("shows panel and battery alone and linked for every cohort", () => {
-		const first = { ...view().sizing[0], linkedPanelWatts: 31, linkedBatteryWattHours: 47, standalonePanelWatts: 53, standaloneBatteryWattHours: 89 };
+		const first = { ...view().sizing[0], linkedPanelWatts: 31, linkedBatteryWattHours: 47, standalonePanelWatts: 152.8945562175701, standaloneBatteryWattHours: 515.0082953964709 };
 		render(<SizingTable sizing={[first]} />);
 		const row = screen.getByRole("row", { name: new RegExp(`^${first.cohort} `) });
 
 		expect(within(row).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
 			first.cohort,
 			String(first.houseCount),
-			String(first.standalonePanelWatts),
-			String(first.linkedPanelWatts),
-			String(first.standaloneBatteryWattHours),
-			String(first.linkedBatteryWattHours),
+			"152.9",
+			"31.0",
+			"515.0",
+			"47.0",
 		]);
 	});
 });

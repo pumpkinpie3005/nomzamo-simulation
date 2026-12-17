@@ -1,4 +1,5 @@
 import type { SizingView } from "./answerView";
+import { amount } from "./formatNumbers";
 
 interface Props {
 	sizing: SizingView[];
@@ -23,10 +24,10 @@ export function SizingTable({ sizing }: Props) {
 					<tr key={row.cohort}>
 						<td>{row.cohort}</td>
 						<td>{row.houseCount}</td>
-						<td>{row.standalonePanelWatts}</td>
-						<td>{row.linkedPanelWatts}</td>
-						<td>{row.standaloneBatteryWattHours}</td>
-						<td>{row.linkedBatteryWattHours}</td>
+						<td>{amount(row.standalonePanelWatts)}</td>
+						<td>{amount(row.linkedPanelWatts)}</td>
+						<td>{amount(row.standaloneBatteryWattHours)}</td>
+						<td>{amount(row.linkedBatteryWattHours)}</td>
 					</tr>
 				))}
 			</tbody>
