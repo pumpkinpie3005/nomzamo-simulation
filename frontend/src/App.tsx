@@ -16,7 +16,7 @@ import { STEPS, type StepId } from "./steps";
 
 // The page shell: a title, the step buttons, the current step and any problems with the draft so far.
 interface AppProps {
-	client?: Pick<ApiClient, "startStudy" | "getJob" | "cancelJob" | "listProjects" | "getRun" | "startReport" | "reportUrl" | "listRuns" | "renameRun" | "deleteRun">; // given by tests; the page makes its own client otherwise
+	client?: Pick<ApiClient, "startStudy" | "getJob" | "cancelJob" | "listProjects" | "getRun" | "startReport" | "reportUrl" | "startHouseFiles" | "houseFilesUrl" | "listRuns" | "renameRun" | "deleteRun">; // given by tests; the page makes its own client otherwise
 }
 
 export function App({ client }: AppProps) {

@@ -74,6 +74,8 @@ describe("App", () => {
 			deleteRun: vi.fn(),
 			getRun: vi.fn().mockResolvedValue({ run_id: "r7", project: "p", name: "n", created_at: "", software_version: "", settings: {}, summary: saved }),
 			startReport: vi.fn(),
+			startHouseFiles: vi.fn(),
+			houseFilesUrl: (runId: string) => `http://x/runs/${runId}/houses.zip`,
 			reportUrl: (runId: string) => `http://x/runs/${runId}/report.xlsx`,
 		};
 		render(<App client={client} />);
@@ -100,6 +102,8 @@ describe("App", () => {
 			deleteRun: vi.fn(),
 			getRun: vi.fn().mockResolvedValue({ run_id: "old1", project: "Nomzamo", name: "Earlier", created_at: "", software_version: "", settings: {}, summary: saved }),
 			startReport: vi.fn(),
+			startHouseFiles: vi.fn(),
+			houseFilesUrl: (runId: string) => `http://x/runs/${runId}/houses.zip`,
 			reportUrl: (runId: string) => `http://x/runs/${runId}/report.xlsx`,
 		};
 		render(<App client={client} />);

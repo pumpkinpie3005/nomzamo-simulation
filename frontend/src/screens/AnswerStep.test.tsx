@@ -6,6 +6,8 @@ function clientReturning(summary: unknown) {
 	return {
 		getRun: vi.fn().mockResolvedValue({ run_id: "r1", project: "p", name: "n", created_at: "", software_version: "", settings: {}, summary }),
 		startReport: vi.fn(),
+		startHouseFiles: vi.fn(),
+		houseFilesUrl: (runId: string) => `http://x/runs/${runId}/houses.zip`,
 		getJob: vi.fn(),
 		reportUrl: (runId: string) => `http://x/runs/${runId}/report.xlsx`,
 	};
@@ -30,6 +32,7 @@ describe("AnswerStep", () => {
 		expect(screen.getByRole("figure", { name: "Cost per year (rand)" })).toBeInTheDocument();
 		expect(screen.getByRole("list", { name: "Hour-by-hour check" })).toBeInTheDocument();
 		expect(screen.getByRole("button", { name: "Make the Excel report" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Make the zip of every house" })).toBeInTheDocument();
 	});
 
 	it("says in a sentence when the run cannot be loaded", async () => {

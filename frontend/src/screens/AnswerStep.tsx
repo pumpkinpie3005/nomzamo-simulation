@@ -2,6 +2,7 @@ import type { ApiClient } from "../api/ApiClient";
 import { CheckList } from "../answer/CheckList";
 import { ChartsBlock } from "../answer/ChartsBlock";
 import { HeadlineBlock } from "../answer/HeadlineBlock";
+import { HouseFilesButton } from "../answer/HouseFilesButton";
 import { LayoutTable } from "../answer/LayoutTable";
 import { ReportButton } from "../answer/ReportButton";
 import { SizingTable } from "../answer/SizingTable";
@@ -9,7 +10,7 @@ import { useSavedRun } from "../answer/useSavedRun";
 
 interface Props {
 	runId: string | null;
-	client: Pick<ApiClient, "getRun" | "startReport" | "getJob" | "reportUrl">;
+	client: Pick<ApiClient, "getRun" | "startReport" | "getJob" | "reportUrl" | "startHouseFiles" | "houseFilesUrl">;
 }
 
 // Step 6: the answer in plain words, the tables and charts behind it, and the Excel report.
@@ -42,6 +43,9 @@ function SavedAnswer({ runId, client }: { runId: string; client: Props["client"]
 			<h3>Excel report</h3>
 			<p>The report holds the inputs, the summary and the hour-by-hour detail.</p>
 			<ReportButton runId={runId} client={client} />
+			<h3>Every house</h3>
+			<p>One CSV file of hours for every house, in one zip. Larger villages take longer than the Excel report.</p>
+			<HouseFilesButton runId={runId} client={client} />
 		</div>
 	);
 }
