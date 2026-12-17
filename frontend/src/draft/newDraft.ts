@@ -27,5 +27,20 @@ export function newDraft(): StudyDraft {
 		loadSizeDiversity: defaults.DIVERSITY_DEFAULT,
 		houses: [],
 		layouts: [],
+		costs: {
+			pvRandPerWatt: defaults.PV_COST_DEFAULT,
+			pvLifetimeYears: defaults.PV_LIFETIME_DEFAULT,
+			batteryRandPerWattHour: defaults.BATTERY_COST_DEFAULT,
+			batteryLifetimeYears: defaults.BATTERY_LIFETIME_DEFAULT,
+			cableLifetimeYears: defaults.CABLE_LIFETIME_DEFAULT,
+			discountPercent: defaults.DISCOUNT_PERCENT_DEFAULT,
+		},
+		tariffs: {
+			solarRandPerKilowattHour: defaults.SOLAR_TARIFF_DEFAULT,
+			nonSolarRandPerKilowattHour: defaults.NON_SOLAR_TARIFF_DEFAULT,
+			networkFeeRandPerKilowattHour: defaults.NETWORK_FEE_DEFAULT,
+		},
+		allowedUnmetPercent: defaults.ALLOWED_UNMET_PERCENT_DEFAULT,
+		noHouseWorseOff: true, // the D7 rule is on unless the person turns it off
 	};
 }

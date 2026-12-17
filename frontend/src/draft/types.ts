@@ -24,6 +24,21 @@ export interface LayoutDraft {
 	links: [number, number][] | null; // a drawn layout: pairs of house numbers from 0
 }
 
+export interface CostDraft {
+	pvRandPerWatt: number;
+	pvLifetimeYears: number;
+	batteryRandPerWattHour: number;
+	batteryLifetimeYears: number;
+	cableLifetimeYears: number;
+	discountPercent: number;
+}
+
+export interface TariffDraft {
+	solarRandPerKilowattHour: number;
+	nonSolarRandPerKilowattHour: number;
+	networkFeeRandPerKilowattHour: number;
+}
+
 export interface StudyDraft {
 	communityName: string;
 	houseCount: number;
@@ -35,4 +50,8 @@ export interface StudyDraft {
 	loadSizeDiversity: number;
 	houses: HouseDraft[];
 	layouts: LayoutDraft[];
+	costs: CostDraft;
+	tariffs: TariffDraft;
+	allowedUnmetPercent: number;
+	noHouseWorseOff: boolean;
 }
