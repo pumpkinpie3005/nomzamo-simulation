@@ -41,6 +41,7 @@ export function newDraft(): StudyDraft {
 			networkFeeRandPerKilowattHour: defaults.NETWORK_FEE_DEFAULT,
 		},
 		allowedUnmetPercent: defaults.ALLOWED_UNMET_PERCENT_DEFAULT,
+		busVoltageVolts: defaults.BUS_VOLTAGE_DEFAULT,
 		noHouseWorseOff: true, // the D7 rule is on unless the person turns it off
 	};
 }

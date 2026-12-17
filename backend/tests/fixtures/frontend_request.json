@@ -27,6 +27,7 @@
 			}
 		]
 	},
+	"bus_voltage_volts": 12,
 	"costs": {
 		"pv_rand_per_watt": 12,
 		"pv_lifetime_years": 20,

@@ -95,4 +95,11 @@ describe("toRequest", () => {
 			{ name: "mine", kind: "drawn", links: [[0, 1]] },
 		]);
 	});
+
+	it("sends the bus voltage the person chose, and 12 V when nothing was changed", () => {
+		const draft = readyDraft();
+
+		expect(toRequest(draft, "Nomzamo", "a").bus_voltage_volts).toBe(12);
+		expect(toRequest({ ...draft, busVoltageVolts: 48 }, "Nomzamo", "a").bus_voltage_volts).toBe(48);
+	});
 });

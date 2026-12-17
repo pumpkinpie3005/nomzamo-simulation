@@ -8,6 +8,7 @@ export function toRequest(draft: StudyDraft, project: string, runName: string) {
 		run_name: runName,
 		settings: toSettings(draft),
 		costs: toCosts(draft),
+		bus_voltage_volts: draft.busVoltageVolts,
 		houses: draft.houses.map((house) => ({
 			label: house.label,
 			latitude: house.latitude,

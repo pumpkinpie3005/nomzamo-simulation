@@ -53,5 +53,6 @@ export interface StudyDraft {
 	costs: CostDraft;
 	tariffs: TariffDraft;
 	allowedUnmetPercent: number;
+	busVoltageVolts: number;
 	noHouseWorseOff: boolean;
 }
