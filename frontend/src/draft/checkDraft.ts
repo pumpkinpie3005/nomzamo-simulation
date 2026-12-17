@@ -1,3 +1,4 @@
+import { priceProblems } from "./priceFields";
 import { totalShare } from "./shares";
 import type { StudyDraft } from "./types";
 
@@ -23,5 +24,5 @@ export function problemsWith(draft: StudyDraft): string[] {
 	if (totalShare(draft.cohorts) !== 100) {
 		problems.push(`The shares add up to ${totalShare(draft.cohorts)}%, but they must add up to 100%.`);
 	}
-	return problems;
+	return [...problems, ...priceProblems(draft)];
 }
