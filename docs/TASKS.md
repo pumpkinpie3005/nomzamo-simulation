@@ -35,7 +35,8 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T16 | Layout builders (star, chain, tree, ring, clusters with bridge, user-drawn) | Each builds a valid network |
 | T16a | Electrical feasibility: `RadialFlowSolver` and `NetworkFeasibilityChecker` | Kirchhoff and energy-conservation tests pass; limits reported in plain English |
 | T17 | `StandaloneShadowFleet` and trading policies | Seller never below shadow charge |
-| T18 | `NetworkTradeMatcher`, `SettlementCalculator`, `WalletLedger` | Prototype hand-calc trades reproduce (30 Wh case) |
+| T18 | `SettlementCalculator`, `WalletLedger` | Prototype hand-calc trades reproduce (30 Wh case) |
+| T18b | `LocalFirstTradeMatcher`, `TreeCapacity`, `LocalFirstPass`, `LossAttribution` | Near sellers served first; buyers pay the loss; energy balances; agrees with the full solver |
 | T19 | `MetricsCalculator` | Seller harm and no-house-worse-off reported |
 | T20 | `CommunityStudy` end to end | Two-house case matches the prototype |
 | T21 | `ControllerBenchmark` (LP on 10 to 20 houses) | Gap to ideal reported |
