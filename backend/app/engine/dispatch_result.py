@@ -16,6 +16,8 @@ FLOW_SERIES = (
 )
 # conditions at the end of each hour; these do not add up
 STATE_SERIES = ("state_of_charge_fraction", "stored_watt_hours")
+# series that make sense when every house is added up (a fraction does not)
+VILLAGE_SERIES = FLOW_SERIES + ("stored_watt_hours",)
 
 
 class DispatchResult:
@@ -38,6 +40,8 @@ class DispatchResult:
 			name: np.zeros((hour_count, recorded.size)) for name in FLOW_SERIES + STATE_SERIES
 		}
 		self._totals = {name: np.zeros(house_count) for name in FLOW_SERIES}
+		# the whole village, every house added up, for each hour; costs one sum per series per hour
+		self._village = {name: np.zeros(hour_count) for name in VILLAGE_SERIES}
 
 		return
 
@@ -45,6 +49,9 @@ class DispatchResult:
 		# values maps each series name to one number per house for this hour
 		for name, per_house in values.items():
 			self._hourly[name][hour_index] = per_house[self.recorded_house_indices]
+
+			if name in self._village:
+				self._village[name][hour_index] = per_house.sum()
 
 			if name in self._totals:
 				self._totals[name] += per_house
@@ -56,6 +63,15 @@ class DispatchResult:
 		if series_name not in self._hourly:
 			raise ValueError(f"Unknown series: {series_name}.")
 		view = self._hourly[series_name].view()
+		view.flags.writeable = False
+
+		return view
+
+	def village_hourly(self, series_name):
+		# read-only (hours,) array of this series added up over every house, recorded or not
+		if series_name not in self._village:
+			raise ValueError(f"{series_name} has no village total (a fraction cannot be added up).")
+		view = self._village[series_name].view()
 		view.flags.writeable = False
 
 		return view
