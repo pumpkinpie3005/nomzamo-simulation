@@ -40,3 +40,4 @@ export const FRACTION_DECIMALS = 1_000_000; // CONVENTION: fractions are rounded
 export const DISPLAY_DECIMALS = 1; // CONVENTION: numbers on the Answer page show one decimal place
 export const CHART_WIDTH_PIXELS = 520; // PLACEHOLDER: width of each chart on the Answer page
 export const CHART_HEIGHT_PIXELS = 260; // PLACEHOLDER: height of each chart on the Answer page
+export const BAR_COLOURS = ["#2b7a78", "#d97706"]; // PLACEHOLDER: colours of the first and second bar series
