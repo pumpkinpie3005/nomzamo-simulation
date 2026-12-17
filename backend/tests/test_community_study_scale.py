@@ -14,7 +14,7 @@ from backend.tests.reference_equipment import reference_battery
 from backend.tests.trading_hour_examples import TARIFFS
 
 
-def large_village_study(house_count):
+def large_village_study(house_count, efficiency=1.0):
 	# a binary tree of cables, with short runs so voltage drop is small; houses differ in panel size
 	generator = np.random.default_rng(3)
 	parents = np.concatenate([np.arange(1, house_count + 1) // 2 - 1, [-1]])
@@ -46,3 +46,17 @@ def test_two_thousand_houses_for_two_days_run_in_seconds_and_balance():
 	assert result.totals.balance_error_watt_hours() == pytest.approx(0.0, abs=1e-3)
 	assert result.unmet_demand_saved_watt_hours() >= 0.0
 	assert seconds < 20.0
+
+
+def test_converters_that_lose_energy_never_leave_a_hair_of_negative_unsold_sun():
+	# rounding in the converter maths once made a seller send a billionth of a watt-hour more than its spare sun,
+	# which crashed the battery charge; found by the 10,000 house benchmark
+	count, hours = 300, 48
+	generator = np.random.default_rng(5)
+	hour_of_day = np.arange(hours) % 24
+	sun = np.clip(np.sin((hour_of_day - 6) / 12 * np.pi), 0, None)[:, None] * np.ones((1, count))
+	demand = generator.uniform(0.0, 40.0, (hours, count))
+	result = large_village_study(count, efficiency=0.9).run(demand, sun, np.full(count, 50.0))
+
+	assert result.totals.sent_watt_hours.sum() > 0.0
+	assert result.totals.balance_error_watt_hours() == pytest.approx(0.0, abs=1e-3)
