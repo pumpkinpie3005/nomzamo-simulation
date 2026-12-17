@@ -9,6 +9,21 @@ export interface CohortDraft {
 	tvPercent: number;
 }
 
+export interface HouseDraft {
+	label: string;
+	latitude: number;
+	longitude: number;
+	cohort: string | null;
+}
+
+export type LayoutKind = "star" | "chain" | "ring" | "tree" | "cluster" | "drawn";
+
+export interface LayoutDraft {
+	name: string;
+	kind: LayoutKind;
+	links: [number, number][] | null; // a drawn layout: pairs of house numbers from 0
+}
+
 export interface StudyDraft {
 	communityName: string;
 	houseCount: number;
@@ -18,4 +33,6 @@ export interface StudyDraft {
 	cohorts: CohortDraft[];
 	routineDiversity: number;
 	loadSizeDiversity: number;
+	houses: HouseDraft[];
+	layouts: LayoutDraft[];
 }

@@ -25,5 +25,7 @@ export function newDraft(): StudyDraft {
 		cohorts: [newCohort(1, defaults.FIRST_COHORT_NAME, defaults.TOTAL_SHARE_PERCENT)],
 		routineDiversity: defaults.DIVERSITY_DEFAULT,
 		loadSizeDiversity: defaults.DIVERSITY_DEFAULT,
+		houses: [],
+		layouts: [],
 	};
 }
