@@ -49,7 +49,8 @@ class TradingHour:
 	def _finish(self, own, trade):
 		# sold storage leaves the battery, unsold sun charges it, and what the battery cannot take is wasted
 		sold_storage = self._battery_fleet.discharge(trade.storage.sent_watt_hours)
-		unsold_solar = own.spare_solar_watt_hours - trade.solar.sent_watt_hours
+		# a seller can send a hair more than its spare sun through converter rounding, which must not become negative
+		unsold_solar = np.maximum(own.spare_solar_watt_hours - trade.solar.sent_watt_hours, 0.0)
 		into_battery = self._battery_fleet.charge(unsold_solar)
 		bought = trade.received_watt_hours
 
