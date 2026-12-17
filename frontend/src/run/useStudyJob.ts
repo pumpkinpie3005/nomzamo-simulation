@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ApiClient } from "../api/ApiClient";
+import { sleep } from "./sleep";
 
 export type RunState =
 	| { phase: "idle" }
@@ -9,10 +10,6 @@ export type RunState =
 	| { phase: "failed"; error: string };
 
 type JobClient = Pick<ApiClient, "startStudy" | "getJob" | "cancelJob">;
-
-function sleep(milliseconds: number): Promise<void> {
-	return new Promise((resolve) => setTimeout(resolve, milliseconds));
-}
 
 function sentenceOf(problem: unknown): string {
 	return problem instanceof Error ? problem.message : "Something went wrong.";
