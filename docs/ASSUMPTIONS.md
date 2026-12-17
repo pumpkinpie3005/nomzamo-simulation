@@ -312,6 +312,12 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Limits:** It ignores where each cohort lives. The typical trade size is an assumption, and the loss is first order. The root-cable room is generous for local trades that never reach the root. It counts equipment only, so a saving here is the most the cables may cost, not a final answer. The full hour-by-hour study (T20) still checks any chosen design.
 - **Affects:** E2, T26 (layout comparison).
 
+### D16. A study run starts from the cohort mean house (T27b)
+- **Rule:** Before sizing, each cohort that has at least one house is reduced to one typical house: the mean demand and the mean sun of its houses, hour by hour, with the number of houses it stands for (your choice of 17 December). A cohort that rounded to no houses is left out and the screen is warned. Demand and sun are read a week of days at a time, so a large village never holds a whole year in memory.
+- **Why:** The sizing programme (D13) needs one typical house per cohort, and a big village must scale to 100,000 houses.
+- **Limits:** The mean house hides heavy and light users inside a cohort. The hour-by-hour check on the sized village (T27d) shows how many houses still meet the target. Today every house sees the same sun.
+- **Affects:** E2, D13.
+
 ### D14. The cable is the cheapest single cable that passes every check (T25)
 - **Rule:** Given a layout and the hours that matter (for example the worst sunny hour and the worst evening hour), the selector lays one cable type everywhere and runs the full feasibility check (D9) on it. It tries the catalogue from the cheapest price per metre upwards and stops at the first cable that passes. The checks are the safe current of every cable, the voltage band, the converter rating, the extra-low-voltage ceiling and a new limit on cable loss: the loss may not exceed a share of the energy fed into the network (10% is a placeholder, `MAX_LOSS_FRACTION`). If nothing passes, the answer says so and gives the reasons the cheapest cable failed.
 - **Why:** Cost of one cable is length times price, so the cheapest-first order is exact for one cable everywhere. It also tells the engineer why a cheaper cable lost.
