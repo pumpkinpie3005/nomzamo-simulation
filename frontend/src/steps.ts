@@ -6,6 +6,7 @@ export const STEPS = [
 	{ id: "prices", title: "Prices", hint: "Check the costs and tariffs." },
 	{ id: "run", title: "Run", hint: "Start the study and watch its progress." },
 	{ id: "answer", title: "Answer", hint: "Read the answer and download the Excel report." },
+	{ id: "history", title: "Past runs", hint: "Open, rename or delete the runs saved for a project." },
 ] as const;
 
 export type StepId = (typeof STEPS)[number]["id"];
