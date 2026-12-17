@@ -176,6 +176,7 @@ MATCH_TOLERANCE = 1e-12  # CONVENTION: the matcher stops when its shares move le
 MATCH_MAX_ITERATIONS = 50  # CONVENTION: loss-balancing passes tried in one hour
 MATCH_CABLE_ROUNDS = 40  # CONVENTION: times the trade is cut back to fit the cable limits
 MATCH_LOADING_TOLERANCE = 1e-9  # CONVENTION: cable loading above 1 by more than this counts as overloaded
+TRADE_CAPACITY_MARGIN = 0.02  # PLACEHOLDER: share of each cable's limit kept free for loss and voltage sag
 # fmt: on
 
 # --- wallets ---
