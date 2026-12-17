@@ -28,30 +28,46 @@ class CommunityStudy:
 	def run(
 		self, demand_watt_hours, solar_factors, wallet_balances_rand, recorded_house_indices=None
 	):
-		# demand and solar are (hours, houses); wallets start at the given balances, one per house
+		# demand and solar are (hours, houses); this is the one-chunk case of run_in_chunks
 		demand = np.asarray(demand_watt_hours, dtype=float)
 		solar = np.asarray(solar_factors, dtype=float)
-		self._check(demand, solar)
+
+		return self.run_in_chunks(
+			[(demand, solar)], demand.shape[0], wallet_balances_rand, recorded_house_indices
+		)
+
+	def run_in_chunks(self, chunks, hour_count, wallet_balances_rand, recorded_house_indices=None):
+		# chunks yield (demand, solar) pairs one after another, each (hours, houses), so a long run for a big village
+		# never holds all its hours in memory; batteries, twins and wallets carry on from one chunk to the next
 		battery = self._battery_fleet.copy()
 		shadow = StandaloneShadowFleet(self._pv_fleet, battery)
 		wallets = WalletLedger(wallet_balances_rand)
-		totals = TradeTotals(demand.shape[1])
+		totals = TradeTotals(self._pv_fleet.count)
 		trader = WalletLimitedTrader(self._matcher, self._calculator)
 		hour = TradingHour(self._pv_fleet, battery, shadow, self._policy, trader, wallets, totals)
-		dispatch = self._run_hours(hour, demand, solar, recorded_house_indices)
+		dispatch = DispatchResult(hour_count, self._pv_fleet.count, recorded_house_indices)
+		hours_done = 0
+		for demand, solar in chunks:
+			self._check(demand, solar)
+			self._run_hours(hour, dispatch, demand, solar, hours_done)
+			hours_done += demand.shape[0]
+
+		if hours_done != hour_count:
+			raise ValueError(f"The chunks hold {hours_done} hours but {hour_count} were expected.")
 
 		return StudyResult(dispatch, totals, wallets, shadow.unmet_watt_hours)
 
 	@staticmethod
-	def _run_hours(hour, demand, solar, recorded_house_indices):
+	def _run_hours(hour, dispatch, demand, solar, first_hour_index):
 		# the only loop is over hours; every hour is checked for energy balance as it happens
-		result = DispatchResult(demand.shape[0], demand.shape[1], recorded_house_indices)
-		for hour_index in range(demand.shape[0]):
-			values = hour.run(demand[hour_index], solar[hour_index])
-			result.verify_hour(hour_index, values, defaults.ENERGY_BALANCE_TOLERANCE_WATT_HOURS)
-			result.record_hour(hour_index, values)
+		for step in range(demand.shape[0]):
+			values = hour.run(demand[step], solar[step])
+			dispatch.verify_hour(
+				first_hour_index + step, values, defaults.ENERGY_BALANCE_TOLERANCE_WATT_HOURS
+			)
+			dispatch.record_hour(first_hour_index + step, values)
 
-		return result
+		return
 
 	def _check(self, demand, solar):
 		# misaligned arrays would give plausible but wrong answers, so refuse them up front
