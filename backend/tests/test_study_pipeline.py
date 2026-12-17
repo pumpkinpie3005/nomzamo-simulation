@@ -64,3 +64,38 @@ def test_a_village_too_spread_out_for_any_cable_has_no_best_layout_and_no_check(
 	assert outcome.summary.section("sizing") == []
 	assert outcome.summary.headline.startswith("None of the layouts")
 	assert len(outcome.summary.warnings) >= 2
+
+
+def test_a_plan_can_be_checked_again_for_different_houses_without_sizing_again():
+	village = pipeline()
+	inputs = study()
+	plan = village.plan(inputs, REQUESTS)
+	first = village.check_houses(inputs, plan, [0, 1])
+	second = village.check_houses(inputs, plan, [2, 3])
+
+	assert plan.has_layout()
+	assert first.study_result.dispatch.recorded_house_indices.tolist() == [0, 1]
+	assert second.study_result.dispatch.recorded_house_indices.tolist() == [2, 3]
+	assert first.study_result.dispatch.hourly("demand_watt_hours").shape[1] == 2
+
+
+def test_the_village_totals_do_not_depend_on_which_houses_are_recorded():
+	village = pipeline()
+	inputs = study()
+	plan = village.plan(inputs, REQUESTS)
+	first = village.check_houses(inputs, plan, [0]).study_result.dispatch
+	second = village.check_houses(inputs, plan, [3]).study_result.dispatch
+
+	assert first.village_hourly("unmet_demand_watt_hours") == pytest.approx(
+		second.village_hourly("unmet_demand_watt_hours")
+	)
+
+
+def test_a_plan_without_a_layout_has_nothing_to_check():
+	wide = [[x * 300.0, y * 300.0] for x, y in SQUARE]
+	village = pipeline()
+	inputs = study(wide)
+	plan = village.plan(inputs, REQUESTS)
+
+	assert not plan.has_layout()
+	assert village.check_houses(inputs, plan, [0]) is None
