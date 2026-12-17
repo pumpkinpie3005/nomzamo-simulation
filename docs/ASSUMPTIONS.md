@@ -527,3 +527,9 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** You asked for full detail in a separate download, with the Excel file kept light. Recording every house at once would need hundreds of megabytes for 400 houses over a year, and far more for larger villages.
 - **Limits:** The time grows with the number of passes: 400 houses is 8 passes, 100000 houses would be 2000 passes and is not practical; use the Excel sample for very large villages. The file is built under a temporary name and only given its real name when complete, so a stopped job leaves no half-written zip. Like reports, the zip is not deleted when its run is deleted.
 - **Affects:** D19, D20, F1.
+
+### I9. A pastel look on a white page (T41)
+- **Rule:** The page has a white background with soft blue, pink and green. The colours are set once, as variables at the top of `frontend/src/styles.css`, and the two chart bar colours are `BAR_COLOURS` in `frontend/src/defaults.ts` (pastel blue and pink). Steps in the menu take turns at blue, pink and green; buttons are blue and turn green when hovered; warnings are pink; the headline is green. Text stays dark so it can be read.
+- **Why:** You asked for a white page with light pastel colours for the presentation.
+- **Limits:** Pastel bars on white are lighter than before, so a projector in bright light may wash them out. The bar colours are a placeholder you can change in one line.
+- **Affects:** I1, I6.
