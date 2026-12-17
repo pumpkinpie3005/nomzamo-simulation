@@ -60,10 +60,11 @@ class CableSegmentSet:
 
 		return self._cable_indices.copy()
 
-	def with_uniform_cable(self, cable_name):
-		# a new set with the same lengths and one cable everywhere; this set is not changed
+	def with_uniform_cable(self, cable_name, catalogue=None):
+		# a new set with the same lengths and one cable everywhere; this set is not changed.
+		# A different catalogue may be given, so cables can be chosen from the engineer's own list
 
-		return CableSegmentSet.uniform(self._catalogue, self._lengths, cable_name)
+		return CableSegmentSet.uniform(catalogue or self._catalogue, self._lengths, cable_name)
 
 	def loop_resistance_ohms(self):
 		# out and back, per segment

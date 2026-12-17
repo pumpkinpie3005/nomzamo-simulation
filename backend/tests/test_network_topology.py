@@ -123,3 +123,11 @@ def test_spare_cables_of_a_flattened_ring_are_re_laid_and_paid_for_too():
 
 	assert ring.capital_cost_rand() == pytest.approx(540.0)
 	assert ring.with_uniform_cable("thick").capital_cost_rand() == pytest.approx(840.0)
+
+
+def test_a_different_catalogue_can_be_used_when_re_laying():
+	# the engineer's own list has a cable the network was not built with, at 40 R per metre: 5 x 10 m is 2000 R
+	own = CableCatalogue([CableType("own", "copper", 6.0, 0.0172, 38.0, 40.0, 1.0)])
+	network = topology(TREE, house_count=6)
+
+	assert network.with_uniform_cable("own", own).capital_cost_rand() == pytest.approx(2000.0)
