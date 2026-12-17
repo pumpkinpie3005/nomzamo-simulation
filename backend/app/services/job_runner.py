@@ -4,6 +4,7 @@ import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
+from backend.app.engine.cancel_token import StudyCancelled
 from backend.app.services.job import Job
 from backend.app.services.job_not_found_error import JobNotFoundError
 
@@ -37,6 +38,13 @@ class JobRunner:
 
 			return self._jobs[job_id]
 
+	def cancel(self, job_id):
+		# asks the job to stop; an unknown id is an error and a finished job is left alone
+		job = self.get(job_id)
+		job.request_cancel()
+
+		return job
+
 	def shutdown(self):
 		# waits for running jobs, then stops the workers
 
@@ -47,9 +55,16 @@ class JobRunner:
 	@staticmethod
 	def _run(job, work):
 		# any error becomes the job's failure message; nothing escapes to kill the worker
+		if job.cancel_token.is_cancelled:
+			job.mark_cancelled()  # stopped while it was still waiting its turn
+
+			return
+
 		job.mark_running()
 		try:
 			job.mark_done(work(job))
+		except StudyCancelled:
+			job.mark_cancelled()
 		except Exception as problem:  # noqa: BLE001  a study can fail in many ways; each is reported, none is hidden
 			job.mark_failed(f"{type(problem).__name__}: {problem}")
 
