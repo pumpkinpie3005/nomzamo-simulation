@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T34b are done and merged; T35 (Answer page) is awaiting merge. Next: T36. Backend: 1108 tests pass. Frontend: 150 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
+- T00 to T35 are done and merged; T36 (projects) is awaiting merge. Next: T37. Backend: 1111 tests pass. Frontend: 159 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
 
 ## Done
+- T36: Projects: `GET /projects` (name and run count), `list_projects` in the run history, and a Project field with suggestions on the Run step. See I7.
 - T35: Answer page: headline, warnings, yearly costs, layout table, cost/panel/battery charts (Recharts), equipment table, hour-by-hour check, Excel report button with download link, and a backend test keeping the saved summary shape equal to the page's example. See I6.
 - T34b: Cancel a run: `CancelToken` and `StudyCancelled` in the engine, safe-point checks in the pipeline, comparer and hour loop, job state "cancelled", `POST /jobs/{id}/cancel`, nothing saved when stopped, and a Stop button on the Run step. See D21.
 - T34: Run step: checks before a run, run name, start button, job polling with live message, failure reasons, hand-off to the Answer step (`useStudyJob`, `RunStep`, API address setting). See I5.
