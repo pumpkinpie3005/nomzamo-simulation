@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T27 are done; T27b is in progress (the study pipeline, which the API needs). 936 tests pass, ruff is clean.
+- T00 to T27 are done; T27c is in progress (the study pipeline, which the API needs). 948 tests pass, ruff is clean.
 
 ## Done
+- T27c: `LayoutSizingStage`, `CableCheckHours` (the hour of most surplus and the hour of most deficit, read in chunks, held to the converter rating), `ExtremeHour`, and `LayoutCost` now keeps the linked sizing so the chosen layout's panels and batteries can be applied later. See D15.
 - T27b: `CohortProfiles` and `StudyInputs` (population, locations and the demand and sun sources; chunks of whole days; the mean house of each populated cohort). During T28 I found that nothing yet ran all the engine parts from one set of settings, so T27b to T27e were added before the API. Your choices: screening plus an hour-by-hour check, an in-process worker thread, cohort mean for sizing. See D16.
 - T27: `RunRecord` (frozen pydantic), `ResultRepository` (abstract: save, load, list_runs, rename, delete), `SqliteResultRepository` with `RunRow` (SQLModel), `RunNotFoundError`. Settings and summary stored as JSON text; ids random, dates UTC from a replaceable clock; projects stay apart; history survives reopening the file. Added `sqlmodel`. Your teammate's Excel request (demand, generation, stored energy and net per hour, per sampled house and for the whole village) is recorded in F1 and in the T29 row. See G3.
 - T26: `LayoutComparer` (thin coordinator), `LayoutCost`, `LayoutRanking`, and a cable lifetime in `CostAssumptions` (25 years, placeholder). Hand case: two lossless cohorts with 10 m arms need panels worth 10.10 R a year plus 0.36 R of 2.5 mm2 cable; with 100 m arms 11.06 R plus 5.6 R of 4 mm2 cable (2.5 mm2 sags 5.03%); standing alone costs 20 R. A layout no cable can serve is listed apart with reasons. See D15.
