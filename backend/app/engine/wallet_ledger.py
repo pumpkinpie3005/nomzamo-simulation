@@ -39,7 +39,7 @@ class WalletLedger:
 	def debit(self, amounts_rand):
 		# money spent; a house cannot spend more than it holds, so nothing is changed if any would
 		amounts = self._checked(amounts_rand)
-		if np.any(amounts > self._balances + 1e-12):
+		if np.any(amounts > self._balances + defaults.WALLET_TOLERANCE_RAND):
 			raise ValueError("A house cannot spend more than its wallet holds.")
 
 		self._balances -= amounts
