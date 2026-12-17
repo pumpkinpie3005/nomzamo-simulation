@@ -362,7 +362,7 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why repeat the run:** The saved record holds the summary only, not every hour of every house, which would make the history database huge. The study is repeatable from its settings and seed, so the hours come back the same.
 - **Software version:** The Inputs sheet shows the version that saved the run. If the software has changed since, the repeated hours can differ from the first run; check the version before trusting an old run's hourly sheets.
 - **Privacy:** The houses' places (latitude, longitude) are not written to the Inputs sheet, only the house count (POPIA).
-- **Limits:** Values are written as numbers, not live formulas, because the hours come from a simulation that Excel cannot repeat. Only the sampled houses (default 100) get their own sheet; the village sheet still covers every house. The zipped CSV of every house is not built yet. Report files are kept in `data/reports/` (ignored by Git) and are not deleted when a run is deleted.
+- **Limits:** Values are written as numbers, not live formulas, because the hours come from a simulation that Excel cannot repeat. Only the sampled houses (default 100) get their own sheet; the village sheet still covers every house. The zipped CSV of every house is a separate download (D23). Report files are kept in `data/reports/` (ignored by Git) and are not deleted when a run is deleted.
 - **Affects:** F1, G3.
 
 ## E. Optimiser and results
@@ -520,3 +520,10 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **Why:** You asked for run history saved per project, with the detail in Excel and the summary on the page. This page is how the history is read.
 - **Limits:** Comparing two runs and re-running a run with changed settings (both named in the task list) are not built yet. The list is not paged or searched, so a project with thousands of runs shows them all. Deleting a run does not delete an Excel report file already made for it. No sign-in (D22).
 - **Affects:** D19, I6, I7, D22.
+
+### D23. The zip of every house's hours (T40)
+- **Rule:** Beside the Excel report, a run can be exported as one zip with a CSV file of hours for every house (`house_1_hourly.csv`, `house_2_hourly.csv`, and so on, numbered from 1 in the order of the houses list) and `village_hourly.csv` with every house added up. The columns are the same as the Excel hourly sheets (kWh). It is a background job: `POST /runs/{id}/houses`, then `GET /runs/{id}/houses.zip` when the job is done. The Answer step has a button for it. If no layout could be built, the zip holds only a `README.txt` saying so.
+- **How:** The study is repeated from its saved settings and seed (as in D20). Sizing is done once. The hour-by-hour check is then repeated for groups of houses (50 at a time, `CSV_HOUSES_PER_PASS`), recording only that group's hours, so memory stays flat for any number of houses. Houses are linked, so each pass simulates the whole village again; the village totals are the same in every pass.
+- **Why:** You asked for full detail in a separate download, with the Excel file kept light. Recording every house at once would need hundreds of megabytes for 400 houses over a year, and far more for larger villages.
+- **Limits:** The time grows with the number of passes: 400 houses is 8 passes, 100000 houses would be 2000 passes and is not practical; use the Excel sample for very large villages. The file is built under a temporary name and only given its real name when complete, so a stopped job leaves no half-written zip. Like reports, the zip is not deleted when its run is deleted.
+- **Affects:** D19, D20, F1.

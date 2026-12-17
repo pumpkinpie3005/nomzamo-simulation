@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T38 are done and merged; T39 (start at first sunny hour) is awaiting merge. The original task list is complete; later work is follow-up items listed under Open questions and in ASSUMPTIONS. Backend: 1136 tests pass. Frontend: 176 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
+- T00 to T38 are done and merged; T39 is merged; T40 (zip of every house) is awaiting merge. The original task list is complete; later work is follow-up items listed under Open questions and in ASSUMPTIONS. Backend: 1155 tests pass. Frontend: 180 tests pass, lint and build clean (`cd frontend && npm test && npm run lint && npm run build`).
 
 ## Done
+- T40: Zip of every house: the pipeline is split into a plan and a repeatable check, `ZippedHouseCsv` writes the hours of 50 houses per pass into one zip, `HouseCsvService`, routes `POST /runs/{id}/houses` and `GET /runs/{id}/houses.zip`, a shared file-making button and a button on the Answer step. See D23.
 - T39: The start-at-first-solar-hour setting is now applied: the time axis can start after midnight, solar sources report their first sunny hour, the study inputs and the Excel report use the cut axis. See C2.
 - T38: Past runs step: list a project's runs, open one on the Answer step, rename, delete with a second confirmation. See I8.
 - T37: Deployment files: `render.yaml` (API web service plus static page), server settings read from the environment, a smoke check for a running server, and `docs/DEPLOYMENT.md` with the steps you do on Render. Not yet tried on Render itself. See D22.
