@@ -319,6 +319,14 @@ Each entry has: **Rule**, **Why**, **What it affects**, **How to change it**.
 - **How to change it:** The catalogue, the loss limit, the voltage band and the bus voltage are all settings.
 - **Affects:** T26 (layouts are ranked by annualised cost including the chosen cable).
 
+### D15. Layouts are ranked by yearly cost: equipment plus cable (T26)
+- **Rule:** For each layout you supply, the comparer (1) estimates the village pool from the layout (D13), (2) sizes the panels and batteries of every cohort with linking (D13), (3) finds the cheapest cable that passes every check (D14) for the hours you give, and (4) adds the yearly equipment cost to the yearly cable cost. The ranking lists the buildable layouts cheapest first, beside the cost of every cohort standing alone. Linking pays when the best layout costs less each year than standing alone. A layout that no cable can serve is listed apart, with the reasons.
+- **Why:** This is the central question of the project: is linking cheaper than upgrading each house, and which layout is best?
+- **Cable cost:** The cable purchase price (length times price per metre, spare cables included) is spread over its lifetime with the same discount rate as the equipment (25 years is a placeholder, `CABLE_LIFETIME_YEARS`). Trenching, poles, labour, converters at the houses and maintenance are not costed yet.
+- **Cable loss:** It is not given a price of its own. Loss enters the pool efficiency (D13), which makes linked panels larger, and it is also limited by D14.
+- **Limits:** The comparer only evaluates layouts you supply (D2); it does not invent or improve a layout. All layouts are checked with the same hours of house power, so those hours should include the worst sunny and the worst evening hour. Equipment and cable costs are placeholders. The result is a screening answer: the best layout should then be run through the full hour-by-hour study (T20).
+- **Affects:** E1, the answer page and the Excel report (later tasks).
+
 ## E. Optimiser and results
 
 ### E1. Objective is total annualised cost in rand

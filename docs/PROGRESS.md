@@ -1,9 +1,10 @@
 # Progress
 
 ## Status
-- T00 to T25 are done. Next task: T26 (`LayoutComparer`, cable costs in `CostAssumptions`). 901 tests pass, ruff is clean.
+- T00 to T26 are done. Next task: T27 (database and `ResultRepository`). 909 tests pass, ruff is clean.
 
 ## Done
+- T26: `LayoutComparer` (thin coordinator), `LayoutCost`, `LayoutRanking`, and a cable lifetime in `CostAssumptions` (25 years, placeholder). Hand case: two lossless cohorts with 10 m arms need panels worth 10.10 R a year plus 0.36 R of 2.5 mm2 cable; with 100 m arms 11.06 R plus 5.6 R of 4 mm2 cable (2.5 mm2 sags 5.03%); standing alone costs 20 R. A layout no cable can serve is listed apart with reasons. See D15.
 - T25: `CableSizeSelector` (cheapest single cable that passes every check, tried cheapest-first, stops at the first pass), `CableTrial`, `CableSelection` (winner, rejected cables and their reasons). Added an optional cable loss limit to `ElectricalLimits` and a "cable loss" check in `NetworkFeasibilityChecker`, and `NetworkTopology.with_uniform_cable`. Hand case: 10 W drawn 100 m away needs 10 mm2 (2.5 mm2 sags 10.7%, 4 mm2 sags 6.4%); a 2% loss limit pushes it to 16 mm2. See D14.
 - T24 (your answers: pooled village, estimated from the layout, sizes only): `PooledNetwork`, `PooledNetworkEstimator` (efficiency and transfer limit from the layout), `CommunitySizingModel` (linopy and HiGHS), `CommunitySizingResult`, `CommunitySizingOptimiser`. Hand cases: two cohorts with idle sun in each other's demand hour each need 10/1.8 W instead of 10 W at 80% efficiency (saving 44%); a 5 Wh transfer limit gives 6 W each; no transfer room gives no saving. See D13.
 - T23b (your idea): `SizingMode` (cohort or house), `VillageSizer`, `VillageSizing`, `SizingVerifier` and `SizingCheck`. Per-house sizing lets heavy users get what they need; the verifier reports how many houses meet the target. Cohort sizing uses the cohort's average demand and sun. Timing: about 0.3 s per house for six weeks, 7.6 s for a year.
