@@ -4,6 +4,15 @@
 - T00 to T20 are done. Next task: T21 (controller benchmark). 789 tests pass, ruff is clean.
 
 ## Done
+- T22: `HourChunker` and `CommunityStudy.run_in_chunks` (batteries, twins and wallets carry on between chunks; a chunked run gives exactly the same answer as one run). `backend/benchmarks/` holds `SyntheticVillage` and `run_benchmarks` (`uv run python -m backend.benchmarks.run_benchmarks`, one process per size so memory is honest). Timings for a whole year (8,760 hours) with trading, the seller guarantee, 20/100/200 W panels, 100 Wh batteries, a binary tree of 5 to 20 m cables, made-up demand, on a 2-core cloud machine:
+
+| Houses | Run time | Seconds per simulated hour | Peak memory | Energy sold | Balance error |
+|---|---|---|---|---|---|
+| 400 | 17 s | 0.0019 | 49 MB | 2,637 kWh | 0 |
+| 2,000 | 31 s | 0.0035 | 58 MB | 13,040 kWh | 0 |
+| 10,000 | 101 s | 0.0115 | 114 MB | 58,143 kWh | 0 |
+
+  The benchmark found two real bugs that the unit tests had missed, both fixed with regression tests: a rounding hair (about 4e-15 Wh) in unsold solar crashed the battery charge, and a wallet a hair below zero caused a divide by zero. The wallet tolerance is now one default shared by the ledger and the trader. The demand is made up, not RAMP data, and the village is a simple tree, so a real village may differ; re-run the benchmark when real inputs exist.
 - T21: `IdealControllerProgram` (linopy and HiGHS, perfect foresight, minimises unmet demand), `ControllerBenchmark` and `BenchmarkGap`; `BatteryFleet.operating_limits()` so the programme uses the simulator's battery rules. Hand cases: 27 Wh shared with no sun, 6.75 Wh through two 50% converters, 10 Wh with a 10 W rating, 2.5 Wh unmet over a charge-then-discharge battery case. First finding on the two-house village: unrestricted selling reaches about 97% of the ideal saving, spare sun only about 61%, the seller guarantee about 55% (D12). Lesson: a test helper that silently ignored a parameter hid a bug in my own test until a mutation check exposed it.
 - D7 change (your decision): a net bill above zero is flagged only when the house's service has not improved against its standalone twin. A buyer who pays and is served better is no longer flagged. The service check is unchanged.
 - T20: `OwnLoadStage`, `WalletLimitedTrader`, `TradingHour`, `StudyResult`, `CommunityStudy` and `FirstSunStart`. A study runs every hour of a village with trading beside the standalone twins and reports totals, wallets and the two harm checks. `DispatchResult` now also records energy sold and bought and balances with them. On a two-house village (one with sun, one without) the village serves more demand than the houses alone, the twin matches the independent engine exactly, and energy balances. 2000 houses for 2 days run in about a quarter of a second. D11 documents the order of an hour. No real prototype figures were available, so the two-house case is checked by hand calculations instead.

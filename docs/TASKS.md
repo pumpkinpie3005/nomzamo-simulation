@@ -40,7 +40,7 @@ Work one task at a time, in order. Each task: tests first, `uv run pytest -q` pa
 | T19 | `TradeTotals`, `HarmChecker`, `HarmReport` | Seller harm and no-house-worse-off reported as two separate checks |
 | T20 | `CommunityStudy` end to end | Two-house case matches hand calculations; energy balances; twin equals the independent engine |
 | T21 | `ControllerBenchmark` (LP on up to 50 houses) | Gap to ideal reported; hand cases match |
-| T22 | Performance benchmarks at 400, 2,000 and 10,000 houses | Timings recorded in `PROGRESS.md` |
+| T22 | Performance benchmarks at 400, 2,000 and 10,000 houses, and chunking of long runs | Timings recorded in `PROGRESS.md` |
 
 ## Phase 4: Decisions, storage, API
 | ID | Task | Done when |
