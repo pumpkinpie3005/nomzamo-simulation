@@ -26,7 +26,7 @@ Type these in; everything else stays at its starting value.
 | 4 Prices | Network group, Bus voltage **12** |
 | 5 Run | Name "Demo 12 V", Start the study, then "See the answer" |
 
-Expected answer at 12 V: "None of the layouts you gave can be built with the cables in the catalogue." Each layout shows why (voltage collapses, cable too lossy). Each house alone costs about R22,031 a year.
+Expected answer at 12 V: "None of the layouts you gave can be built with the cables in the catalogue." Each layout shows why (voltage collapses, cable too lossy). Upgrading each house on its own costs about R22,031 a year for the village.
 
 Now go back to step 4, set Bus voltage **48**, run again as "Demo 48 V". Expected:
 - "Linking does not pay: the best layout (star, copper 4 mm2 cable) costs R32,726 a year against R22,031 for upgrading each house on its own."
