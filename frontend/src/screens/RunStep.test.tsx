@@ -13,6 +13,7 @@ function client(job: object = { job_id: "j", status: "done", message: "", run_id
 		startStudy: vi.fn().mockResolvedValue({ job_id: "j", status_url: "/jobs/j" }),
 		getJob: vi.fn().mockResolvedValue(job),
 		cancelJob: vi.fn().mockResolvedValue(job),
+		listProjects: vi.fn().mockResolvedValue([{ project: "Nomzamo", run_count: 2 }]),
 	};
 }
 
@@ -35,6 +36,25 @@ describe("RunStep", () => {
 
 		expect(fake.startStudy.mock.calls[0][0]).toMatchObject({ project: "Nomzamo", run_name: "Try 2" });
 		expect(onFinished).toHaveBeenCalledWith("r9");
+	});
+
+	it("saves the run under the project that was typed, and under the community name until then", async () => {
+		const fake = client();
+		render(<RunStep draft={readyDraft()} client={fake} onFinished={() => {}} />);
+		expect(screen.getByLabelText("Project (one per community)")).toHaveValue("Nomzamo");
+		expect(await screen.findByText("This project has 2 saved runs.")).toBeInTheDocument();
+		fireEvent.change(screen.getByLabelText("Project (one per community)"), { target: { value: "Second village" } });
+		fireEvent.click(screen.getByRole("button", { name: "Start the study" }));
+
+		await waitFor(() => expect(fake.startStudy).toHaveBeenCalled());
+		expect(fake.startStudy.mock.calls[0][0]).toMatchObject({ project: "Second village" });
+	});
+
+	it("will not start without a project name", () => {
+		render(<RunStep draft={readyDraft()} client={client()} onFinished={() => {}} />);
+		fireEvent.change(screen.getByLabelText("Project (one per community)"), { target: { value: " " } });
+
+		expect(screen.getByRole("button", { name: "Start the study" })).toBeDisabled();
 	});
 
 	it("shows the reason when the study fails", async () => {

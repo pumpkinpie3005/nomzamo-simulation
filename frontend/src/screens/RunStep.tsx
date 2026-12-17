@@ -3,26 +3,32 @@ import { problemsBeforeRun } from "../draft/runCheck";
 import { toRequest } from "../draft/toRequest";
 import type { StudyDraft } from "../draft/types";
 import { TextField } from "../fields/TextField";
+import { useProjects } from "../run/useProjects";
 import { useStudyJob } from "../run/useStudyJob";
+import { ProjectField } from "./ProjectField";
 import type { ApiClient } from "../api/ApiClient";
 import { JOB_POLL_MILLISECONDS } from "../defaults";
 
 interface StepProps {
 	draft: StudyDraft;
-	client: Pick<ApiClient, "startStudy" | "getJob" | "cancelJob">;
+	client: Pick<ApiClient, "startStudy" | "getJob" | "cancelJob" | "listProjects">;
 	onFinished: (runId: string) => void;
 }
 
 // Step 5: say what is missing, start the study and show how it is going.
 export function RunStep({ draft, client, onFinished }: StepProps) {
 	const [runName, setRunName] = useState("First look");
+	const [chosenProject, setChosenProject] = useState<string | null>(null); // null until the person changes it
+	const projects = useProjects(client);
+	const project = chosenProject ?? draft.communityName; // follows the community name until changed
 	const { state, start, stop } = useStudyJob(client, JOB_POLL_MILLISECONDS);
 	const problems = problemsBeforeRun(draft);
 	const busy = state.phase === "running";
-	const blank = runName.trim() === "";
+	const blank = runName.trim() === "" || project.trim() === "";
 
 	return (
 		<div>
+			<ProjectField value={project} projects={projects} onChange={setChosenProject} />
 			<TextField label="Name of this run" value={runName} onChange={setRunName} />
 			{problems.length > 0 ? (
 				<ul>
@@ -33,7 +39,7 @@ export function RunStep({ draft, client, onFinished }: StepProps) {
 			) : (
 				<p>Everything needed is filled in.</p>
 			)}
-			<button type="button" disabled={problems.length > 0 || busy || blank} onClick={() => start(toRequest(draft, draft.communityName, runName))}>
+			<button type="button" disabled={problems.length > 0 || busy || blank} onClick={() => start(toRequest(draft, project, runName))}>
 				Start the study
 			</button>
 			{state.phase === "running" ? (
